@@ -24,14 +24,19 @@ export function wire() {
   smallBits();
 }
 
-// Legal document cards: the privacy notice opens; signed documents are sent on request.
+// Legal document cards: the privacy notice opens; signed documents are requested through the form.
 function docs() {
   $$(".lh-doc").forEach((d) => {
     const t = d.querySelector("b")?.textContent?.trim() || "";
-    const href = /privacy/i.test(t) ? "/privacy" : `mailto:support@relyxus.com?subject=${encodeURIComponent(t + " request")}`;
     d.style.cursor = "pointer"; d.setAttribute("role", "link"); d.tabIndex = 0; d.setAttribute("aria-label", t);
-    d.addEventListener("click", () => (location.href = href));
-    d.addEventListener("keydown", (e) => { if (e.key === "Enter") location.href = href; });
+    if (/privacy/i.test(t)) {
+      d.addEventListener("click", () => (location.href = "/privacy"));
+      d.addEventListener("keydown", (e) => { if (e.key === "Enter") location.href = "/privacy"; });
+      return;
+    }
+    // signed documents are requested through the Talk to the team form, so the request becomes a lead
+    d.dataset.leadForm = t + " request";
+    d.addEventListener("keydown", (e) => { if (e.key === "Enter") d.click(); });
   });
 }
 
@@ -329,7 +334,11 @@ function trust() {
       const sel = docs.filter((d) => d.classList.contains("sel")).map((d) => d.querySelector("b")?.textContent?.trim());
       count.textContent = `${sel.length} ${sel.length === 1 ? "document" : "documents"} selected`;
       const href = `mailto:support@relyxus.com?subject=${encodeURIComponent("Trust Center documents request")}&body=${encodeURIComponent("Please send these documents:\n" + sel.map((x) => "- " + x).join("\n") + "\n\nName:\nCompany:\n")}`;
-      if (go instanceof HTMLAnchorElement) go.href = href; else (go as HTMLElement).onclick = () => (location.href = href);
+      // the button opens the Talk to the team form with the chosen documents, so the request is emailed
+      // and saved as a lead; the mailto stays as the link's no script fallback
+      go.dataset.leadForm = "Trust Center documents request";
+      go.dataset.leadNotes = sel.length ? "Please send these documents: " + sel.join(", ") : "Please send the Trust Center documents";
+      if (go instanceof HTMLAnchorElement) go.href = href;
     };
     docs.forEach((d) => {
       const tag = d.querySelector<HTMLElement>(".tc-dm span");

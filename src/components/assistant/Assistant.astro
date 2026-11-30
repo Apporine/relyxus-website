@@ -249,7 +249,9 @@ log.addEventListener("click", (e) => {
 
 // The Talk to the team form, shared in the big window like New Relic's.
 function showPicture() { figure.hidden = false; href.hidden = false; leadForm.hidden = true; }
+let formTopic = "Talk to the team";
 function showForm(pre: Record<string, string> = {}) {
+  formTopic = pre.topic || "Talk to the team";
   figure.hidden = true; href.hidden = true; leadForm.hidden = false;
   if (!leadForm.querySelector("input")) return;
   const set = (n: string, v?: string) => { const el = leadForm.elements.namedItem(n) as HTMLInputElement | null; if (el && v && !el.value) el.value = v; };
@@ -271,7 +273,7 @@ leadForm.addEventListener("submit", async (e) => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { (leadForm.elements.namedItem("email") as HTMLElement).classList.add("bad"); leadErr.textContent = "Please enter a valid email, for example name@yourcompany.com."; return; }
   if (FREE.test(email)) { (leadForm.elements.namedItem("email") as HTMLElement).classList.add("bad"); leadErr.textContent = "Please use your business email, so the team can prepare for your company."; return; }
   leadErr.textContent = "";
-  Object.assign(engine.lead, { name: `${f("first")} ${f("last")}`, email, company: f("company"), country: f("country"), phone: f("phone"), interest: "Talk to the team" });
+  Object.assign(engine.lead, { name: `${f("first")} ${f("last")}`, email, company: f("company"), country: f("country"), phone: f("phone"), interest: formTopic });
   if (f("notes")) engine.lead.questions.push(f("notes"));
   let msg: string;
   if (leadsOn) { leadSent = true; await sendLead(engine.lead, lines); msg = `Thank you, ${f("first")}. Your details are with the team, and they will reply to ${email}.`; }
@@ -522,6 +524,12 @@ text.addEventListener("input", () => { text.style.height = ""; text.style.height
 document.addEventListener("click", (e) => {
   const t = (e.target as HTMLElement).closest<HTMLElement>("[data-ask]"); if (!t) return;
   e.preventDefault(); open(); send(t.dataset.ask || "");
+});
+// Requests such as Trust Center documents use the same form as Talk to the team, so every one is
+// emailed to support@relyxus.com and saved in the Website Leads sheet, not left to the visitor's email app.
+document.addEventListener("click", (e) => {
+  const t = (e.target as HTMLElement).closest<HTMLElement>("[data-lead-form]"); if (!t) return;
+  e.preventDefault(); open(false); showForm({ topic: t.dataset.leadForm || "Talk to the team", notes: t.dataset.leadNotes || t.dataset.leadForm || "" });
 });
 addEventListener("pagehide", () => { if (leadSent) sendTranscript(engine.lead, lines); });
 

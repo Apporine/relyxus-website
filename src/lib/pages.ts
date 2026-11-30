@@ -8,7 +8,8 @@ const files = import.meta.glob("../pagedata/*.html", { query: "?raw", import: "d
 const LIVE_DEMO = (import.meta.env.PUBLIC_LIVE_DEMO_URL as string | undefined) || "/demo#book";
 const mail = (subject: string) => `mailto:support@relyxus.com?subject=${encodeURIComponent(subject)}`;
 
-// Where each button goes. "ask:" opens Vigil with that question.
+// Where each button goes. "ask:" opens Vigil with that question. "form:" opens the Talk to the team
+// form with that topic, so the request is emailed and saved as a lead; the mailto stays as the no script fallback.
 const LINKS: Record<string, string> = {
   "Book a demo": "/demo#book",
   "Book a demo with my stack": "/demo#book",
@@ -17,9 +18,9 @@ const LINKS: Record<string, string> = {
   "Get your quote": "ask:Get a quote",
   "Request a connector": "ask:I'd like to request a connector",
   "Ask about a connector": "ask:Do you have a connector for our tool?",
-  "Download the procurement pack": mail("Procurement pack request"),
-  "Download the security pack": mail("Security pack request"),
-  "Request documents": mail("Trust Center documents request"),
+  "Download the procurement pack": "form:Procurement pack request",
+  "Download the security pack": "form:Security pack request",
+  "Request documents": "form:Trust Center documents request",
   "Open the deadline calculator": "/deadline-calculator",
   "Open the live demo": LIVE_DEMO,
   "See the live demo": LIVE_DEMO,
@@ -101,6 +102,7 @@ export function page(slug: string): Page {
     const to = LINKS[text.trim()];
     if (!to) return all;
     if (to.startsWith("ask:")) return `<a class="${cls}"${attrs} href="/demo#book" data-ask="${to.slice(4)}">${text}</a>`;
+    if (to.startsWith("form:")) return `<a class="${cls}"${attrs} href="${mail(to.slice(5))}" data-lead-form="${to.slice(5)}">${text}</a>`;
     return `<a class="${cls}"${attrs} href="${to}">${text}</a>`;
   });
   if (slug === "trust") {

@@ -230,6 +230,7 @@ function replay() {
         return fail(/Add your name/.test(String(e)) ? "Check your name, company and work email." : "");
       }
       u.innerHTML = `<h3>Sent for replay</h3><p>Thank you, ${name.split(" ")[0].replace(/[<>&]/g, "")}. The team will confirm by email to ${email.replace(/[<>&]/g, "")}, usually with a few questions.</p><div class="rpl-next"><button type="button" class="b1 rpl-again">Send another file</button><a class="b2" href="/demo#book">Book a call</a></div>`;
+      const done = u.querySelector<HTMLElement>("h3"); if (done) { done.tabIndex = -1; done.focus({ preventScroll: true }); }
       u.scrollIntoView({ block: "center", behavior: "smooth" });
       u.querySelector(".rpl-again")?.addEventListener("click", () => {
         u.innerHTML = original; setup(u);

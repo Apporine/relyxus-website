@@ -218,7 +218,7 @@ function replay() {
           const safe = f.name.replace(/[^A-Za-z0-9._-]+/g, "_");
           const b = await upload(`replay/${stamp}/${safe}`, f, {
             access: "private", handleUploadUrl: "/api/replay-upload", multipart: f.size > 8 * 1024 * 1024,
-            clientPayload: JSON.stringify({ name, email, company }),
+            clientPayload: JSON.stringify({ name, email, company, size: f.size }),
             onUploadProgress: ({ loaded }) => { done[i] = loaded; const p = Math.min(100, Math.round((done.reduce((a, x) => a + x, 0) / total) * 100)); bar.style.width = p + "%"; pct.textContent = `Uploading ${p}%`; },
           });
           done[i] = f.size; stored.push(`${b.pathname} (${mb(f.size)})`);

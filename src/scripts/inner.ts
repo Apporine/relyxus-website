@@ -221,10 +221,10 @@ function replay() {
             clientPayload: JSON.stringify({ name, email, company }),
             onUploadProgress: ({ loaded }) => { done[i] = loaded; const p = Math.min(100, Math.round((done.reduce((a, x) => a + x, 0) / total) * 100)); bar.style.width = p + "%"; pct.textContent = `Uploading ${p}%`; },
           });
-          done[i] = f.size; stored.push(b.pathname);
+          done[i] = f.size; stored.push(`${b.pathname} (${mb(f.size)})`);
         }
         bar.style.width = "100%"; pct.textContent = "Upload complete, confirming"; send.textContent = "Finishing";
-        const note = JSON.stringify({ kind: "replay", lead: { name, email, company, questions: ["Files in the Vercel Blob store: " + stored.join(", ")], interest: "Replay" }, files: [], page: location.pathname, sentAt: new Date().toISOString() });
+        const note = JSON.stringify({ kind: "replay", lead: { name, email, company, questions: ["Replay files in the private Vercel Blob store relyxus-replays:", ...stored], interest: "Replay" }, files: [], blobFiles: stored, page: location.pathname, sentAt: new Date().toISOString() });
         try { await fetch(import.meta.env.PUBLIC_VIGIL_LEADS_URL as string, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: note }); } catch {}
       } catch (e) {
         return fail(/Add your name/.test(String(e)) ? "Check your name, company and work email." : "");

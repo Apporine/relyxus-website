@@ -94,19 +94,22 @@ function doPost(e) {
     row[COL["Questions"] - 1] = clean((lead.questions || []).join("\n"), 3000);
     row[COL["Page"] - 1] = clean(d.page, 200);
     row[COL["Came from"] - 1] = clean(d.referrer, 300);
-    row[COL["Replay files"] - 1] = files;
+    const blobFiles = d.kind === "replay" && Array.isArray(d.blobFiles) ? d.blobFiles.slice(0, 10).map(function (x) { return clean(x, 300); }) : [];
+    row[COL["Replay files"] - 1] = files || blobFiles.join("\n");
     row[COL["Chat"] - 1] = clean(d.transcript, 45000);
     row[COL["Status"] - 1] = "New";
     sh.appendRow(row);
 
+    const isUpload = blobFiles.length > 0;
     MailApp.sendEmail({
       to: NOTIFY,
       replyTo: email,
-      subject: "New Relyxus lead: " + (lead.name || email) + (lead.company ? ", " + lead.company : ""),
+      subject: (isUpload ? "Replay files uploaded: " : "New Relyxus lead: ") + (lead.name || email) + (lead.company ? ", " + lead.company : "") + (isUpload ? " (" + blobFiles.length + (blobFiles.length === 1 ? " file)" : " files)") : ""),
       body: [
         "Name: " + (lead.name || ""), "Email: " + email, "Company: " + (lead.company || ""), "Country: " + (lead.country || ""), "Phone: " + (lead.phone || ""),
         "Sector: " + (lead.sector || ""), "Regulators: " + (lead.regulators || ""), "Interested in: " + row[COL["Interested in"] - 1],
-        "Page: " + (d.page || ""), files ? "Replay files: " + files : "", "", "Questions:", (lead.questions || []).join("\n"), "", "Chat so far:", d.transcript || "",
+        "Page: " + (d.page || ""), files ? "Replay files: " + files : "",
+        isUpload ? "\nReplay files uploaded to the private Vercel Blob store relyxus-replays (Vercel dashboard, Storage, or: vercel blob get <path>):\n" + blobFiles.join("\n") : "", "", "Questions:", (lead.questions || []).join("\n"), "", "Chat so far:", d.transcript || "",
         "", "All leads: " + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
       ].join("\n"),
     });

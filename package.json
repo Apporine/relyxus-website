@@ -19,6 +19,7 @@
     "@fontsource/ibm-plex-sans": "^5.2.8",
     "@google/genai": "2.32.0",
     "@tabler/icons-webfont": "^3.19.0",
+    "@vercel/blob": "^3.0.0",
     "astro": "5.13.2"
   }
 }

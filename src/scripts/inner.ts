@@ -122,49 +122,116 @@ function askChips() {
   }
 }
 
+const REPLAY_EXT = /\.(pdf|doc|docx|txt|md|csv|xlsx|json|log|zip)$/i;
+const REPLAY_MAX = 20 * 1024 * 1024;
+
 function replay() {
   const body = "Hello,\n\nI'd like a free replay of one of our past incidents. I've attached what we have:\n\n- The postmortem or incident review\n- The timeline\n- Chat or bridge notes, with names removed\n- Which regulators we reported to\n\nName:\nCompany:\n";
   const href = `mailto:support@relyxus.com?subject=${encodeURIComponent("Replay my outage")}&body=${encodeURIComponent(body)}`;
-  $$(".rpl-up").forEach((u) => {
+  const mb = (n: number) => (n / 1048576).toFixed(1) + " MB";
+  const setup = (u: HTMLElement) => {
     const send = u.querySelector<HTMLElement>(".b1");
     if (!leadsOn) {
       u.style.cursor = "pointer"; u.setAttribute("role", "link"); u.tabIndex = 0;
-      u.addEventListener("click", () => (location.href = href));
+      u.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) return; location.href = href; });
       u.addEventListener("keydown", (e) => { if (e.key === "Enter") location.href = href; });
       return;
     }
     // With the lead sheet connected: real upload into a private Google Drive folder.
+    const original = u.innerHTML;
+    // Only the drop area opens the file picker, not the space around the Send button.
+    const drop = document.createElement("div"); drop.className = "rpl-drop";
+    for (const el of [...u.children]) { if (el === send) break; drop.append(el); }
+    u.prepend(drop);
+    const orLine = drop.querySelector<HTMLElement>(".rpl-or");
+    if (orLine) orLine.insertAdjacentHTML("beforebegin", `<p class="rpl-browse"><button type="button" class="rpl-pick">or browse files</button></p>`);
     const pick = document.createElement("input"); pick.type = "file"; pick.multiple = true; pick.hidden = true;
     pick.accept = ".pdf,.doc,.docx,.txt,.md,.csv,.xlsx,.json,.log,.zip";
-    const box = document.createElement("div"); box.className = "rpl-form";
-    box.innerHTML = `<input name="name" placeholder="Your name" autocomplete="name"><input name="email" type="email" placeholder="Work email" autocomplete="email"><input name="company" placeholder="Company" autocomplete="organization"><p class="rpl-files">No files chosen yet</p><p class="dm-err" role="alert"></p>`;
-    u.append(pick); send?.before(box);
+    const box = document.createElement("form"); box.className = "rpl-form"; box.noValidate = true;
+    const field = (n: string, label: string, type: string, ac: string) => `<label for="rpl-${n}">${label}</label><input id="rpl-${n}" name="${n}" type="${type}" placeholder="${label}" autocomplete="${ac}" aria-describedby="rpl-${n}-e"><span class="rpl-e" id="rpl-${n}-e" role="alert"></span>`;
+    box.innerHTML = field("name", "Your name", "text", "name") + field("email", "Work email", "email", "email") + field("company", "Company", "text", "organization")
+      + `<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="rpl-hp"><ul class="rpl-files"></ul><span class="rpl-e rpl-fe" role="alert"></span>`;
+    u.append(pick); drop.after(box);
     let files: File[] = [];
-    const list = box.querySelector<HTMLElement>(".rpl-files")!, err = box.querySelector<HTMLElement>(".dm-err")!;
-    const take = (fl: FileList | null) => { files = [...(fl || [])].slice(0, 10); list.textContent = files.length ? files.map((f) => f.name).join(", ") : "No files chosen yet"; };
-    u.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("input, .b1")) return; pick.click(); });
-    pick.addEventListener("change", () => take(pick.files));
+    const list = box.querySelector<HTMLElement>(".rpl-files")!, fileErr = box.querySelector<HTMLElement>(".rpl-fe")!;
+    const input = (n: string) => box.querySelector<HTMLInputElement>(`[name=${n}]`)!;
+    const setErr = (n: string, msg: string) => {
+      const el = box.querySelector<HTMLElement>(`#rpl-${n}-e`); if (el) el.textContent = msg;
+      input(n).classList.toggle("bad", !!msg); input(n).setAttribute("aria-invalid", String(!!msg));
+    };
+    const clear = () => { ["name", "email", "company"].forEach((n) => setErr(n, "")); fileErr.textContent = ""; };
+    const draw = () => {
+      list.innerHTML = "";
+      files.forEach((f, i) => {
+        const li = document.createElement("li"); const t = document.createElement("span"); t.textContent = `${f.name} (${mb(f.size)})`;
+        const x = document.createElement("button"); x.type = "button"; x.textContent = "\u00d7"; x.setAttribute("aria-label", `Remove ${f.name}`);
+        x.addEventListener("click", (e) => { e.stopPropagation(); files.splice(i, 1); draw(); });
+        li.append(t, x); list.append(li);
+      });
+    };
+    // New files are added to the list, never replace it. Dropped files get the same checks as picked ones.
+    const take = (fl: FileList | null) => {
+      const bad: string[] = []; let total = files.reduce((a, f) => a + f.size, 0);
+      for (const f of [...(fl || [])]) {
+        if (!REPLAY_EXT.test(f.name)) { bad.push(`${f.name} is not a supported type`); continue; }
+        if (files.some((x) => x.name === f.name && x.size === f.size)) continue;
+        if (files.length >= 10) { bad.push("Up to 10 files"); break; }
+        if (total + f.size > REPLAY_MAX) { bad.push(`${f.name} would take you over 20 MB in total`); continue; }
+        files.push(f); total += f.size;
+      }
+      draw(); fileErr.textContent = bad.length ? bad.join(". ") + ". Email anything else to support@relyxus.com." : "";
+    };
+    drop.style.cursor = "pointer";
+    drop.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) return; pick.click(); });
+    pick.addEventListener("change", () => { take(pick.files); pick.value = ""; });
     u.addEventListener("dragover", (e) => { e.preventDefault(); u.classList.add("drag"); });
     u.addEventListener("dragleave", () => u.classList.remove("drag"));
     u.addEventListener("drop", (e) => { e.preventDefault(); u.classList.remove("drag"); take(e.dataTransfer?.files || null); });
+    box.addEventListener("input", (e) => { const n = (e.target as HTMLInputElement).name; if (n) setErr(n, ""); });
     send?.setAttribute("role", "button"); if (send) { send.tabIndex = 0; send.style.cursor = "pointer"; }
-    send?.addEventListener("click", async () => {
-      const v = (n: string) => (box.querySelector<HTMLInputElement>(`[name=${n}]`)?.value || "").trim();
-      const name = v("name"), email = v("email"), company = v("company");
-      if (!name || !company) { err.textContent = "Add your name and company."; return; }
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || FREE_MAIL.test(email)) { err.textContent = "Add your work email."; return; }
-      if (!files.length) { err.textContent = "Choose at least one file, or email them to support@relyxus.com."; return; }
-      const total = files.reduce((a, f) => a + f.size, 0);
-      if (total > 20 * 1024 * 1024) { err.textContent = "Up to 20 MB in total. Email larger files to support@relyxus.com."; return; }
-      err.textContent = ""; send.textContent = "Sending";
+    const status = document.createElement("div"); status.className = "rpl-prog"; status.hidden = true;
+    status.innerHTML = `<div class="rpl-bar2"><i></i></div><span role="status"></span>`; send?.after(status);
+    const bar = status.querySelector<HTMLElement>("i")!, pct = status.querySelector<HTMLElement>("span")!;
+    let busy = false;
+    const submit = async () => {
+      if (busy || !send) return;
+      const name = input("name").value.trim(), email = input("email").value.trim(), company = input("company").value.trim();
+      clear();
+      let first: HTMLElement | null = null; const bad = (n: string, m: string) => { setErr(n, m); first ||= input(n); };
+      if (!name) bad("name", "Add your name.");
+      if (!email) bad("email", "Add your work email.");
+      else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) bad("email", "Enter a valid email address.");
+      else if (FREE_MAIL.test(email)) bad("email", "Please use your company email, not a personal one.");
+      if (!company) bad("company", "Add your company.");
+      if (!files.length) { fileErr.textContent = "Choose at least one file, or email them to support@relyxus.com."; first ||= drop; }
+      if (first) { first.scrollIntoView({ block: "center", behavior: "smooth" }); if (first instanceof HTMLInputElement) first.focus(); return; }
+      if (input("website").value) return; // spam trap
+      busy = true; send.setAttribute("aria-disabled", "true"); send.classList.add("busy"); send.textContent = "Preparing files"; status.hidden = false; bar.style.width = "0%"; pct.textContent = "";
       const enc = (f: File) => new Promise<{ name: string; type: string; data: string }>((ok) => { const r = new FileReader(); r.onload = () => ok({ name: f.name, type: f.type, data: String(r.result).split(",")[1] || "" }); r.readAsDataURL(f); });
-      const payload = { kind: "replay", lead: { name, email, company, questions: [], interest: "Replay" }, files: await Promise.all(files.map(enc)), page: location.pathname, sentAt: new Date().toISOString() };
-      try {
-        await fetch(import.meta.env.PUBLIC_VIGIL_LEADS_URL as string, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-        u.innerHTML = `<h3>Sent for replay</h3><p>Thank you, ${name.split(" ")[0]}. The team will confirm by email to ${email}, usually with a few questions.</p>`;
-      } catch { send.textContent = "Send for replay"; err.textContent = "That did not send. Email your files to support@relyxus.com instead."; }
-    });
-  });
+      const payload = JSON.stringify({ kind: "replay", lead: { name, email, company, questions: [], interest: "Replay" }, files: await Promise.all(files.map(enc)), page: location.pathname, sentAt: new Date().toISOString() });
+      const fail = () => { busy = false; send.removeAttribute("aria-disabled"); send.classList.remove("busy"); send.textContent = "Send for replay"; status.hidden = true; fileErr.textContent = "That did not send. Email your files to support@relyxus.com instead."; };
+      // XMLHttpRequest, so the upload can report progress. text/plain avoids a preflight Apps Script cannot answer.
+      const xhr = new XMLHttpRequest(); let uploaded = false;
+      xhr.open("POST", import.meta.env.PUBLIC_VIGIL_LEADS_URL as string);
+      xhr.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+      send.textContent = "Sending";
+      xhr.upload.onprogress = (e) => { if (!e.lengthComputable) return; const p = Math.round((e.loaded / e.total) * 100); bar.style.width = p + "%"; pct.textContent = `Uploading ${p}%`; };
+      xhr.upload.onload = () => { uploaded = true; bar.style.width = "100%"; pct.textContent = "Upload complete, confirming"; send.textContent = "Finishing"; };
+      // Apps Script does not send CORS headers on its reply, so once the upload is complete a blocked reply still counts as sent.
+      xhr.onloadend = () => {
+        if (!uploaded) return fail();
+        u.innerHTML = `<h3>Sent for replay</h3><p>Thank you, ${name.split(" ")[0].replace(/[<>&]/g, "")}. The team will confirm by email to ${email.replace(/[<>&]/g, "")}, usually with a few questions.</p><div class="rpl-next"><button type="button" class="b1 rpl-again">Send another file</button><a class="b2" href="/demo#book">Book a call</a></div>`;
+        u.querySelector(".rpl-again")?.addEventListener("click", () => { u.innerHTML = original; setup(u); });
+      };
+      xhr.onerror = () => {}; xhr.timeout = 120000; xhr.ontimeout = () => { if (!uploaded) fail(); };
+      xhr.send(payload);
+    };
+    box.addEventListener("submit", (e) => { e.preventDefault(); submit(); });
+    box.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.target as HTMLElement).tagName === "INPUT") { e.preventDefault(); submit(); } });
+    send?.addEventListener("click", submit);
+    send?.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); submit(); } });
+  };
+  $$(".rpl-up").forEach(setup);
 }
 
 // The demo booking form: real fields in the approved layout.

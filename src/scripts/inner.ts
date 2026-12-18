@@ -206,25 +206,31 @@ function replay() {
       if (!files.length) { fileErr.textContent = "Choose at least one file, or email them to support@relyxus.com."; first ||= drop; }
       if (first) { first.scrollIntoView({ block: "center", behavior: "smooth" }); if (first instanceof HTMLInputElement) first.focus(); return; }
       if (input("website").value) return; // spam trap
-      busy = true; send.setAttribute("aria-disabled", "true"); send.classList.add("busy"); send.textContent = "Preparing files"; status.hidden = false; bar.style.width = "0%"; pct.textContent = "";
-      const enc = (f: File) => new Promise<{ name: string; type: string; data: string }>((ok) => { const r = new FileReader(); r.onload = () => ok({ name: f.name, type: f.type, data: String(r.result).split(",")[1] || "" }); r.readAsDataURL(f); });
-      const payload = JSON.stringify({ kind: "replay", lead: { name, email, company, questions: [], interest: "Replay" }, files: await Promise.all(files.map(enc)), page: location.pathname, sentAt: new Date().toISOString() });
-      const fail = () => { busy = false; send.removeAttribute("aria-disabled"); send.classList.remove("busy"); send.textContent = "Send for replay"; status.hidden = true; fileErr.textContent = "That did not send. Email your files to support@relyxus.com instead."; };
-      // XMLHttpRequest, so the upload can report progress. text/plain avoids a preflight Apps Script cannot answer.
-      const xhr = new XMLHttpRequest(); let uploaded = false;
-      xhr.open("POST", import.meta.env.PUBLIC_VIGIL_LEADS_URL as string);
-      xhr.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
-      send.textContent = "Sending";
-      xhr.upload.onprogress = (e) => { if (!e.lengthComputable) return; const p = Math.round((e.loaded / e.total) * 100); bar.style.width = p + "%"; pct.textContent = `Uploading ${p}%`; };
-      xhr.upload.onload = () => { uploaded = true; bar.style.width = "100%"; pct.textContent = "Upload complete, confirming"; send.textContent = "Finishing"; };
-      // Apps Script does not send CORS headers on its reply, so once the upload is complete a blocked reply still counts as sent.
-      xhr.onloadend = () => {
-        if (!uploaded) return fail();
-        u.innerHTML = `<h3>Sent for replay</h3><p>Thank you, ${name.split(" ")[0].replace(/[<>&]/g, "")}. The team will confirm by email to ${email.replace(/[<>&]/g, "")}, usually with a few questions.</p><div class="rpl-next"><button type="button" class="b1 rpl-again">Send another file</button><a class="b2" href="/demo#book">Book a call</a></div>`;
-        u.querySelector(".rpl-again")?.addEventListener("click", () => { u.innerHTML = original; setup(u); });
-      };
-      xhr.onerror = () => {}; xhr.timeout = 120000; xhr.ontimeout = () => { if (!uploaded) fail(); };
-      xhr.send(payload);
+      busy = true; send.setAttribute("aria-disabled", "true"); send.classList.add("busy"); send.textContent = "Sending"; status.hidden = false; bar.style.width = "0%"; pct.textContent = "Starting upload";
+      const fail = (why = "") => { busy = false; send.removeAttribute("aria-disabled"); send.classList.remove("busy"); send.textContent = "Send for replay"; status.hidden = true; fileErr.textContent = (why ? why + " " : "That did not send. ") + "You can also email your files to support@relyxus.com."; };
+      // Files go straight into Relyxus' private Vercel Blob store; the lead sheet only receives who sent them and where they are.
+      try {
+        const { upload } = await import("@vercel/blob/client");
+        const total = files.reduce((a, f) => a + f.size, 0) || 1, done = files.map(() => 0);
+        const stamp = new Date().toISOString().slice(0, 10);
+        const stored: string[] = [];
+        for (const [i, f] of files.entries()) {
+          const safe = f.name.replace(/[^A-Za-z0-9._-]+/g, "_");
+          const b = await upload(`replay/${stamp}/${safe}`, f, {
+            access: "private", handleUploadUrl: "/api/replay-upload", multipart: f.size > 8 * 1024 * 1024,
+            clientPayload: JSON.stringify({ name, email, company }),
+            onUploadProgress: ({ loaded }) => { done[i] = loaded; const p = Math.min(100, Math.round((done.reduce((a, x) => a + x, 0) / total) * 100)); bar.style.width = p + "%"; pct.textContent = `Uploading ${p}%`; },
+          });
+          done[i] = f.size; stored.push(b.pathname);
+        }
+        bar.style.width = "100%"; pct.textContent = "Upload complete, confirming"; send.textContent = "Finishing";
+        const note = JSON.stringify({ kind: "replay", lead: { name, email, company, questions: ["Files in the Vercel Blob store: " + stored.join(", ")], interest: "Replay" }, files: [], page: location.pathname, sentAt: new Date().toISOString() });
+        try { await fetch(import.meta.env.PUBLIC_VIGIL_LEADS_URL as string, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: note }); } catch {}
+      } catch (e) {
+        return fail(/Add your name/.test(String(e)) ? "Check your name, company and work email." : "");
+      }
+      u.innerHTML = `<h3>Sent for replay</h3><p>Thank you, ${name.split(" ")[0].replace(/[<>&]/g, "")}. The team will confirm by email to ${email.replace(/[<>&]/g, "")}, usually with a few questions.</p><div class="rpl-next"><button type="button" class="b1 rpl-again">Send another file</button><a class="b2" href="/demo#book">Book a call</a></div>`;
+      u.querySelector(".rpl-again")?.addEventListener("click", () => { u.innerHTML = original; setup(u); });
     };
     box.addEventListener("submit", (e) => { e.preventDefault(); submit(); });
     box.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.target as HTMLElement).tagName === "INPUT") { e.preventDefault(); submit(); } });

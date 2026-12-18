@@ -128,7 +128,7 @@ const REPLAY_MAX = 20 * 1024 * 1024;
 function replay() {
   const body = "Hello,\n\nI'd like a free replay of one of our past incidents. I've attached what we have:\n\n- The postmortem or incident review\n- The timeline\n- Chat or bridge notes, with names removed\n- Which regulators we reported to\n\nName:\nCompany:\n";
   const href = `mailto:support@relyxus.com?subject=${encodeURIComponent("Replay my outage")}&body=${encodeURIComponent(body)}`;
-  const mb = (n: number) => (n / 1048576).toFixed(1) + " MB";
+  const mb = (n: number) => (n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : n >= 1024 ? Math.round(n / 1024) + " KB" : n + " B");
   const setup = (u: HTMLElement) => {
     const send = u.querySelector<HTMLElement>(".b1");
     if (!leadsOn) {
@@ -165,7 +165,7 @@ function replay() {
       files.forEach((f, i) => {
         const li = document.createElement("li"); const t = document.createElement("span"); t.textContent = `${f.name} (${mb(f.size)})`;
         const x = document.createElement("button"); x.type = "button"; x.textContent = "\u00d7"; x.setAttribute("aria-label", `Remove ${f.name}`);
-        x.addEventListener("click", (e) => { e.stopPropagation(); files.splice(i, 1); draw(); });
+        x.addEventListener("click", (e) => { e.stopPropagation(); files.splice(i, 1); fileErr.textContent = ""; draw(); });
         li.append(t, x); list.append(li);
       });
     };
@@ -230,7 +230,13 @@ function replay() {
         return fail(/Add your name/.test(String(e)) ? "Check your name, company and work email." : "");
       }
       u.innerHTML = `<h3>Sent for replay</h3><p>Thank you, ${name.split(" ")[0].replace(/[<>&]/g, "")}. The team will confirm by email to ${email.replace(/[<>&]/g, "")}, usually with a few questions.</p><div class="rpl-next"><button type="button" class="b1 rpl-again">Send another file</button><a class="b2" href="/demo#book">Book a call</a></div>`;
-      u.querySelector(".rpl-again")?.addEventListener("click", () => { u.innerHTML = original; setup(u); });
+      u.scrollIntoView({ block: "center", behavior: "smooth" });
+      u.querySelector(".rpl-again")?.addEventListener("click", () => {
+        u.innerHTML = original; setup(u);
+        const again = u.querySelector<HTMLFormElement>(".rpl-form");
+        if (again) { (again.elements.namedItem("name") as HTMLInputElement).value = name; (again.elements.namedItem("email") as HTMLInputElement).value = email; (again.elements.namedItem("company") as HTMLInputElement).value = company; }
+        u.querySelector<HTMLElement>(".rpl-pick")?.focus();
+      });
     };
     box.addEventListener("submit", (e) => { e.preventDefault(); submit(); });
     box.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.target as HTMLElement).tagName === "INPUT") { e.preventDefault(); submit(); } });

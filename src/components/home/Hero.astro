@@ -7,7 +7,7 @@ import Nav from "../Nav.astro";
   <div class="bar">New: replay one of your past outages and see the minutes you would save. <a href="/replay"><u>Try it free</u></a></div>
   <Nav />
   <div class="copy">
-    <h1 id="hero-title">Every <span class="slot"></span> goes down.<br />The best come back first.</h1>
+    <h1 id="hero-title">Every <span class="slot"><span class="wd0">bank</span></span> goes down.<br />The best come back first.</h1>
     <p class="sub">Relyxus finds what broke, proposes the fix and runs it once the right people approve. It checks the fix worked, rolls back if it did not, and drafts your regulator report as it goes. It runs inside your own cloud.</p>
     <div class="cta"><a href="/demo#book" class="btn b1">Book a demo</a><a href="/replay" class="btn b2">Replay an outage free</a></div>
   </div>
@@ -125,6 +125,8 @@ function anim(ms: number, fn: (k: number) => void, done?: () => void) {
   requestAnimationFrame(st);
 }
 const slot = root.querySelector<HTMLElement>(".slot")!;
+// "bank" is written into the page so search and link previews read "Every bank goes down"; the animation takes over from here.
+slot.querySelector(".wd0")?.remove();
 const meas = document.createElement("span");
 meas.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;left:-9999px";
 slot.parentElement!.appendChild(meas);

@@ -22,8 +22,17 @@ function payload(kind: "lead" | "transcript", lead: Lead, lines: Line[]) {
   });
 }
 
+// Also tells the Apporine admin panel, so the lead shows on its Website leads page. Nothing happens if the
+// panel script is not on the page. The visitor gave these details to us, so this needs no cookie choice.
+export function mirrorLead(lead: { name?: string; email?: string; company?: string; interest?: string }, source?: string) {
+  const panel = (window as unknown as { ApporineLeads?: { submit(f: object): Promise<unknown> } }).ApporineLeads;
+  if (!panel || !lead.email) return;
+  void panel.submit({ email: lead.email, name: lead.name, company: lead.company, source: (source || lead.interest || "Website assistant").slice(0, 80), page: location.pathname }).catch(() => {});
+}
+
 // text/plain avoids a preflight request, which Apps Script cannot answer.
 export async function sendLead(lead: Lead, lines: Line[]) {
+  mirrorLead(lead);
   if (!URL) return false;
   try { await fetch(URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: payload("lead", lead, lines) }); return true; }
   catch { return false; }

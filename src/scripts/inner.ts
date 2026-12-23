@@ -2,7 +2,7 @@
 // rest: it makes the approved designs work. Questions open, the demo form
 // books, the deadline calculator calculates, chips toggle.
 
-import { sendLead, leadsOn } from "./assistant/leads";
+import { sendLead, leadsOn, mirrorLead } from "./assistant/leads";
 
 const $$ = <T extends HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 const FREE_MAIL = /@(gmail|googlemail|yahoo|hotmail|outlook|live|msn|icloud|me|aol|proton|protonmail|gmx|mail|yandex|zoho)\./i;
@@ -225,6 +225,7 @@ function replay() {
         }
         bar.style.width = "100%"; pct.textContent = "Upload complete, confirming"; send.textContent = "Finishing";
         const note = JSON.stringify({ kind: "replay", lead: { name, email, company, questions: ["Replay files in the private Vercel Blob store relyxus-replays:", ...stored], interest: "Replay" }, files: [], blobFiles: stored, page: location.pathname, sentAt: new Date().toISOString() });
+        mirrorLead({ name, email, company }, "Outage replay");
         try { await fetch(import.meta.env.PUBLIC_VIGIL_LEADS_URL as string, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: note }); } catch {}
       } catch (e) {
         return fail(/Add your name/.test(String(e)) ? "Check your name, company and work email." : "");

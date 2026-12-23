@@ -7,6 +7,9 @@ import "../styles/global.css";
 import Assistant from "../components/assistant/Assistant.astro";
 interface Props { title: string; description: string; path?: string; bodyClass?: string }
 const { title, description, path = "/", bodyClass } = Astro.props;
+// Cookie banner and tracking loader, served by the Apporine admin panel. Off until PUBLIC_CONSENT_SRC is set.
+const env = import.meta.env;
+const consentSrc = env.PUBLIC_CONSENT_SRC as string | undefined;
 const canonical = new URL(path, "https://relyxus.com").toString();
 ---
 <!doctype html>
@@ -23,6 +26,11 @@ const canonical = new URL(path, "https://relyxus.com").toString();
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#05070C" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {consentSrc && (
+      <script is:inline defer src={consentSrc} data-site="relyxus" data-button="false" data-policy="/cookies"
+        data-ga4={env.PUBLIC_GA4_ID || undefined} data-clarity={env.PUBLIC_CLARITY_ID || undefined} data-apollo={env.PUBLIC_APOLLO_ID || undefined}
+        data-leadfeeder={env.PUBLIC_LEADFEEDER_SRC || undefined} data-rb2b={env.PUBLIC_RB2B_SRC || undefined}></script>
+    )}
   </head>
   <body class={bodyClass}>
     <a class="skip" href="#main">Skip to content</a>

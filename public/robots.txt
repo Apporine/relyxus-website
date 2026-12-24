@@ -1,4 +1,7 @@
+# Content signals (contentsignals.org): pages may be indexed and used to answer
+# questions, but not used to train AI models.
 User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 
 Sitemap: https://relyxus.com/sitemap.xml

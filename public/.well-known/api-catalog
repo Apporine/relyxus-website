@@ -1,0 +1,10 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://www.relyxus.com/mcp",
+      "service-desc": [{ "href": "https://www.relyxus.com/openapi.json", "type": "application/vnd.oai.openapi+json" }],
+      "service-doc": [{ "href": "https://www.relyxus.com/agents.md", "type": "text/markdown" }],
+      "status": [{ "href": "https://www.relyxus.com/api/health", "type": "application/json" }]
+    }
+  ]
+}

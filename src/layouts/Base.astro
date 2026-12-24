@@ -36,5 +36,9 @@ const canonical = new URL(path, "https://relyxus.com").toString();
     <a class="skip" href="#main">Skip to content</a>
     <slot />
     <Assistant />
+    <script>
+      import { registerTools } from "../scripts/webmcp";
+      registerTools();
+    </script>
   </body>
 </html>

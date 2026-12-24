@@ -1,0 +1,27 @@
+{
+  "specVersion": "0.9",
+  "host": { "displayName": "Relyxus", "identifier": "did:web:www.relyxus.com" },
+  "entries": [
+    {
+      "identifier": "urn:air:relyxus.com:website:mcp",
+      "displayName": "Relyxus website MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.relyxus.com/mcp/server-card",
+      "representativeQueries": [
+        "what does Relyxus do for banks",
+        "how is Relyxus priced",
+        "which incident reporting deadlines does Relyxus track"
+      ]
+    },
+    {
+      "identifier": "urn:air:relyxus.com:website:openapi",
+      "displayName": "Relyxus website API description",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://www.relyxus.com/openapi.json",
+      "representativeQueries": [
+        "what public endpoints does the Relyxus website offer",
+        "how do I check the Relyxus website API is up"
+      ]
+    }
+  ]
+}

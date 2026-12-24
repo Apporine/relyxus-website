@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run vigil:config && astro build",
+    "build": "npm run vigil:config && astro build && node scripts/agent-files.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "vigil:config": "esbuild scripts/vigil-config.ts --bundle --platform=node --format=esm --outfile=.vigil-config.mjs --log-level=warning && node .vigil-config.mjs"
@@ -20,6 +20,8 @@
     "@google/genai": "2.32.0",
     "@tabler/icons-webfont": "^3.19.0",
     "@vercel/blob": "^3.0.0",
-    "astro": "5.13.2"
+    "@vercel/functions": "^3.13.0",
+    "astro": "5.13.2",
+    "turndown": "^7.2.5"
   }
 }

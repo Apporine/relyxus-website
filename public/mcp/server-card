@@ -1,0 +1,8 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.relyxus/website",
+  "version": "1.0.0",
+  "title": "Relyxus website",
+  "description": "Read-only access to the public pages of relyxus.com.",
+  "remotes": [{ "type": "streamable-http", "url": "https://www.relyxus.com/mcp" }]
+}

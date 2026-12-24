@@ -1,0 +1,17 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Relyxus website", "version": "1.0.0", "description": "Public, read-only endpoints of relyxus.com." },
+  "servers": [{ "url": "https://www.relyxus.com" }],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "summary": "Model Context Protocol server (streamable HTTP, JSON-RPC 2.0)",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object" } } } },
+        "responses": { "200": { "description": "JSON-RPC response" }, "202": { "description": "Notification accepted" } }
+      }
+    },
+    "/api/health": {
+      "get": { "summary": "Health check", "responses": { "200": { "description": "The API is up" } } }
+    }
+  }
+}

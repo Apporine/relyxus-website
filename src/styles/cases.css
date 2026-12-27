@@ -35,27 +35,31 @@
 .btn-r{display:inline-flex;align-items:center;gap:10px;border:1px solid currentColor;border-radius:10px;padding:6px 6px 6px 14px;font-size:14.5px;font-weight:600;color:inherit;transition:gap .3s}
 .btn-r i{display:inline-flex;width:28px;height:28px;border-radius:7px;align-items:center;justify-content:center;background:var(--acc);color:var(--accfg);font-size:16px;font-style:normal}
 .btn-r:hover{gap:14px}
-.cc .qo{position:absolute;inset:0;z-index:3;background:#0A0C10;color:#fff;padding:24px;display:flex;flex-direction:column;transform:translateY(101%);transition:transform .42s cubic-bezier(.2,.8,.2,1);will-change:transform}
+/* hover panel: frosted glass tinted with the card's own colour, the card softly blurred behind it */
+.cc .qo{position:absolute;inset:0;z-index:3;color:var(--fg);background:linear-gradient(160deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.14) 55%,rgba(255,255,255,.26) 100%);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.35);border-radius:inherit;padding:24px;display:flex;flex-direction:column;transform:translateY(101%);transition:transform .42s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .cc.open .qo{transform:none}
 @media (hover:hover) and (pointer:fine){.cc[data-card]:hover .qo{transform:none}}
 .cc .qo .kv{display:flex;align-items:baseline;gap:12px;margin-top:14px}
 .cc .qo .kv b{font-family:var(--display);font-weight:700;font-size:44px;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cc .qo .kv span{font-size:14px;line-height:1.4;color:#D5DCE6}
+.cc .qo .mono{color:var(--sub)}
+.cc .qo .kv span{font-size:14px;line-height:1.4;color:var(--sub);font-weight:500}
 .cc .qo .rc{display:block;width:100%;height:auto;margin-top:12px}
-.cc .qo .rc .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.3,.7,.2,1) .15s}
-.cc .qo .rc .dot{opacity:0;transition:opacity .3s 1.1s}
+.cc .qo .rc .gl{stroke:var(--line)}
+.cc .qo .rc .was{stroke:var(--sub);opacity:.55}
+.cc .qo .rc .draw{stroke:var(--fg);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.3,.7,.2,1) .15s}
+.cc .qo .rc .dot{fill:var(--fg);opacity:0;transition:opacity .3s 1.1s}
 .cc .qo .rb{margin-top:14px;display:grid;gap:8px}
 .cc .qo .rb .trk{position:relative;height:22px;display:flex;align-items:center}
 .cc .qo .rb i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.3,.7,.2,1) .15s}
-.cc .qo .rb .bf{width:100%;background:#2A2F38}
-.cc .qo .rb .af{width:var(--w);background:#3DAE80;transition-delay:.55s}
-.cc .qo .rb em{position:relative;font-style:normal;font-size:13px;font-weight:600;padding-left:10px;color:#fff}
+.cc .qo .rb .bf{width:100%;background:var(--line)}
+.cc .qo .rb .af{width:var(--w);background:var(--fg);transition-delay:.55s}
+.cc .qo .rb em{position:relative;font-style:normal;font-size:13px;font-weight:600;padding-left:10px;color:var(--fg)}
 .cc .qo .rb .af + em{padding-left:calc(var(--w,3%) + 10px)}
 .cc .qo .rb .trk{height:26px}
-.cc .qo .rb em.g{color:#9FE1CB}
-.cc .qo .more{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.cc .qo .rb em.g{color:var(--fg);font-weight:700}
+.cc .qo .more{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .cc .qo .more b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em}
-.cc .qo .more span{display:block;font-size:12.5px;line-height:1.35;color:#B5C0D0;margin-top:2px}
+.cc .qo .more span{display:block;font-size:12.5px;line-height:1.35;color:var(--sub);margin-top:2px;font-weight:500}
 .cc .qo > *{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .cc .qo .kv{transition-delay:.1s}.cc .qo .rc,.cc .qo .rb{transition-delay:.12s}.cc .qo .more{transition-delay:.7s}.cc .qo .ft{transition-delay:.85s}
 .cc.open .qo > *,.cc.open .qo .draw{opacity:1;transform:none}
@@ -65,7 +69,7 @@
   .cc[data-card]:hover .qo .draw{stroke-dashoffset:0}.cc[data-card]:hover .qo .dot{opacity:1}.cc[data-card]:hover .qo .rb i{transform:none}
 }
 .cc .qo .ft{padding:0;margin-top:auto}
-.cc .qo .x{display:none;background:none;border:0;color:#B5C0D0;font-size:14.5px;cursor:pointer;padding:6px}
+.cc .qo .x{display:none;background:none;border:0;color:var(--sub);font-size:14.5px;cursor:pointer;padding:6px}
 @media (hover:none),(pointer:coarse){.cc.open .qo .x{display:inline}}
 .cc.next{cursor:default}
 .cc.next .hd{font-size:28px}

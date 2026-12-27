@@ -1,22 +1,44 @@
 ---
-// Glass card for one case study. Hovering raises the key result, clicking the
-// card slides the client's words up, and the button goes straight to the story.
+// Glass card for one case study. At rest it shows the client, the headline and a short summary.
+// Hovering (or tapping, on touch screens) replays the recovery: the result counts up, the
+// recovery line or bar draws itself, then the other key figures and a button to the full story.
 import type { CaseStudy } from "../../data/case-studies";
 import PartnerLogo from "./PartnerLogo.astro";
+import { recovery } from "../../lib/case-charts";
 interface Props { c: CaseStudy; n: number }
 const { c, n } = Astro.props;
-const key = c.featured[0];
+const res = c.hero[0];
+const num = parseFloat(res.value);
+const unit = res.value.replace(/^[\d.]+\s*/, "");
+const ch = c.impact.chart;
+const r = ch.type === "recovery" ? recovery(ch.after, ch.span, 320, 76, { l: 0, r: 4, t: 8, b: 8 }) : null;
+const was = ch.type === "recovery" ? recovery(ch.before, ch.span, 320, 76, { l: 0, r: 4, t: 8, b: 8 }) : null;
+const bar = ch.type === "bars" ? ch.bars[0] : null;
 ---
 <article class={`cc t-${c.theme}${c.theme === "night" ? " dots" : ""}`} data-card tabindex="0" aria-label={`${c.name} case study`}>
   <div class="top"><span class="mono">CASE STUDY</span><span class="ticks" aria-hidden="true"></span></div>
   <div class="nm"><span class="lp"><PartnerLogo slug={c.slug} height={c.slug === "techlogix" ? 28 : 23} /></span><span>{c.kind}</span></div>
   <p class="hd">{c.card}</p>
+  <p class="sm">{c.summary}</p>
   <div class="ft"><a class="btn-r" href={`/case-studies/${c.slug}`}>Read case study <i aria-hidden="true">→</i></a><span class="mono" style="color:var(--sub)">{String(n).padStart(2, "0")}</span></div>
-  <div class="kr" aria-hidden="true"><b>{key.value}</b><span>{key.label.toLowerCase()}</span></div>
   <div class="qo" aria-hidden="true">
-    <span class="mono" style="color:#B5C0D0">IN THEIR WORDS</span>
-    <q>{c.testimonial.quote}</q>
-    <span class="who">{c.testimonial.role}</span>
-    <div class="ft"><a class="btn-r" href={`/case-studies/${c.slug}`} style="--acc:#fff;--accfg:#0A0C10" tabindex="-1">Read the full case study <i aria-hidden="true">→</i></a><button type="button" class="x" data-close tabindex="-1">Close</button></div>
+    <span class="mono" style="color:#B5C0D0">{`${c.name.toUpperCase()}, THE RESULT`}</span>
+    <div class="kv"><b data-count={num} data-unit={unit}>{res.value}</b><span>{res.label}</span></div>
+    {r && was ? (
+      <svg class="rc" viewBox="0 0 320 76" aria-hidden="true">
+        <line x1="0" y1={r.top} x2="320" y2={r.top} stroke="#24413A" />
+        <line x1="0" y1={r.low} x2="320" y2={r.low} stroke="#24413A" />
+        <path d={was.d} fill="none" stroke="#6B7F76" stroke-width="1.4" stroke-dasharray="4 4" />
+        <path class="draw" d={r.d} fill="none" stroke="#3DAE80" stroke-width="2.6" pathLength="1" />
+        <circle class="dot" cx={r.backX} cy={r.top} r="4.5" fill="#3DAE80" />
+      </svg>
+    ) : bar ? (
+      <div class="rb" aria-hidden="true">
+        <div class="trk"><i class="bf"></i><em>{bar.beforeText}</em></div>
+        <div class="trk" style={`--w:${Math.max(2.5, (bar.after / bar.before) * 100)}%`}><i class="af"></i><em class="g">{bar.afterText}</em></div>
+      </div>
+    ) : null}
+    <div class="more">{c.featured.slice(1).map((s) => <div><b>{s.value}</b><span>{s.label}</span></div>)}</div>
+    <div class="ft"><a class="btn-r" href={`/case-studies/${c.slug}`} style="--acc:#3DAE80;--accfg:#fff" tabindex="-1">Read case study <i aria-hidden="true">→</i></a><button type="button" class="x" data-close tabindex="-1">Close</button></div>
   </div>
 </article>

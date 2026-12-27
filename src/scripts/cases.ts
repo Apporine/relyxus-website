@@ -14,15 +14,31 @@ function cards() {
       qo.setAttribute("aria-hidden", String(!open));
       inner.forEach((el) => (el.tabIndex = open ? 0 : -1));
     };
+    // The result counts up from zero each time the summary panel opens.
+    const num = card.querySelector<HTMLElement>("[data-count]");
+    let raf = 0;
+    const count = () => {
+      if (!num) return;
+      const end = parseFloat(num.dataset.count || "0"), unit = num.dataset.unit || "", dec = String(end).includes(".") ? 1 : 0;
+      cancelAnimationFrame(raf);
+      if (still()) { num.textContent = `${end.toFixed(dec)} ${unit}`.trim(); return; }
+      const t0 = performance.now(), dur = 950;
+      const tick = (t: number) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        num.textContent = `${(end * e).toFixed(dec)} ${unit}`.trim(); if (k < 1) raf = requestAnimationFrame(tick); };
+      num.textContent = `0 ${unit}`.trim(); raf = requestAnimationFrame(tick);
+    };
+    card.addEventListener("pointerenter", (e) => { if ((e as PointerEvent).pointerType === "mouse") count(); });
     card.addEventListener("click", (e) => {
       const t = e.target as HTMLElement;
       if (t.closest("[data-close]")) { set(false); return; }
       if (t.closest("a")) return;
-      set(!card.classList.contains("open"));
+      // With a mouse the summary is already showing on hover, so a click opens the full story.
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) { const a = card.querySelector<HTMLAnchorElement>(".qo a"); if (a) { location.href = a.href; return; } }
+      const open = !card.classList.contains("open"); set(open); if (open) count();
     });
     card.addEventListener("keydown", (e) => {
       if (e.target !== card) return;
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(!card.classList.contains("open")); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const open = !card.classList.contains("open"); set(open); if (open) count(); }
       if (e.key === "Escape") set(false);
     });
   });

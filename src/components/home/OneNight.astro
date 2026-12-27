@@ -1,120 +1,171 @@
 ---
 // Section 9, One real night: a 90 second film of a real card payments outage.
-// A short silent preview plays on its own; "Watch with sound" plays the full film from the start.
+// Cinematic layout: the film fills the width the screen allows and the title sits on the film.
+// Click anywhere on the film to play or pause. Sound is on whenever the browser allows it.
 const FILM = "/media/one-night/one-real-night.mp4";
 const PREVIEW = "/media/one-night/one-real-night-preview.mp4";
 const POSTER = "/media/one-night/one-real-night.jpg";
 const CAPTIONS = "/media/one-night/one-real-night.en.vtt";
 ---
 <section class="r-night" id="one-night" aria-labelledby="night-title">
-  <div class="wrap in">
-    <div class="night">
-      <div class="clock"><span class="ck fl">11:48 PM</span><small class="ckd">Thursday night, card payments failing across the UK</small></div>
-      <div>
-        <h2 id="night-title">One real night, from the first alert to the board report.</h2>
-        <p class="lede">A real outage at a firm that runs card payments for banks, told in 90 seconds. Every product screen in it is the real Relyxus console.</p>
-      </div>
+  <div class="stagec" data-state="preview" data-paused="false" data-muted="true">
+    <div class="ttl">
+      <h2 id="night-title">One real night.</h2>
+      <p>A real card payments outage, from the first alert to the board report, in 90 seconds. Every screen in it is the real Relyxus console.</p>
     </div>
-    <div class="stagec" data-state="preview">
-      <div class="scr">
-        <video class="nv" muted playsinline loop preload="metadata" poster={POSTER} aria-label="One real night, a 90 second film about Relyxus" data-film={FILM} data-preview={PREVIEW}>
-          <track kind="captions" srclang="en" label="English" src={CAPTIONS} />
-        </video>
-        <button class="watch" type="button"><span class="pl" aria-hidden="true"></span><span><b>Watch with sound</b><small>90 seconds</small></span></button>
-        <div class="ctl" aria-hidden="true">
-          <button class="cb pp" type="button" aria-label="Pause"><i class="ti ti-player-pause"></i></button>
-          <div class="prog"><div class="pf"></div></div>
-          <span class="tm">0:00</span>
-          <button class="cb cc" type="button" aria-label="Show captions" aria-pressed="false">CC</button>
-          <button class="cb snd" type="button" aria-label="Mute"><i class="ti ti-volume"></i></button>
-        </div>
-        <div class="endc">
-          <p>Every bank goes down. The best come back first.</p>
-          <div class="eb"><a class="btn-w" href="/replay#send">Replay my outage</a><button class="again" type="button">Watch again</button></div>
-        </div>
-      </div>
+    <div class="scr">
+    <video class="nv" muted playsinline loop preload="metadata" poster={POSTER} data-film={FILM} data-preview={PREVIEW}>
+      <track kind="captions" srclang="en" label="English" src={CAPTIONS} />
+    </video>
+    <button class="hit" type="button" aria-label="Play the film with sound"></button>
+    <span class="bigp" aria-hidden="true"></span>
+    <button class="sndc" type="button"><i class="ti ti-volume-off" aria-hidden="true"></i><span>Play with sound</span></button>
+    <div class="ctl">
+      <button class="cb pp" type="button" aria-label="Pause"><i class="ti ti-player-pause" aria-hidden="true"></i></button>
+      <div class="prog" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0"><div class="pf"></div></div>
+      <span class="tm">0:00 / 1:30</span>
+      <button class="cb cc" type="button" aria-label="Captions" aria-pressed="false"><i class="ti ti-badge-cc" aria-hidden="true"></i></button>
+      <button class="cb snd" type="button" aria-label="Mute"><i class="ti ti-volume" aria-hidden="true"></i></button>
+    </div>
+    <div class="endc">
+      <p>Every bank goes down. The best come back first.</p>
+      <div class="eb"><a class="btn-w" href="/replay#send">Replay my outage</a><button class="again" type="button"><i class="ti ti-rotate" aria-hidden="true"></i>Watch again</button></div>
+    </div>
     </div>
   </div>
 </section>
 <style is:global>
-.r-night{position:relative;overflow:hidden;padding:110px 0 96px;background:#000;color:#F4F6FA}
-.r-night::before{content:"";position:absolute;left:50%;top:-340px;width:1400px;height:700px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(255,107,74,.28),rgba(127,160,214,.16) 55%,transparent 80%);filter:blur(10px)}
-.r-night .in{position:relative}
-.r-night .night{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:36px}
-.r-night .clock{font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:500;font-size:clamp(72px,11vw,152px);line-height:.82;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.r-night .clock small{display:block;font-family:var(--body);font-size:15px;letter-spacing:0;font-weight:500;color:#C3CBD8;margin-top:16px;line-height:1.4;white-space:normal}
-.r-night h2{font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:500;letter-spacing:-.035em;line-height:1.04;margin:0 0 14px;font-size:clamp(32px,3.6vw,48px);color:#F4F6FA;text-wrap:balance}
-.r-night .lede{font-size:17px;line-height:1.55;color:#C3CBD8;margin:0;max-width:52ch}
-.r-night .fl{--k:#F4F6FA;--acc:#FF6B4A;--acc2:#FF9A7A;background-image:linear-gradient(100deg,var(--k) 0%,var(--k) 4%,var(--acc) 16%,var(--acc2) 24%,var(--k) 36%,var(--k) 50%,var(--k) 54%,var(--acc) 66%,var(--acc2) 74%,var(--k) 86%,var(--k) 100%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:r-flow 6s linear infinite}
-.r-night .stagec{position:relative;border:1px solid #1E2430;border-radius:18px;overflow:hidden;background:#05070A;box-shadow:0 60px 120px rgba(0,0,0,.65)}
-.r-night .scr{position:relative;aspect-ratio:16/9}
-.r-night video{display:block;width:100%;height:100%;object-fit:cover;background:#05070A}
-.r-night video::cue{font-family:var(--body);font-size:20px;line-height:1.4;color:#fff;background:rgba(0,0,0,.72)}
-.r-night .watch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;padding:14px 26px 14px 14px;border:0;border-radius:999px;background:#fff;color:#05070A;cursor:pointer;box-shadow:0 20px 60px rgba(0,0,0,.55);transition:transform .25s cubic-bezier(.2,.7,.1,1),opacity .3s}
-.r-night .watch:hover{transform:translate(-50%,-50%) scale(1.04)}
-.r-night .watch .pl{width:52px;height:52px;border-radius:50%;background:#05070A;position:relative;flex:none}
-.r-night .watch .pl::after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
-.r-night .watch b{display:block;font:650 18px/1.2 var(--body);text-align:left;white-space:nowrap}
-.r-night .watch small{display:block;font:500 14px/1.3 var(--body);color:#3A4558;text-align:left}
-.r-night .ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0));opacity:0;pointer-events:none;transition:opacity .3s}
-.r-night .cb{all:unset;cursor:pointer;display:grid;place-items:center;min-width:40px;height:40px;border-radius:10px;color:#fff;font:650 14px var(--body);background:rgba(255,255,255,.12)}
+.r-night{--gut:clamp(16px,2.2vw,40px);position:relative;background:#000;color:#F4F6FA;padding:84px var(--gut) 40px;scroll-margin-top:0}
+.r-night .stagec{position:relative;margin:0 auto;width:min(100%,calc((100svh - 124px) * 16 / 9));max-width:1760px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#05070A;box-shadow:0 0 0 1px #1A1F29}
+.r-night .scr{position:absolute;inset:0}
+.r-night video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:#05070A}
+.r-night video::cue{font-family:var(--body);font-size:22px;line-height:1.4;color:#fff;background:rgba(0,0,0,.78)}
+.r-night .hit{all:unset;position:absolute;inset:0;cursor:pointer;z-index:1}
+.r-night .ttl{position:absolute;left:0;right:0;top:0;z-index:2;padding:clamp(24px,3.4vw,56px) clamp(24px,3.6vw,64px) 140px;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 100%);pointer-events:none;transition:opacity .6s ease}
+.r-night h2{margin:0;font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:600;font-size:clamp(40px,5.4vw,96px);line-height:.95;letter-spacing:-.045em;color:#fff}
+.r-night .ttl p{margin:18px 0 0;max-width:46ch;font:500 clamp(16px,1.25vw,20px)/1.5 var(--body);color:#E3E8F0;text-wrap:pretty}
+.r-night .bigp{position:absolute;left:50%;top:50%;z-index:2;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:rgba(255,255,255,.94);pointer-events:none;opacity:0;transform:scale(.9);transition:opacity .25s,transform .25s}
+.r-night .bigp::after{content:"";position:absolute;left:35px;top:28px;border-style:solid;border-width:16px 0 16px 25px;border-color:transparent transparent transparent #05070A}
+.r-night .sndc{position:absolute;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:3;display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(10,12,16,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font:600 15px var(--body);cursor:pointer;transition:opacity .3s,background .2s}
+.r-night .sndc:hover{background:rgba(10,12,16,.9)}
+.r-night .sndc i{font-size:20px}
+.r-night .ctl{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:14px;padding:44px clamp(16px,2vw,28px) clamp(14px,1.6vw,22px);background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,0));opacity:0;pointer-events:none;transition:opacity .35s}
+.r-night .cb{all:unset;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:#fff}
+.r-night .cb:hover{background:rgba(255,255,255,.14)}
 .r-night .cb[aria-pressed="true"]{background:#fff;color:#05070A}
-.r-night .cb i{font-size:20px}
-.r-night .prog{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.22);cursor:pointer;position:relative}
-.r-night .pf{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:linear-gradient(90deg,#FF6B4A,#7FA0D6,#3DAE80)}
-.r-night .tm{font:600 14px var(--body);color:#fff;font-variant-numeric:tabular-nums;min-width:40px}
-.r-night .endc{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;background:#05070A;opacity:0;pointer-events:none;transition:opacity .4s}
-.r-night .endc p{margin:0;font-family:var(--display);font-weight:500;letter-spacing:-.03em;font-size:clamp(24px,3vw,40px);color:#F4F6FA;padding:0 20px}
+.r-night .cb i{font-size:22px}
+.r-night .prog{flex:1;height:22px;cursor:pointer;position:relative}
+.r-night .prog::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:rgba(255,255,255,.28)}
+.r-night .pf{position:absolute;left:0;top:9px;height:4px;width:0;border-radius:4px;background:#fff}
+.r-night .tm{font:600 14px var(--body);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-night .endc{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:26px;text-align:center;background:#05070A;opacity:0;pointer-events:none;transition:opacity .4s}
+.r-night .endc p{margin:0;padding:0 24px;font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1.05;font-size:clamp(28px,3.6vw,56px);color:#fff;text-wrap:balance}
 .r-night .eb{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.r-night .btn-w,.r-night .again{font:600 16px var(--body);border-radius:999px;padding:12px 22px;cursor:pointer;text-decoration:none}
+.r-night .btn-w,.r-night .again{display:inline-flex;align-items:center;gap:8px;font:600 16px var(--body);border-radius:999px;padding:13px 24px;cursor:pointer;text-decoration:none}
 .r-night .btn-w{background:#fff;color:#05070A}
-.r-night .again{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
-.r-night .stagec[data-state="film"] .watch,.r-night .stagec[data-state="ended"] .watch{opacity:0;pointer-events:none}
-.r-night .stagec[data-state="film"] .ctl{opacity:1;pointer-events:auto}
-.r-night .stagec[data-state="ended"] .endc{opacity:1;pointer-events:auto}
-.r-night button:focus-visible,.r-night a:focus-visible{outline:2px solid #7FA0D6;outline-offset:3px}
-@media (max-width:980px){.r-night .night{grid-template-columns:1fr;gap:20px}}
-@media (max-width:560px){.r-night .watch{padding:8px 18px 8px 8px;gap:10px}.r-night .watch b{font-size:16px}.r-night .watch small{font-size:13px}.r-night .watch .pl{width:42px;height:42px}.r-night .watch .pl::after{left:17px;top:12px}.r-night .tm{display:none}}
+.r-night .again{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.r-night .again i{font-size:18px}
+/* film playing: title and corner chip step back, controls show on movement */
+.r-night [data-state="film"] .ttl{opacity:0}
+.r-night [data-state="film"][data-intro="true"] .ttl{opacity:1}
+.r-night [data-state="film"][data-paused="true"] .ttl{opacity:1}
+.r-night [data-state="film"][data-paused="true"] .bigp{opacity:1;transform:none}
+.r-night [data-state="film"] .ctl{pointer-events:auto}
+.r-night [data-state="film"][data-idle="false"] .ctl,.r-night [data-state="film"][data-paused="true"] .ctl,.r-night [data-state="film"]:focus-within .ctl{opacity:1}
+.r-night [data-muted="false"] .sndc,.r-night [data-state="ended"] .sndc{opacity:0;pointer-events:none}
+.r-night [data-state="film"] .sndc{bottom:86px}
+.r-night [data-state="ended"] .endc{opacity:1;pointer-events:auto}
+.r-night [data-state="ended"] .ttl{opacity:0}
+.r-night button:focus-visible,.r-night a:focus-visible,.r-night .prog:focus-visible{outline:2px solid #7FA0D6;outline-offset:3px}
+.r-night .hit:focus-visible{outline:2px solid #7FA0D6;outline-offset:-4px;border-radius:20px}
+@media (max-width:760px){
+  .r-night{padding:88px 0 32px}
+  .r-night .stagec{width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;background:#000;overflow:visible}
+  .r-night .ttl{position:static;padding:0 20px 22px;background:none}
+  .r-night h2{font-size:44px}
+  .r-night .ttl p{font-size:16px;margin-top:12px}
+  .r-night [data-state="film"] .ttl,.r-night [data-state="ended"] .ttl{opacity:1}
+  .r-night .scr{position:relative;inset:auto;aspect-ratio:16/9;overflow:hidden}
+  .r-night .bigp{width:64px;height:64px;margin:-32px 0 0 -32px}
+  .r-night .bigp::after{left:25px;top:20px;border-width:12px 0 12px 18px}
+  .r-night .endc{gap:16px}
+  .r-night .endc p{font-size:22px}
+  .r-night .btn-w,.r-night .again{font-size:14px;padding:10px 16px}
+  .r-night .sndc{height:38px;font-size:14px;padding:0 14px 0 10px;right:12px;bottom:12px}
+  .r-night [data-state="film"] .sndc{bottom:60px}
+  .r-night .ctl{gap:4px;padding:28px 6px 4px}
+  .r-night .tm{display:none}
+}
 </style>
 <script>
 const box = document.querySelector<HTMLElement>(".r-night .stagec")!;
 const v = box.querySelector<HTMLVideoElement>("video")!;
-const watch = box.querySelector<HTMLButtonElement>(".watch")!, again = box.querySelector<HTMLButtonElement>(".again")!;
+const hit = box.querySelector<HTMLButtonElement>(".hit")!, again = box.querySelector<HTMLButtonElement>(".again")!;
+const sndc = box.querySelector<HTMLButtonElement>(".sndc")!, sndcTxt = sndc.querySelector("span")!;
 const pp = box.querySelector<HTMLButtonElement>(".pp")!, snd = box.querySelector<HTMLButtonElement>(".snd")!, cc = box.querySelector<HTMLButtonElement>(".cc")!;
 const prog = box.querySelector<HTMLElement>(".prog")!, pf = box.querySelector<HTMLElement>(".pf")!, tm = box.querySelector<HTMLElement>(".tm")!;
-const ctl = box.querySelector<HTMLElement>(".ctl")!;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const film = v.dataset.film!, preview = v.dataset.preview!;
-let state = "preview", seen = false;
+let state = "preview", autoTried = false, scrollPaused = false, idleT = 0, introT = 0;
 const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, val: string) => { try { localStorage.setItem(k, val); } catch {} } };
 const track = () => v.textTracks[0];
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const activated = () => { const ua = (navigator as any).userActivation; return ua ? !!ua.hasBeenActive : false; };
+const wantsSound = () => store.get("rx-night-sound") !== "off";
 
-function setState(s: string) { state = s; box.dataset.state = s; ctl.setAttribute("aria-hidden", s === "film" ? "false" : "true"); }
-function startPreview() { if (reduce) return; if (!v.src.endsWith(preview)) { v.src = preview; v.loop = true; v.muted = true; } v.play().catch(() => {}); }
-function playFilm() {
-  setState("film"); v.loop = false; if (!v.src.endsWith(film)) v.src = film;
-  v.currentTime = 0; v.muted = store.get("rx-night-sound") === "off"; syncSound();
-  v.play().catch(() => { v.muted = true; syncSound(); v.play().catch(() => {}); });
-  store.set("rx-night-watched", "1");
+function setState(s: string) { state = s; box.dataset.state = s; syncAll(); }
+function syncAll() {
+  box.dataset.paused = String(v.paused);
+  box.dataset.muted = String(v.muted);
+  pp.setAttribute("aria-label", v.paused ? "Play" : "Pause");
+  pp.innerHTML = `<i class="ti ${v.paused ? "ti-player-play" : "ti-player-pause"}" aria-hidden="true"></i>`;
+  snd.setAttribute("aria-label", v.muted ? "Turn sound on" : "Mute");
+  snd.innerHTML = `<i class="ti ${v.muted ? "ti-volume-off" : "ti-volume"}" aria-hidden="true"></i>`;
+  sndcTxt.textContent = state === "preview" ? "Play with sound" : "Turn sound on";
+  hit.setAttribute("aria-label", state === "preview" ? "Play the film with sound" : v.paused ? "Play the film" : "Pause the film");
 }
-function syncSound() { snd.setAttribute("aria-label", v.muted ? "Turn sound on" : "Mute"); snd.innerHTML = `<i class="ti ${v.muted ? "ti-volume-off" : "ti-volume"}"></i>`; }
-function syncPlay() { pp.setAttribute("aria-label", v.paused ? "Play" : "Pause"); pp.innerHTML = `<i class="ti ${v.paused ? "ti-player-play" : "ti-player-pause"}"></i>`; }
+function startPreview() { if (reduce) return; if (!v.src.endsWith(preview)) { v.src = preview; v.loop = true; v.muted = true; } v.play().catch(() => {}); }
+function startFilm(sound: boolean) {
+  setState("film"); v.loop = false; if (!v.src.endsWith(film)) v.src = film;
+  v.currentTime = 0; v.muted = !sound;
+  v.play().catch(() => { v.muted = true; syncAll(); v.play().catch(() => syncAll()); });
+  store.set("rx-night-watched", "1"); wake();
+  // The title stays on screen for the opening seconds, then steps back for the film.
+  box.dataset.intro = "true"; clearTimeout(introT); introT = window.setTimeout(() => { box.dataset.intro = "false"; }, 4200);
+}
+function toggle() { if (v.paused) v.play().catch(() => {}); else v.pause(); scrollPaused = false; wake(); }
+function wake() { box.dataset.idle = "false"; clearTimeout(idleT); idleT = window.setTimeout(() => { if (!v.paused) box.dataset.idle = "true"; }, 2600); }
 
-watch.onclick = playFilm;
-again.onclick = playFilm;
-pp.onclick = () => { v.paused ? v.play().catch(() => {}) : v.pause(); };
-snd.onclick = () => { v.muted = !v.muted; store.set("rx-night-sound", v.muted ? "off" : "on"); syncSound(); };
+hit.onclick = () => { if (state === "preview") startFilm(true); else if (state === "film") toggle(); };
+sndc.onclick = () => { if (state === "preview") { startFilm(true); return; } v.muted = false; store.set("rx-night-sound", "on"); syncAll(); };
+again.onclick = () => startFilm(true);
+pp.onclick = toggle;
+snd.onclick = () => { v.muted = !v.muted; store.set("rx-night-sound", v.muted ? "off" : "on"); syncAll(); };
 cc.onclick = () => { const on = cc.getAttribute("aria-pressed") !== "true"; cc.setAttribute("aria-pressed", String(on)); const t = track(); if (t) t.mode = on ? "showing" : "hidden"; };
-prog.onclick = (e) => { if (state !== "film" || !v.duration) return; const r = prog.getBoundingClientRect(); v.currentTime = ((e.clientX - r.left) / r.width) * v.duration; };
-v.addEventListener("play", syncPlay); v.addEventListener("pause", syncPlay);
-v.addEventListener("timeupdate", () => { if (state !== "film" || !v.duration) return; pf.style.width = (v.currentTime / v.duration) * 100 + "%"; tm.textContent = mmss(v.currentTime); });
+const seek = (x: number) => { if (state !== "film" || !v.duration) return; const r = prog.getBoundingClientRect(); v.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * v.duration; };
+prog.onclick = (e) => seek(e.clientX);
+prog.onkeydown = (e) => { if (state !== "film") return; if (e.key === "ArrowRight") v.currentTime = Math.min(v.duration, v.currentTime + 5); else if (e.key === "ArrowLeft") v.currentTime = Math.max(0, v.currentTime - 5); };
+box.addEventListener("pointermove", wake);
+box.addEventListener("keydown", (e) => { if (state === "film" && (e.key === " " || e.key === "k") && e.target === hit) { e.preventDefault(); toggle(); } });
+["play", "pause", "volumechange"].forEach((ev) => v.addEventListener(ev, syncAll));
+v.addEventListener("timeupdate", () => {
+  if (state !== "film" || !v.duration) return;
+  pf.style.width = (v.currentTime / v.duration) * 100 + "%";
+  tm.textContent = `${mmss(v.currentTime)} / ${mmss(v.duration)}`;
+  prog.setAttribute("aria-valuenow", String(Math.round(v.currentTime)));
+});
 v.addEventListener("ended", () => { if (state === "film") setState("ended"); });
 if (track()) track().mode = "hidden";
+syncAll();
 
 new IntersectionObserver((e) => {
   const inView = e[0].isIntersecting;
-  if (state === "preview") { if (inView) { startPreview(); seen = true; } else if (seen) v.pause(); }
-  else if (state === "film" && !inView && !v.paused) v.pause();
-}, { threshold: 0.35 }).observe(box);
+  if (inView) {
+    if (state === "preview") {
+      // Sound plays straight away when the visitor has already interacted with the page and has not muted it before.
+      if (!autoTried && !reduce && activated() && wantsSound()) { autoTried = true; startFilm(true); }
+      else startPreview();
+    } else if (state === "film" && scrollPaused) { scrollPaused = false; v.play().catch(() => {}); }
+  } else if (!v.paused) { v.pause(); if (state === "film") scrollPaused = true; }
+}, { threshold: 0.6 }).observe(box);
 </script>

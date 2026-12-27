@@ -52,6 +52,7 @@
 @media (max-width:900px){.r-rep .pm{grid-template-columns:1fr}.r-rep .inner{padding:0 24px}}
 </style>
 <script>
+import { isScrolling, pacer } from "../../scripts/motion";
 const root = document.querySelector<HTMLElement>(".r-rep")!;
 const LN: [string, string, [number, string] | null][] = [["03:12", "412 alerts fired. Pages sent to the payments, platform and network rotas", null], ["03:31", "First engineer online, starts checking dashboards", [0, "17 min found: nobody owned it. Relyxus would have called Sam at 03:14"]], ["03:58", "Bridge call opened, 9 people joined", null], ["04:46", "Release 4.18.2 spotted in the deploy log", [1, "70 min found: arguing without evidence. Vigil would have shown it at 03:19"]], ["05:20", "Rollback approved by the duty manager, by email", [2, "31 min found: waiting for approval. Two passkeys would have taken 3 minutes"]], ["05:26", "Customers can pay again", [3, "5 min found: manual rollback steps"]], ["Next day", "Regulator report written from chat history and memory", [4, "Relyxus would have had the FCA draft ready at 03:31"]]];
 const lines = root.querySelector<HTMLElement>(".lines")!; const G: [HTMLElement, HTMLElement, number][] = [];
@@ -66,6 +67,7 @@ function fA(dt: number) {
   shown = shown + (found - shown) * Math.min(1, dt * 5); fd.textContent = String(Math.round(shown));
 }
 let vis = false, last = 0; new IntersectionObserver((e) => (vis = e[0].isIntersecting), { threshold: 0.2 }).observe(root);
-function loop(ts: number) { const t = ts / 1000, dt = Math.min(0.05, t - last || 0.016); last = t; if (vis) fA(dt); requestAnimationFrame(loop); }
+const pace = pacer(30);
+function loop(ts: number) { if (vis && !isScrolling() && pace(ts)) { const t = ts / 1000, dt = Math.min(0.1, t - last || 0.033); last = t; fA(dt); } else if (!vis) last = ts / 1000; requestAnimationFrame(loop); }
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) { fA(14); fA(1); } else requestAnimationFrame(loop);
 </script>

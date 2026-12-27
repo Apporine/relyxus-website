@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "vigil:config": "esbuild scripts/vigil-config.ts --bundle --platform=node --format=esm --outfile=.vigil-config.mjs --log-level=warning && node .vigil-config.mjs",
-    "pdfs": "astro build && node scripts/case-pdfs.mjs"
+    "pdfs": "astro build && node scripts/case-pdfs.mjs",
+    "icons": "python3 scripts/icons.py"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.2.8",

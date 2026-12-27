@@ -102,6 +102,7 @@
 </style>
 
 <script>
+import { isScrolling, pacer } from "../../scripts/motion";
 type Reg = { n: string; c: string; big: string; owe: string; trig: string; dh: number; t0: number; dr: number; to: string; f: [string, string][]; g: string };
 const root = document.querySelector<HTMLElement>(".r-ob");
 if (root) {
@@ -198,7 +199,8 @@ if (root) {
   if (reduce) { T = 1.4; frame(0, 0); }
   else {
     let last = 0, raf = 0, visible = false;
-    const loop = (ts: number) => { const t = ts / 1000, dt = Math.min(0.05, t - last || 0.016); last = t; frame(dt, t); raf = requestAnimationFrame(loop); };
+    const pace = pacer(30);
+    const loop = (ts: number) => { if (!isScrolling() && pace(ts)) { const t = ts / 1000, dt = Math.min(0.1, t - last || 0.033); last = t; frame(dt, t); } raf = requestAnimationFrame(loop); };
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !visible) { visible = true; last = performance.now() / 1000; raf = requestAnimationFrame(loop); }
       else if (!e.isIntersecting && visible) { visible = false; cancelAnimationFrame(raf); }

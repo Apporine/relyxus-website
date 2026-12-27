@@ -33,11 +33,7 @@ const order = c.layout === "story"
   ? ["at-a-glance", "inside-a-real-incident", "who-did-what", "the-challenge", "our-deployment", "the-impact", "for-your-board", "safe-to-run", "what-comes-next"]
   : ["at-a-glance", "the-impact", "the-challenge", "inside-a-real-incident", "who-did-what", "our-deployment", "for-your-board", "safe-to-run", "what-comes-next"];
 const toc = order.map((id) => [id, names[id]]);
-const lines = c.incident.lines;
-const strip = c.layout === "story"
-  ? [lines.find((l) => l.tone === "fault"), lines.find((l) => /cause/i.test(l.text)), lines.find((l) => l.tone === "ok"), lines[lines.length - 1]].filter(Boolean)
-  : [];
-const stripText = ["Card payments fail", "Cause on screen", "Payments back", "Notice signed by people"];
+const strip = c.strip ?? [];
 const flow = c.theme === "night" ? "night" : c.theme;
 ---
 <Base title={`${c.name} case study | Relyxus`} description={c.description} path={`/case-studies/${c.slug}`}>
@@ -58,7 +54,7 @@ const flow = c.theme === "night" ? "night" : c.theme;
     </section>
     {strip.length > 0 && (
       <section class="w st-strip" aria-label="The night in four moments">
-        <ol>{strip.map((l, i) => <li><span class="mono">{l!.time}</span><b>{stripText[i]}</b></li>)}</ol>
+        <ol>{strip.map((l) => <li><span class="mono">{l.time}</span><b>{l.text}</b></li>)}</ol>
       </section>
     )}
 
@@ -121,7 +117,7 @@ const flow = c.theme === "night" ? "night" : c.theme;
                       <line x1="48" y1={rAfter.low} x2={W - 16} y2={rAfter.low} stroke="#24413A" />
                       <text x="0" y={rAfter.top + 5} fill="#8FA49B" font-size="14">100%</text>
                       <text x="0" y={rAfter.low + 5} fill="#8FA49B" font-size="14">Down</text>
-                      {ticks.map((t) => <text x={rAfter.x(t) - 8} y={H - 12} fill="#8FA49B" font-size="14">{t === ch.span ? `${t} min` : t}</text>)}
+                      {ticks.map((t) => <text x={t === ch.span ? W - 16 : rAfter.x(t) - 8} text-anchor={t === ch.span ? "end" : "start"} y={H - 12} fill="#8FA49B" font-size="14">{t === ch.span ? `${t} min` : t}</text>)}
                       <path class="draw slow" d={rBefore.d} fill="none" stroke="#6B7F76" stroke-width="1.8" stroke-dasharray="5 5" />
                       <path class="draw" d={rAfter.d} fill="none" stroke="#3DAE80" stroke-width="3.2" />
                       <circle cx={rAfter.backX} cy={rAfter.top} r="6" fill="#3DAE80" />

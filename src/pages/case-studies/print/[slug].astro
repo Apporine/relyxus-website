@@ -1,0 +1,176 @@
+---
+// Two page A4 layout of a case study, rendered to PDF by scripts/case-pdfs.mjs.
+// Not linked from the site; the story pages link to the finished PDF instead.
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@fontsource/ibm-plex-sans/600.css";
+import Wordmark from "../../../components/Wordmark.astro";
+import { caseStudies, safety, type CaseStudy } from "../../../data/case-studies";
+
+export function getStaticPaths() {
+  return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: CaseStudy };
+
+const themes: Record<string, { a: string; b: string; fg: string; sub: string; deep: string; lines: string }> = {
+  coral: { a: "#FF9A7E", b: "#FF6B4A", fg: "#2A0E06", sub: "#4A1C0E", deep: "#C2452D", lines: "rgba(255,255,255,.42)" },
+  silver: { a: "#F2F5FA", b: "#C9D3E6", fg: "#0B1A33", sub: "#2A3A55", deep: "#2B4F94", lines: "rgba(255,255,255,.8)" },
+  mint: { a: "#DDF5EA", b: "#9FDDC2", fg: "#06281B", sub: "#1D4A38", deep: "#17694A", lines: "rgba(255,255,255,.6)" },
+  night: { a: "#1B2433", b: "#0A0C10", fg: "#FFFFFF", sub: "#D5DCE6", deep: "#3DAE80", lines: "rgba(255,255,255,.12)" },
+};
+const t = themes[c.theme] ?? themes.coral;
+
+// Contour lines for the header band, drawn once at build time.
+const waves = Array.from({ length: 22 }, (_, i) => {
+  const base = -40 + i * 18;
+  let d = `M -20 ${base}`;
+  for (let x = 0; x <= 820; x += 20) {
+    const y = base + Math.sin(x / 95 + i * 0.35) * 16 + Math.sin(x / 41 + i) * 4;
+    d += ` L ${x} ${y.toFixed(1)}`;
+  }
+  return d;
+});
+const quote = c.testimonial;
+const approved = c.board.evidence.match(/December \d{4}/)?.[0] ?? "";
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex" />
+<title>{c.name} case study | Relyxus</title>
+<style is:global>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:'Geist Variable',system-ui,sans-serif;color:#0A0C10;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.pg:last-child{page-break-after:auto;break-after:auto}
+.d{font-family:'Bricolage Grotesque Variable',serif;letter-spacing:-.025em}
+.m{font-family:'Geist Mono Variable',monospace;letter-spacing:.06em;text-transform:uppercase}
+.band{position:relative;height:86mm;padding:12mm 14mm 0;overflow:hidden}
+.band svg.w{position:absolute;inset:0;width:100%;height:100%}
+.band .top{position:relative;display:flex;justify-content:space-between;align-items:center}
+.band .top .m{font-size:14px;font-weight:600}
+.band h1{position:relative;font-size:32px;line-height:1.08;font-weight:700;margin-top:14mm;max-width:168mm}
+.band p{position:relative;font-size:15px;line-height:1.5;margin-top:5mm;max-width:160mm;font-weight:500}
+.body{display:grid;grid-template-columns:62mm 1fr;gap:9mm;padding:8mm 14mm 0}
+.snap{background:#F4F5F7;border-radius:4mm;padding:6mm 5.5mm;align-self:start}
+.snap h2{font-size:22px;font-weight:700}
+.snap dl{margin-top:4mm}
+.snap dt{font-size:14px;font-weight:700;color:#3A4250;margin-top:3.2mm}
+.snap dd{font-size:14px;line-height:1.4}
+.snap .res{margin-top:6mm;padding-top:5mm;border-top:1px solid #D5DAE2}
+.snap .res b{display:block;font-family:'Bricolage Grotesque Variable',serif;font-size:30px;line-height:1;letter-spacing:-.03em;margin-top:4mm}
+.snap .res b:first-of-type{margin-top:3mm}
+.snap .res span{font-size:14px;color:#2B3340}
+.main h2{font-size:20px;font-weight:700;margin-bottom:2.5mm}
+.main p{font-size:14px;line-height:1.48;color:#1E2530;margin-bottom:2mm}
+.main p.lead{font-weight:600;color:#0A0C10}
+.ci{font-size:14px;line-height:1.45;color:#1E2530;margin-bottom:3mm}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:4mm 4mm}
+.ch div{border-top:2px solid var(--deep);padding-top:2.5mm}
+.ch b{display:block;font-family:'Bricolage Grotesque Variable',serif;font-size:24px;letter-spacing:-.03em;color:var(--deep);line-height:1.05}
+.ch h3{font-size:14px;font-weight:700;margin-top:1.5mm}
+.ch p{font-size:14px;line-height:1.4;margin:.6mm 0 0;color:#2B3340}
+.foot{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:14px;color:#3A4250;border-top:1px solid #E3E8EF;padding-top:3mm}
+.q{background:#0A0C10;color:#fff;padding:9mm 14mm 7mm}
+.q .m{font-size:14px;color:#9FE1CB}
+.q blockquote{font-family:'Bricolage Grotesque Variable',serif;font-size:19px;line-height:1.33;letter-spacing:-.015em;margin-top:3mm}
+.q cite{display:block;font-style:normal;font-size:14px;margin-top:4mm;color:#D5DCE6}
+.q cite b{color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9mm;padding:6mm 14mm 0}
+.two h2,.wide h2{font-size:18px;font-weight:700;margin-bottom:2.5mm}
+.log div{display:grid;grid-template-columns:13mm 1fr;font-size:14px;line-height:1.34;padding:1mm 0;border-bottom:1px solid #EDF0F4}
+.log .m{font-size:14px;letter-spacing:0;text-transform:none;color:#3A4250}
+.log .fault .m,.log .fault span{color:var(--deep);font-weight:600}
+.log .ok .m,.log .ok span{color:#17694A;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th:first-child,td:first-child{width:50%}
+th{text-align:left;font-weight:700;color:#3A4250;padding:1.6mm 0;border-bottom:1.5px solid #0A0C10}
+td{padding:1.5mm 0;border-bottom:1px solid #EDF0F4;line-height:1.3}
+td.a{color:#17694A;font-weight:700}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.who .m{font-size:14px;font-weight:600}
+.who ul{list-style:none;margin-top:1mm}
+.who li{font-size:14px;line-height:1.33;padding:1.2mm 0;border-bottom:1px solid #EDF0F4}
+.wide{padding:4mm 14mm 0}
+.safe{list-style:none}
+.safe li{font-size:14px;font-weight:600;line-height:1.3;padding:1.5mm 0 1.5mm 5.5mm;border-bottom:1px solid #EDF0F4;position:relative}
+.safe li:before{content:'';position:absolute;left:0;top:2.6mm;width:2.4mm;height:2.4mm;border-radius:50%;background:#17694A}
+.meth{font-size:14px;line-height:1.45;color:#2B3340;padding-left:4.5mm}
+.meth li{margin-top:.8mm}
+.about{margin:4mm 14mm 0;display:grid;grid-template-columns:1fr 52mm;gap:8mm;align-items:center;background:#F4F5F7;border-radius:4mm;padding:4mm 6mm}
+.about p{font-size:14px;line-height:1.45;color:#1E2530}
+.about .cta{background:#0A0C10;color:#fff;border-radius:3mm;padding:4mm;font-size:14px;line-height:1.35}
+.about .cta b{display:block;font-size:15px}
+@media screen{body{background:#E9ECF1}.pg{margin:8mm auto;box-shadow:0 2px 12px rgba(0,0,0,.12)}}
+</style>
+</head>
+<body style={`--deep:${t.deep}`}>
+  <section class="pg">
+    <header class="band" style={`background:linear-gradient(160deg,${t.a} 0%,${t.b} 70%);color:${t.fg}`}>
+      <svg class="w" viewBox="0 0 800 365" preserveAspectRatio="none" aria-hidden="true">{waves.map((d) => <path d={d} fill="none" stroke={t.lines} stroke-width="1.1" />)}</svg>
+      <div class="top"><Wordmark id="wm-pdf" color={t.fg} width={120} /><span class="m">Case study · {c.name}</span></div>
+      <h1 class="d">{c.title}</h1>
+      <p style={`color:${t.sub}`}>{c.glanceBold}</p>
+    </header>
+    <div class="body">
+      <aside class="snap">
+        <h2 class="d">{c.name}</h2>
+        <dl>{c.snapshot.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+        <div class="res">
+          <span class="m" style="font-weight:600;color:#3A4250">Results</span>
+          {c.featured.map((f) => <><b>{f.value}</b><span>{f.label}</span></>)}
+        </div>
+      </aside>
+      <div class="main">
+        <h2 class="d">At a glance</h2>
+        {c.glance.map((g) => <p>{g}</p>)}
+        <h2 class="d" style="margin-top:4mm">The results</h2>
+        <table>
+          <thead><tr><th>Measure</th><th>Before</th><th>With Relyxus</th></tr></thead>
+          <tbody>{c.impact.rows.map((r) => <tr><td>{r.measure}</td><td>{r.before}</td><td class="a">{r.after}</td></tr>)}</tbody>
+        </table>
+        <h2 class="d" style="margin-top:5mm">Who did what</h2>
+        <div class="who">
+          <div><span class="m" style="color:var(--deep)">Relyxus</span><ul>{c.split.relyxus.map((x) => <li>{x}</li>)}</ul></div>
+          <div><span class="m" style="color:#17694A">People</span><ul>{c.split.people.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+      </div>
+    </div>
+    <footer class="foot"><span>relyxus.com · {c.name} case study</span><span>Page 1 of 2</span></footer>
+  </section>
+
+  <section class="pg">
+    <div class="q">
+      <span class="m">In their words</span>
+      <blockquote>“{quote.quote}”</blockquote>
+      <cite><b>{quote.role.split(",")[0]}</b>, {c.name}</cite>
+    </div>
+    <div class="two">
+      <div>
+        <h2 class="d">Inside the incident</h2>
+        <div class="log">{c.incident.lines.map((l) => <div class={l.tone ?? ""}><span class="m">{l.time}</span><span>{l.text}</span></div>)}</div>
+      </div>
+      <div>
+        <h2 class="d">The challenge</h2>
+        <p class="ci">{c.challenge.intro}</p>
+        <div class="ch">{c.challenge.items.map((x) => <div><b>{x.figure}</b><h3>{x.title}</h3></div>)}</div>
+        <h2 class="d" style="margin-top:6mm">Safe to run where money moves</h2>
+        <ul class="safe">{safety.map((x) => <li>{x.title}</li>)}</ul>
+      </div>
+    </div>
+    <div class="wide">
+      <h2 class="d">How these numbers were measured</h2>
+      <ul class="meth">{c.method.map((m) => <li>{m}</li>)}</ul>
+    </div>
+    <div class="about">
+      <p><b>About Relyxus.</b> Relyxus, by Apporine, is AI incident response for banks, payment firms and fintechs. It runs in your own cloud and finds the cause with its evidence, while named people approve every fix.</p>
+      <div class="cta"><b>Your worst outage, replayed</b>Free in 5 working days. relyxus.com/replay</div>
+    </div>
+    <footer class="foot"><span>relyxus.com · support@relyxus.com{approved && ` · Approved by ${c.name}, ${approved}`}</span><span>Page 2 of 2</span></footer>
+  </section>
+</body>
+</html>

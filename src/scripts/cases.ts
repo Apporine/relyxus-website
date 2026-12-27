@@ -70,7 +70,6 @@ function contents() {
   links.forEach((a) => { const s = document.getElementById(a.hash.slice(1)); if (s) io.observe(s); });
   const side = document.querySelector<HTMLElement>("[data-side]"), nums = document.querySelector<HTMLElement>("[data-hero-nums]");
   if (side && nums) new IntersectionObserver(([e]) => side.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(nums);
-  document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
 }
 
 export function wireCases() {

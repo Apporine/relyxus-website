@@ -44,6 +44,7 @@ export interface CaseStudy {
   method: string[];
   hook: string;              // line above the replay offer at the end of the story
   strip?: { time: string; text: string }[];  // four moments shown under the big numbers
+  snapshot: [string, string][];  // label and value pairs for the PDF sidebar
 }
 
 // Published Relyxus guarantees, as stated on the Trust Center (/trust).
@@ -146,6 +147,13 @@ export const caseStudies: CaseStudy[] = [
       { text: "4 and 24 hour notices: CBUAE Operational Risk Management Regulation, summarised by Trowers & Hamlins", href: "https://www.trowers.com/insights/uae-central-bank-raises-the-bar-on-operational-risk-what-financial-institutions-need-to-know" },
       { text: "In force from 14 September 2026: Gulf News", href: "https://gulfnews.com/amp/story/business%2Fbanking%2Fnew-uae-central-bank-rules-target-outages-fraud-and-cyberattacks-1.500674991" },
       { text: "March 2026 digital banking interruptions: The National", href: "https://www.thenationalnews.com/business/banking/2026/03/05/uae-banks-and-financial-companies-operating-normally-central-bank-says" },
+    ],
+    snapshot: [
+      ["Partner", "Techlogix, Oracle core banking partner"],
+      ["Client", "UAE retail bank, 46 branches, not named"],
+      ["Scope", "Core banking end of day and digital banking"],
+      ["Pilot", "30 days, approved December 2026"],
+      ["Runs on", "The bank's own Kubernetes in the UAE"],
     ],
     layout: "story",
     strip: [
@@ -260,6 +268,13 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     next: "The next step is to extend Relyxus to refunds and payouts across more Watchtower clients.",
+    snapshot: [
+      ["Partner", "Abersoft, Microsoft partner in Canada"],
+      ["Clients", "Three B2B companies on Azure"],
+      ["Stack", "Dynamics 365 Sales, Business Central, Stripe"],
+      ["Pilot", "30 days, live in 6, approved December 2026"],
+      ["Runs in", "Each client's own Azure"],
+    ],
     layout: "data",
     split: {
       relyxus: [

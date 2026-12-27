@@ -20,12 +20,17 @@ function cards() {
     const count = () => {
       if (!num) return;
       const end = parseFloat(num.dataset.count || "0"), unit = num.dataset.unit || "", dec = String(end).includes(".") ? 1 : 0;
+      const final = num.textContent && num.dataset.final ? num.dataset.final : (num.dataset.final = num.textContent || "");
+      // A before and after result (9 hours to 6 min) counts down; a recovery time counts up from zero.
+      const from = num.dataset.from ? parseFloat(num.dataset.from) : null, to = num.dataset.to ? parseFloat(num.dataset.to) : null;
+      const fmt = (m: number) => (m >= 60 ? `${(m / 60).toFixed(1).replace(/\.0$/, "")} h` : `${Math.round(m)} min`);
       cancelAnimationFrame(raf);
-      if (still()) { num.textContent = `${end.toFixed(dec)} ${unit}`.trim(); return; }
-      const t0 = performance.now(), dur = 950;
+      if (still()) { num.textContent = final; return; }
+      const t0 = performance.now(), dur = from !== null ? 1150 : 950;
       const tick = (t: number) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        num.textContent = `${(end * e).toFixed(dec)} ${unit}`.trim(); if (k < 1) raf = requestAnimationFrame(tick); };
-      num.textContent = `0 ${unit}`.trim(); raf = requestAnimationFrame(tick);
+        num.textContent = from !== null && to !== null ? fmt(from + (to - from) * e) : `${(end * e).toFixed(dec)} ${unit}`.trim();
+        if (k < 1) raf = requestAnimationFrame(tick); else num.textContent = final; };
+      raf = requestAnimationFrame(tick);
     };
     card.addEventListener("pointerenter", (e) => { if ((e as PointerEvent).pointerType === "mouse") count(); });
     card.addEventListener("click", (e) => {

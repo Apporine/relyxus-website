@@ -92,11 +92,24 @@ import "../styles/cases.css";
 
         <div class="ci-grid">
           {caseStudies.map((c, i) => <CaseCard c={c} n={i + 1} />)}
-          <article class="cc t-night dots next">
+          <article class="cc t-night dots next" data-card tabindex="0" aria-label="Your firm, replay your outage">
             <div class="top"><span class="mono">YOUR STORY NEXT</span><span class="ticks" aria-hidden="true"></span></div>
             <div class="nm"><b>Your firm</b><span>Bank, payment firm or SaaS</span></div>
             <p class="hd">Send us one past outage. In a few days, see how fast you would have come back.</p>
             <div class="ft"><a class="btn-r" href="/replay">Replay my outage free <i aria-hidden="true">→</i></a></div>
+            <div class="qo" aria-hidden="true">
+              <span class="mono">YOUR STORY NEXT</span>
+              <p class="qh">Your outage, replayed</p>
+              <p class="qs">Send us one past outage. In a few days, see how fast you would have come back.</p>
+              <svg class="rc" viewBox="0 0 320 70" aria-hidden="true">
+                <line class="gl" x1="0" y1="12" x2="320" y2="12" /><line class="gl" x1="0" y1="60" x2="320" y2="60" />
+                <path class="was" d="M0 12 L10 12 L14 60 C100 60 190 24 312 13" fill="none" stroke-width="1.4" stroke-dasharray="4 4" />
+                <path class="draw" d="M0 12 L10 12 L14 60 C24 60 32 12 50 12 L320 12" fill="none" stroke-width="2.6" pathLength="1" />
+                <circle class="dot" cx="50" cy="12" r="4.5" />
+                <text class="lb b" x="59" y="29">Yours, with Relyxus?</text>
+              </svg>
+              <div class="ft"><a class="btn-r" href="/replay" tabindex="-1">Replay my outage free <i aria-hidden="true">→</i></a><button type="button" class="x" data-close tabindex="-1">Close</button></div>
+            </div>
           </article>
         </div>
       </div>

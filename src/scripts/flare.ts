@@ -13,7 +13,8 @@ gl_FragColor=vec4(c,1.);}`;
 
 export function mkGL(cv: HTMLCanvasElement, src: string, S0 = 1, K0 = 0): (t: number) => void {
   const gl = cv.getContext("webgl", { antialias: false });
-  if (!gl) return () => {};
+  // Browsers with graphics acceleration off get a still frame of the same artwork instead of a blank canvas.
+  if (!gl) { cv.classList.add("nogl"); return () => {}; }
   const mk = (tp: number, s: string) => { const x = gl.createShader(tp)!; gl.shaderSource(x, s); gl.compileShader(x); return x; };
   const pr = gl.createProgram()!;
   gl.attachShader(pr, mk(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));

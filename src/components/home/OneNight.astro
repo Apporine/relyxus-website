@@ -19,7 +19,6 @@ const CAPTIONS = "/media/one-night/one-real-night.en.vtt";
     </video>
     <button class="hit" type="button" aria-label="Play the film with sound"></button>
     <span class="bigp" aria-hidden="true"></span>
-    <button class="sndc" type="button"><i class="ti ti-volume-off" aria-hidden="true"></i><span>Play with sound</span></button>
     <div class="ctl">
       <button class="cb pp" type="button" aria-label="Pause"><i class="ti ti-player-pause" aria-hidden="true"></i></button>
       <div class="prog" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0"><div class="pf"></div></div>
@@ -46,13 +45,10 @@ const CAPTIONS = "/media/one-night/one-real-night.en.vtt";
 .r-night .ttl p{margin:18px 0 0;max-width:46ch;font:500 clamp(16px,1.25vw,20px)/1.5 var(--body);color:#E3E8F0;text-wrap:pretty}
 .r-night .bigp{position:absolute;left:50%;top:50%;z-index:2;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:rgba(255,255,255,.94);pointer-events:none;opacity:0;transform:scale(.9);transition:opacity .25s,transform .25s}
 .r-night .bigp::after{content:"";position:absolute;left:35px;top:28px;border-style:solid;border-width:16px 0 16px 25px;border-color:transparent transparent transparent #05070A}
-.r-night .sndc{position:absolute;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:3;display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(10,12,16,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font:600 15px var(--body);cursor:pointer;transition:opacity .3s,background .2s}
-.r-night .sndc:hover{background:rgba(10,12,16,.9)}
-.r-night .sndc i{font-size:20px}
 .r-night .ctl{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:14px;padding:44px clamp(16px,2vw,28px) clamp(14px,1.6vw,22px);background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,0));opacity:0;pointer-events:none;transition:opacity .35s}
 .r-night .cb{all:unset;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:#fff}
 .r-night .cb:hover{background:rgba(255,255,255,.14)}
-.r-night .cb[aria-pressed="true"]{background:#fff;color:#05070A}
+.r-night .cb[aria-pressed="true"],.r-night [data-muted="true"] .snd{background:#fff;color:#05070A}
 .r-night .cb i{font-size:22px}
 .r-night .prog{flex:1;height:22px;cursor:pointer;position:relative}
 .r-night .prog::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:rgba(255,255,255,.28)}
@@ -71,9 +67,7 @@ const CAPTIONS = "/media/one-night/one-real-night.en.vtt";
 .r-night [data-state="film"][data-paused="true"] .ttl{opacity:1}
 .r-night [data-state="film"][data-paused="true"] .bigp{opacity:1;transform:none}
 .r-night [data-state="film"] .ctl{pointer-events:auto}
-.r-night [data-state="film"][data-idle="false"] .ctl,.r-night [data-state="film"][data-paused="true"] .ctl,.r-night [data-state="film"]:focus-within .ctl{opacity:1}
-.r-night [data-muted="false"] .sndc,.r-night [data-state="ended"] .sndc{opacity:0;pointer-events:none}
-.r-night [data-state="film"] .sndc{bottom:86px}
+.r-night [data-state="film"][data-muted="true"] .ctl,.r-night [data-state="film"][data-idle="false"] .ctl,.r-night [data-state="film"][data-paused="true"] .ctl,.r-night [data-state="film"]:focus-within .ctl{opacity:1}
 .r-night [data-state="ended"] .endc{opacity:1;pointer-events:auto}
 .r-night [data-state="ended"] .ttl{opacity:0}
 .r-night button:focus-visible,.r-night a:focus-visible,.r-night .prog:focus-visible{outline:2px solid #7FA0D6;outline-offset:3px}
@@ -91,8 +85,6 @@ const CAPTIONS = "/media/one-night/one-real-night.en.vtt";
   .r-night .endc{gap:16px}
   .r-night .endc p{font-size:22px}
   .r-night .btn-w,.r-night .again{font-size:14px;padding:10px 16px}
-  .r-night .sndc{height:38px;font-size:14px;padding:0 14px 0 10px;right:12px;bottom:12px}
-  .r-night [data-state="film"] .sndc{bottom:60px}
   .r-night .ctl{gap:4px;padding:28px 6px 4px}
   .r-night .tm{display:none}
 }
@@ -101,7 +93,6 @@ const CAPTIONS = "/media/one-night/one-real-night.en.vtt";
 const box = document.querySelector<HTMLElement>(".r-night .stagec")!;
 const v = box.querySelector<HTMLVideoElement>("video")!;
 const hit = box.querySelector<HTMLButtonElement>(".hit")!, again = box.querySelector<HTMLButtonElement>(".again")!;
-const sndc = box.querySelector<HTMLButtonElement>(".sndc")!, sndcTxt = sndc.querySelector("span")!;
 const pp = box.querySelector<HTMLButtonElement>(".pp")!, snd = box.querySelector<HTMLButtonElement>(".snd")!, cc = box.querySelector<HTMLButtonElement>(".cc")!;
 const prog = box.querySelector<HTMLElement>(".prog")!, pf = box.querySelector<HTMLElement>(".pf")!, tm = box.querySelector<HTMLElement>(".tm")!;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -121,7 +112,6 @@ function syncAll() {
   pp.innerHTML = `<i class="ti ${v.paused ? "ti-player-play" : "ti-player-pause"}" aria-hidden="true"></i>`;
   snd.setAttribute("aria-label", v.muted ? "Turn sound on" : "Mute");
   snd.innerHTML = `<i class="ti ${v.muted ? "ti-volume-off" : "ti-volume"}" aria-hidden="true"></i>`;
-  sndcTxt.textContent = state === "preview" ? "Play with sound" : "Turn sound on";
   hit.setAttribute("aria-label", state === "preview" ? "Play the film with sound" : v.paused ? "Play the film" : "Pause the film");
 }
 function startFilm(sound: boolean) {
@@ -146,7 +136,6 @@ const onGesture = (e: Event) => {
 ["pointerdown", "keydown", "touchend"].forEach((ev) => document.addEventListener(ev, onGesture, { capture: true, passive: true }));
 
 hit.onclick = () => { if (state === "preview") startFilm(true); else if (state === "film") { if (autoMuted) unmute(); else toggle(); } };
-sndc.onclick = () => { if (state === "preview") { startFilm(true); return; } unmute(); };
 again.onclick = () => startFilm(true);
 pp.onclick = toggle;
 snd.onclick = () => { v.muted = !v.muted; autoMuted = false; store.set("rx-night-sound", v.muted ? "off" : "on"); syncAll(); };

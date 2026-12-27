@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import CaseCard from "../components/cases/CaseCard.astro";
+import PartnerLogo from "../components/cases/PartnerLogo.astro";
 import { caseStudies, overview } from "../data/case-studies";
 import { recovery } from "../lib/case-charts";
 import "../styles/cases.css";
@@ -30,7 +31,7 @@ import "../styles/cases.css";
     <section class="w ci-trust" aria-label="Partners">
       <h2>Run by the partners who keep banks and payments running</h2>
       <div class="row">
-        {caseStudies.map((c) => <a href={`/case-studies/${c.slug}`} class="lg"><b>{c.name}</b><span>{c.kind}</span></a>)}
+        {caseStudies.map((c) => <a href={`/case-studies/${c.slug}`} class="lg" aria-label={`${c.name} case study`}><PartnerLogo slug={c.slug} height={c.slug === "techlogix" ? 40 : 32} /><span>{c.kind}</span></a>)}
         <a href="/pricing#founding" class="lg nx"><b>Your firm</b><span>Become a founding partner →</span></a>
       </div>
     </section>
@@ -46,12 +47,12 @@ import "../styles/cases.css";
             return (
               <article class="sl" data-slide data-name={c.name} aria-label={c.name}>
                 <div class="hdr"><span class="mono">CASE STUDY</span><span class="mono">{c.kind.toUpperCase()}</span></div>
-                <h3>{c.name}</h3>
+                <h3><span class="plate"><PartnerLogo slug={c.slug} height={c.slug === "techlogix" ? 34 : 28} /></span></h3>
                 <div class="st">{c.featured.map((s) => <div><b>{s.value}</b><span>{s.label}</span></div>)}</div>
                 <div class="bt">
                   <div class="qt">
                     <p class="q">“{c.testimonial.quote}”</p>
-                    <div class="who"><span class="av">{c.name.charAt(0)}</span><div><b>{c.testimonial.role.split(",")[0]}</b><span>{c.name}</span></div></div>
+                    <div class="who"><span class="av lgo"><PartnerLogo slug={c.slug} height={c.slug === "techlogix" ? 18 : 16} /></span><div><b>{c.testimonial.role.split(",")[0]}</b><span>{c.name}</span></div></div>
                     <a class="btn-r" href={`/case-studies/${c.slug}`} style="--acc:#3DAE80;--accfg:#fff">Read case study <i aria-hidden="true">→</i></a>
                   </div>
                   <div class="ch">
@@ -133,6 +134,9 @@ import "../styles/cases.css";
 .ci-trust .lg:hover{background:#fff}
 .ci-trust .lg b{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.03em}
 .ci-trust .lg span{font-size:14px;color:#3E4652;margin-top:4px}
+.ci-trust .lg .plogo{height:44px;display:flex;align-items:center;margin-bottom:6px}
+.ci-feat h3 .plate{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:12px 16px}
+.ci-feat .who .av.lgo{width:auto;padding:0 12px;background:#fff}
 .ci-trust .nx b{color:#5B6472}
 .ci-panel{margin-top:48px;background:#fff;border-radius:24px;padding:56px 40px 40px}
 .ci-panel .ttl{font-size:54px;text-align:center}

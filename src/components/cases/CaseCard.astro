@@ -2,13 +2,14 @@
 // Glass card for one case study. Hovering raises the key result, clicking the
 // card slides the client's words up, and the button goes straight to the story.
 import type { CaseStudy } from "../../data/case-studies";
+import PartnerLogo from "./PartnerLogo.astro";
 interface Props { c: CaseStudy; n: number }
 const { c, n } = Astro.props;
 const key = c.featured[0];
 ---
 <article class={`cc t-${c.theme}${c.theme === "night" ? " dots" : ""}`} data-card tabindex="0" aria-label={`${c.name} case study`}>
   <div class="top"><span class="mono">CASE STUDY</span><span class="ticks" aria-hidden="true"></span></div>
-  <div class="nm"><b>{c.name}</b><span>{c.kind}</span></div>
+  <div class="nm"><span class="lp"><PartnerLogo slug={c.slug} height={c.slug === "techlogix" ? 28 : 23} /></span><span>{c.kind}</span></div>
   <p class="hd">{c.card}</p>
   <div class="ft"><a class="btn-r" href={`/case-studies/${c.slug}`}>Read case study <i aria-hidden="true">→</i></a><span class="mono" style="color:var(--sub)">{String(n).padStart(2, "0")}</span></div>
   <div class="kr" aria-hidden="true"><b>{key.value}</b><span>{key.label.toLowerCase()}</span></div>

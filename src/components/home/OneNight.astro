@@ -35,8 +35,8 @@ const CAPTIONS = "/media/one-night/one-real-night.en.vtt";
   </div>
 </section>
 <style is:global>
-.r-night{position:relative;background:#000;color:#F4F6FA;padding:84px var(--pad) 40px;scroll-margin-top:0}
-.r-night .stagec{position:relative;margin:0 auto;width:100%;max-width:calc(var(--wrap) - 2 * var(--pad));aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#05070A;box-shadow:0 0 0 1px #1A1F29}
+.r-night{position:relative;z-index:1;background:linear-gradient(180deg,#FFFFFF 0%,#F6F8FA 100%);color:#F4F6FA;padding:0 var(--pad) 24px;scroll-margin-top:84px}
+.r-night .stagec{position:relative;margin:0 auto;width:100%;max-width:calc(var(--wrap) - 2 * var(--pad));aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#05070A;box-shadow:0 0 0 1px rgba(10,12,16,.08),0 2px 4px rgba(10,12,16,.06),0 28px 56px -16px rgba(16,24,40,.32),0 64px 120px -40px rgba(16,24,40,.30)}
 .r-night .scr{position:absolute;inset:0}
 .r-night video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:#05070A}
 .r-night video::cue{font-family:var(--body);font-size:22px;line-height:1.4;color:#fff;background:rgba(0,0,0,.78)}
@@ -79,13 +79,13 @@ const CAPTIONS = "/media/one-night/one-real-night.en.vtt";
 .r-night button:focus-visible,.r-night a:focus-visible,.r-night .prog:focus-visible{outline:2px solid #7FA0D6;outline-offset:3px}
 .r-night .hit:focus-visible{outline:2px solid #7FA0D6;outline-offset:-4px;border-radius:20px}
 @media (max-width:760px){
-  .r-night{padding:88px 0 32px}
-  .r-night .stagec{width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;background:#000;overflow:visible}
-  .r-night .ttl{position:static;padding:0 20px 22px;background:none}
-  .r-night h2{font-size:44px}
-  .r-night .ttl p{font-size:16px;margin-top:12px}
+  .r-night{padding:0;scroll-margin-top:72px}
+  .r-night .stagec{width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+  .r-night .ttl{position:static;padding:0 20px 20px;background:none}
+  .r-night h2{font-size:44px;color:var(--ink)}
+  .r-night .ttl p{font-size:16px;margin-top:12px;color:var(--muted)}
   .r-night [data-state="film"] .ttl,.r-night [data-state="ended"] .ttl{opacity:1}
-  .r-night .scr{position:relative;inset:auto;aspect-ratio:16/9;overflow:hidden}
+  .r-night .scr{position:relative;inset:auto;aspect-ratio:16/9;overflow:hidden;margin:0 16px;border-radius:14px;background:#05070A;box-shadow:0 0 0 1px rgba(10,12,16,.08),0 18px 36px -14px rgba(16,24,40,.35)}
   .r-night .bigp{width:64px;height:64px;margin:-32px 0 0 -32px}
   .r-night .bigp::after{left:25px;top:20px;border-width:12px 0 12px 18px}
   .r-night .endc{gap:16px}

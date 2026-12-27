@@ -1,0 +1,63 @@
+/* Case studies: listing page, story pages and the shared glass cards.
+   Card colours follow the regulator clock cards on the homepage. */
+.cs{background:#F4F5F7;color:#0A0C10;font-family:var(--body);padding-bottom:24px}
+.cs .w{max-width:1312px;margin:0 auto;padding:0 32px}
+.cs h1,.cs h2,.cs h3{font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:650;letter-spacing:-.035em;margin:0;line-height:1.04}
+.cs p{margin:0}
+.cs .mono{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.06em}
+.cs .flow{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s ease}
+.cs .flow.on{opacity:1}
+
+/* themes: card colour, text colour and supporting text colour */
+.t-coral{--bg:linear-gradient(160deg,#FF9A7E 0%,#FF6B4A 55%,#F7A58D 100%);--fg:#2A0E06;--sub:#5A2412;--line:rgba(42,14,6,.22);--acc:#2A0E06;--accfg:#FFE4DA;--deep:#C2452D}
+.t-silver{--bg:linear-gradient(160deg,#F2F5FA 0%,#C9D3E6 100%);--fg:#0B1A33;--sub:#34435E;--line:rgba(11,26,51,.2);--acc:#0B1A33;--accfg:#E7EEFA;--deep:#2B4F94}
+.t-mint{--bg:linear-gradient(160deg,#DDF5EA 0%,#93DCBF 100%);--fg:#06281C;--sub:#17503D;--line:rgba(6,40,28,.2);--acc:#06281C;--accfg:#DDF3E9;--deep:#0F6E56}
+.t-night{--bg:#0B0D12;--fg:#FFFFFF;--sub:#B5C0D0;--line:rgba(255,255,255,.18);--acc:#FFFFFF;--accfg:#0A0C10;--deep:#3F66B0}
+.dots{background-color:#0B0D12!important;background-image:radial-gradient(rgba(159,180,214,.55) 1px,transparent 1.4px)!important;background-size:10px 10px!important}
+
+/* glass card */
+.cc{position:relative;display:flex;flex-direction:column;min-height:320px;border-radius:18px;overflow:hidden;background:var(--bg);color:var(--fg);cursor:pointer;isolation:isolate;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.cc:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(15,25,45,.18)}
+.cc:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 48%,transparent 60%);background-size:250% 100%;animation:cc-gl 8s ease-in-out infinite}
+.t-night.cc:before{background:linear-gradient(180deg,rgba(11,13,18,.2),rgba(11,13,18,.85))}
+@keyframes cc-gl{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.cc .top{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 0;color:var(--sub)}
+.cc .ticks{width:120px;height:12px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 4px)}
+.cc .nm{padding:26px 24px 0}
+.cc .nm b{display:block;font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.03em}
+.cc .nm span{display:block;font-size:14px;color:var(--sub);margin-top:4px}
+.cc .hd{padding:18px 24px 0;font-family:var(--display);font-weight:650;font-size:22px;line-height:1.18;letter-spacing:-.025em}
+.cc .ft{margin-top:auto;padding:22px 24px 24px;display:flex;justify-content:space-between;align-items:center}
+.btn-r{display:inline-flex;align-items:center;gap:10px;border:1px solid currentColor;border-radius:10px;padding:6px 6px 6px 14px;font-size:14.5px;font-weight:600;color:inherit;transition:gap .3s}
+.btn-r i{display:inline-flex;width:28px;height:28px;border-radius:7px;align-items:center;justify-content:center;background:var(--acc);color:var(--accfg);font-size:15px;font-style:normal}
+.btn-r:hover{gap:14px}
+.cc .kr{position:absolute;left:0;right:0;bottom:0;padding:16px 24px;background:var(--acc);color:var(--accfg);display:flex;align-items:baseline;gap:10px;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:2;pointer-events:none}
+.cc .kr b{font-family:var(--display);font-size:26px;letter-spacing:-.03em}
+.cc .kr span{font-size:14px}
+.cc:hover .kr{transform:none}
+.cc.open .kr{transform:translateY(100%)}
+.cc .qo{position:absolute;inset:0;z-index:3;background:#0A0C10;color:#fff;padding:24px;display:flex;flex-direction:column;transform:translateY(101%);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.cc.open .qo{transform:none}
+.cc .qo q{display:block;font-family:var(--display);font-weight:500;font-size:20px;line-height:1.35;letter-spacing:-.015em;margin-top:14px;quotes:'\201C' '\201D'}
+.cc .qo .who{font-size:14px;color:#B5C0D0;margin-top:12px}
+.cc .qo .ft{padding:0;margin-top:auto}
+.cc .qo .x{background:none;border:0;color:#B5C0D0;font-size:14px;cursor:pointer;padding:6px}
+.cc.next{cursor:default}
+.cc.next .hd{font-size:24px}
+
+/* shared closing banner */
+.cs-cta{position:relative;margin:28px auto 0;max-width:1248px;height:300px;border-radius:22px;overflow:hidden;background:#07110D;color:#fff}
+.cs-cta .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;pointer-events:none}
+.cs-cta .mono{color:#9FE1CB}
+.cs-cta h2{font-size:52px;margin-top:12px;color:#fff}
+.cs-cta p{font-size:17px;color:#CFE0D7;margin-top:12px!important}
+.cs-cta a{pointer-events:auto;margin-top:24px;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0A0C10;border-radius:10px;padding:7px 7px 7px 16px;font-weight:600;font-size:15px}
+.cs-cta a i{display:inline-flex;width:28px;height:28px;border-radius:7px;align-items:center;justify-content:center;background:#3DAE80;color:#fff;font-style:normal}
+
+@media (max-width:900px){
+  .cs .w{padding:0 18px}
+  .cs-cta{margin:24px 14px 0;height:auto;padding:60px 0}
+  .cs-cta .in{position:relative}
+  .cs-cta h2{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){.cc:before{animation:none}}

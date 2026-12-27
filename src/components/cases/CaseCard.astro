@@ -1,0 +1,21 @@
+---
+// Glass card for one case study. Hovering raises the key result, clicking the
+// card slides the client's words up, and the button goes straight to the story.
+import type { CaseStudy } from "../../data/case-studies";
+interface Props { c: CaseStudy; n: number }
+const { c, n } = Astro.props;
+const key = c.featured[0];
+---
+<article class={`cc t-${c.theme}${c.theme === "night" ? " dots" : ""}`} data-card tabindex="0" aria-label={`${c.name} case study`}>
+  <div class="top"><span class="mono">CASE STUDY</span><span class="ticks" aria-hidden="true"></span></div>
+  <div class="nm"><b>{c.name}</b><span>{c.kind}</span></div>
+  <p class="hd">{c.card}</p>
+  <div class="ft"><a class="btn-r" href={`/case-studies/${c.slug}`}>Read case study <i aria-hidden="true">→</i></a><span class="mono" style="color:var(--sub)">{String(n).padStart(2, "0")}</span></div>
+  <div class="kr" aria-hidden="true"><b>{key.value}</b><span>{key.label.toLowerCase()}</span></div>
+  <div class="qo" aria-hidden="true">
+    <span class="mono" style="color:#B5C0D0">IN THEIR WORDS</span>
+    <q>{c.testimonial.quote}</q>
+    <span class="who">{c.testimonial.role}</span>
+    <div class="ft"><a class="btn-r" href={`/case-studies/${c.slug}`} style="--acc:#fff;--accfg:#0A0C10" tabindex="-1">Read the full case study <i aria-hidden="true">→</i></a><button type="button" class="x" data-close tabindex="-1">Close</button></div>
+  </div>
+</article>

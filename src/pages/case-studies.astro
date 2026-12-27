@@ -1,0 +1,191 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import CaseCard from "../components/cases/CaseCard.astro";
+import { caseStudies, overview } from "../data/case-studies";
+import { recovery } from "../lib/case-charts";
+import "../styles/cases.css";
+---
+<Base title="Case studies | Relyxus" description="How the partners who run banking and payment systems use Relyxus to bring services back first, with every step ready for the regulator." path="/case-studies">
+  <main id="main" class="cs">
+    <Nav />
+
+    <section class="w ci-hero-w">
+      <div class="ci-hero">
+        <canvas class="flow" data-flow="navy" aria-hidden="true"></canvas>
+        <div class="shade" aria-hidden="true"></div>
+        <div class="inr">
+          <span class="mono" style="color:#B9C9E4">CASE STUDIES</span>
+          <h1>How our partners bring banks and payments back first</h1>
+          <p class="lead">When a service fails, Relyxus brings the right people, the cause and an approved fix together in minutes, with every step ready for the regulator.</p>
+          <div class="nums" data-reveal data-counters>
+            {overview.stats.map((s) => <div><b data-count={s.value}>{s.value}</b><span>{s.label}</span></div>)}
+          </div>
+          <p class="note">{overview.note}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="w ci-trust" aria-label="Partners">
+      <h2>Run by the partners who keep banks and payments running</h2>
+      <div class="row">
+        {caseStudies.map((c) => <a href={`/case-studies/${c.slug}`} class="lg"><b>{c.name}</b><span>{c.kind}</span></a>)}
+        <a href="/pricing#founding" class="lg nx"><b>Your firm</b><span>Become a founding partner →</span></a>
+      </div>
+    </section>
+
+    <section class="w">
+      <div class="ci-panel">
+        <h2 class="ttl">Case studies</h2>
+
+        <div class="ci-feat" data-slider aria-roledescription="carousel" aria-label="Featured case studies">
+          {caseStudies.map((c) => {
+            const ch = c.impact.chart;
+            const r = ch.type === "recovery" ? recovery(ch.after, ch.span, 420, 150) : null;
+            return (
+              <article class="sl" data-slide data-name={c.name} aria-label={c.name}>
+                <div class="hdr"><span class="mono">CASE STUDY</span><span class="mono">{c.kind.toUpperCase()}</span></div>
+                <h3>{c.name}</h3>
+                <div class="st">{c.featured.map((s) => <div><b>{s.value}</b><span>{s.label}</span></div>)}</div>
+                <div class="bt">
+                  <div class="qt">
+                    <p class="q">“{c.testimonial.quote}”</p>
+                    <div class="who"><span class="av">{c.name.charAt(0)}</span><div><b>{c.testimonial.role.split(",")[0]}</b><span>{c.name}</span></div></div>
+                    <a class="btn-r" href={`/case-studies/${c.slug}`} style="--acc:#3DAE80;--accfg:#fff">Read case study <i aria-hidden="true">→</i></a>
+                  </div>
+                  <div class="ch">
+                    <span class="cl">{ch.label}</span>
+                    {r ? (
+                      <svg viewBox="0 0 420 150" role="img" aria-label={`With Relyxus, back in ${ch.after} minutes. Before, ${ch.before} minutes.`}>
+                        <line x1="44" y1={r.top} x2="408" y2={r.top} stroke="#24413A" />
+                        <line x1="44" y1={r.low} x2="408" y2={r.low} stroke="#24413A" />
+                        <path d={recovery(ch.before, ch.span, 420, 150).d} fill="none" stroke="#6B7F76" stroke-width="1.6" stroke-dasharray="4 4" />
+                        <path class="draw" d={r.d} fill="none" stroke="#3DAE80" stroke-width="3" />
+                        <circle cx={r.backX} cy={r.top} r="5" fill="#3DAE80" />
+                        <text x={r.backX + 10} y={r.top + 18} fill="#9FE1CB" font-size="13">Back in {ch.after} min</text>
+                        <text x="0" y={r.top + 4} fill="#8FA49B" font-size="12">100%</text>
+                        <text x="0" y={r.low + 4} fill="#8FA49B" font-size="12">Down</text>
+                      </svg>
+                    ) : ch.type === "bars" ? (
+                      <div class="mb">
+                        {ch.bars.map((b) => (
+                          <div class="br"><span>{b.label}</span>
+                            <div class="trk"><i class="bf" style="width:100%"></i><em>{b.beforeText}</em></div>
+                            <div class="trk"><i class="af" style={`width:${Math.max(3, (b.after / b.before) * 100)}%`}></i><em class="g">{b.afterText}</em></div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+          <div class="nav">
+            <div class="pips">{caseStudies.map((c, i) => <button type="button" data-dot aria-label={`Show ${c.name}`}></button>)}</div>
+            <div class="arr"><button type="button" data-prev aria-label="Previous story"><i class="ti ti-chevron-left" aria-hidden="true"></i></button><button type="button" data-next aria-label="Next story"><i class="ti ti-chevron-right" aria-hidden="true"></i></button></div>
+          </div>
+          <p class="sr-only" aria-live="polite" data-live></p>
+        </div>
+
+        <div class="ci-grid">
+          {caseStudies.map((c, i) => <CaseCard c={c} n={i + 1} />)}
+          <article class="cc t-night dots next">
+            <div class="top"><span class="mono">YOUR STORY NEXT</span><span class="ticks" aria-hidden="true"></span></div>
+            <div class="nm"><b>Your firm</b><span>Bank, payment firm or SaaS</span></div>
+            <p class="hd">Send us one past outage. In a few days, see how fast you would have come back.</p>
+            <div class="ft"><a class="btn-r" href="/replay">Replay my outage free <i aria-hidden="true">→</i></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-cta" aria-label="Get started">
+      <canvas class="flow" data-flow="green" aria-hidden="true"></canvas>
+      <div class="in">
+        <span class="mono">GET STARTED</span>
+        <h2>Your worst outage, replayed.</h2>
+        <p>Send us one past incident. See how fast you would have come back.</p>
+        <a href="/replay">Replay my outage free <i aria-hidden="true">→</i></a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style is:global>
+.ci-hero-w{padding-top:128px!important}
+.ci-hero{position:relative;height:560px;border-radius:24px;overflow:hidden;background:radial-gradient(60% 80% at 80% 30%,#2A4A82,transparent 70%),#0A1628;color:#fff}
+.ci-hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,40,.92) 0%,rgba(10,22,40,.7) 38%,rgba(10,22,40,0) 70%)}
+.ci-hero .inr{position:absolute;inset:0;padding:56px 56px 40px;display:flex;flex-direction:column;pointer-events:none}
+.ci-hero h1{font-size:60px;max-width:640px;margin-top:18px!important;color:#fff}
+.ci-hero .lead{font-size:18px;line-height:1.55;color:#C9D5E8;max-width:520px;margin-top:18px!important}
+.ci-hero .nums{display:flex;gap:72px;margin-top:auto}
+.ci-hero .nums b{display:block;font-family:var(--display);font-weight:500;font-size:72px;letter-spacing:-.04em;line-height:1}
+.ci-hero .nums span{display:block;font-size:15px;color:#C9D5E8;margin-top:8px}
+.ci-hero .note{font-size:13px;color:#A9B8D0;margin-top:22px!important}
+.ci-trust{padding-top:56px!important;text-align:center}
+.ci-trust h2{font-size:24px}
+.ci-trust .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;border-top:1px solid #DCE1E8;border-bottom:1px solid #DCE1E8}
+.ci-trust .lg{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 12px;border-right:1px solid #DCE1E8;transition:background .3s}
+.ci-trust .lg:last-child{border-right:0}
+.ci-trust .lg:hover{background:#fff}
+.ci-trust .lg b{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.03em}
+.ci-trust .lg span{font-size:14px;color:#3E4652;margin-top:4px}
+.ci-trust .nx b{color:#5B6472}
+.ci-panel{margin-top:48px;background:#fff;border-radius:24px;padding:56px 40px 40px}
+.ci-panel .ttl{font-size:54px;text-align:center}
+.ci-feat{margin-top:40px}
+.ci-feat .sl{background:#0D1B14;color:#fff;border-radius:20px;padding:30px 32px 32px}
+.ci-feat .sl[hidden]{display:none}
+.ci-feat .hdr{display:flex;justify-content:space-between;color:#9FE1CB}
+.ci-feat .hdr .mono:last-child{color:#8FA49B}
+.ci-feat h3{font-size:38px;margin-top:12px!important;color:#fff}
+.ci-feat .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #24413A;margin-top:24px}
+.ci-feat .st>div{padding:20px 22px;border-right:1px solid #24413A}
+.ci-feat .st>div:last-child{border-right:0}
+.ci-feat .st b{display:block;font-family:var(--display);font-weight:500;font-size:44px;letter-spacing:-.035em;line-height:1}
+.ci-feat .st span{display:block;font-size:14px;color:#A9C2B7;margin-top:8px}
+.ci-feat .bt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;margin-top:28px;align-items:center}
+.ci-feat .q{font-size:20px;line-height:1.55;color:#F1F6F3}
+.ci-feat .who{display:flex;align-items:center;gap:12px;margin:20px 0 22px}
+.ci-feat .who .av{width:46px;height:46px;border-radius:12px;background:#1E3A30;color:#9FE1CB;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:22px;font-weight:700}
+.ci-feat .who b{display:block;font-size:15.5px}
+.ci-feat .who span{display:block;font-size:14px;color:#A9C2B7}
+.ci-feat .cl{display:block;font-size:13.5px;color:#A9C2B7;margin-bottom:8px}
+.ci-feat svg{width:100%;height:auto;font-family:var(--body)}
+.draw{stroke-dasharray:900;stroke-dashoffset:900}
+.draw.go{animation:cs-draw 2s .15s ease forwards}
+@keyframes cs-draw{to{stroke-dashoffset:0}}
+.ci-feat .mb{display:grid;gap:14px}
+.ci-feat .br span{font-size:14px;color:#DDE8E2}
+.ci-feat .trk{position:relative;height:22px;margin-top:6px;display:flex;align-items:center}
+.ci-feat .trk i{display:block;height:8px;border-radius:4px}
+.ci-feat .trk .bf{background:repeating-linear-gradient(90deg,#4E6158 0 6px,transparent 6px 9px)}
+.ci-feat .trk .af{background:#3DAE80}
+.ci-feat .trk em{font-style:normal;font-size:13px;color:#A9C2B7;margin-left:10px;white-space:nowrap;position:absolute;right:0;top:-18px}
+.ci-feat .trk em.g{position:static;color:#9FE1CB}
+.ci-feat .nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.ci-feat .pips{display:flex;gap:8px}
+.ci-feat .pips button{width:9px;height:9px;border-radius:5px;border:0;background:#C9D1DC;cursor:pointer;transition:width .3s,background .3s;padding:0}
+.ci-feat .pips button[aria-current="true"]{width:26px;background:#0A0C10}
+.ci-feat .arr{display:flex;gap:8px}
+.ci-feat .arr button{width:42px;height:42px;border-radius:10px;border:1px solid #DCE1E8;background:#fff;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
+.ci-feat .arr button:hover{background:#F4F5F7}
+.ci-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+@media (max-width:1023px){
+  .ci-hero{height:auto}.ci-hero .inr{position:relative;padding:40px 26px}
+  .ci-hero h1{font-size:40px}.ci-hero .nums{gap:36px;margin-top:40px}.ci-hero .nums b{font-size:52px}
+  .ci-trust .row{grid-template-columns:minmax(0,1fr)}.ci-trust .lg{border-right:0;border-bottom:1px solid #DCE1E8}
+  .ci-panel{padding:36px 18px 24px}.ci-panel .ttl{font-size:38px}
+  .ci-feat .sl{padding:22px 18px}.ci-feat .st{grid-template-columns:minmax(0,1fr)}.ci-feat .st>div{border-right:0;border-bottom:1px solid #24413A}
+  .ci-feat .bt{grid-template-columns:minmax(0,1fr)}
+  .ci-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
+<script>
+import { wireCases } from "../scripts/cases";
+wireCases();
+</script>

@@ -170,12 +170,12 @@ export const caseStudies: CaseStudy[] = [
     board: {
       result: "Month end back on track in 57 minutes instead of 4 hours 20, and every branch opened on time.",
       control: "The bank's own maker checker approvals, plus two named people for every fix. Nothing ran on its own.",
-      evidence: "Reviewed and approved by Techlogix, with a record of every step that nobody can edit, kept in the UAE.",
+      evidence: "Reviewed and approved by Techlogix in December 2026, with a record of every step that nobody can edit, kept in the UAE.",
     },
     method: [
       "A 30 day pilot on core banking end of day and digital banking, run by Techlogix for a UAE retail bank.",
       "Times come from INC 3112, the incident on this page, counted from the moment the batch stopped at 01:37.",
-      "Before figures come from the same failure on an earlier month end. Every figure was reviewed and approved by Techlogix. The bank is not named.",
+      "Before figures come from the same failure on an earlier month end. Every figure was reviewed and approved by Techlogix in December 2026. The bank is not named.",
       "Names in the incident record are changed. Times and events are as approved.",
     ],
     hook: "Techlogix went from 4 hours 20 minutes to 57. Find out what your last batch failure would have cost you.",

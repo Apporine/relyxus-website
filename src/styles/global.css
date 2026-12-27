@@ -7,7 +7,8 @@
   --steel:#9FB4D6;--steel-deep:#3F66B0;--coral:#FF6B4A;--coral-deep:#E5482A;--mint:#3DAE80;--mint-deep:#17694A;--violet:#5C4EE5;
   --display:'Bricolage Grotesque Variable','Bricolage Grotesque','Geist Variable',system-ui,sans-serif;
   --body:'Geist Variable','Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --wrap:1240px;
+  --wrap:1640px;
+  --pad:clamp(24px,5vw,96px);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -16,7 +17,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);-
 img,video,canvas,svg{max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--steel-deep);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:#000;color:#fff;padding:10px 14px;border-radius:8px}

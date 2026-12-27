@@ -2,7 +2,7 @@
 body.inner .r-nav{top:24px}
 .pgm{font-family:var(--body);color:#0A0C10}
 .pgm section{position:relative;overflow:hidden;padding:128px 0}
-.pgm .w{position:relative;max-width:1312px;margin:0 auto;padding:0 64px}
+.pgm .w{position:relative;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 .pgm h1,.pgm h2,.pgm h3{font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:650;letter-spacing:-.04em;margin:0;line-height:1.02}
 .pgm h1{font-size:74px;line-height:.98;letter-spacing:-.045em}
 .pgm h2{font-size:54px}

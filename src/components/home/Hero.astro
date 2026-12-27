@@ -85,7 +85,7 @@ import Nav from "../Nav.astro";
 .r-hero .fcd .who span i{width:18px;height:18px;border-radius:50%;background:#3DAE80;color:#04130D;font-style:normal;font-size:8.5px;font-weight:700;display:grid;place-items:center}
 .r-hero .fade{position:absolute;left:0;right:0;bottom:96px;height:160px;z-index:5;pointer-events:none;background:linear-gradient(rgba(11,13,17,0),#0B0D11)}
 .r-hero .proof{position:absolute;left:0;right:0;bottom:0;height:96px;z-index:7;background:#0B0D11;color:#fff}
-.r-hero .proof{display:grid;grid-template-columns:repeat(4,1fr);padding:0 max(32px,calc((100% - 1240px)/2 + 32px))}
+.r-hero .proof{display:grid;grid-template-columns:repeat(4,1fr);padding:0 max(var(--pad),calc((100% - var(--wrap))/2 + var(--pad)))}
 .r-hero .proof div{padding:18px 18px 0;border-left:1px solid rgba(255,255,255,.14)}
 .r-hero .proof div:first-child{border-left:0;padding-left:0}
 .r-hero .proof b{display:block;font-weight:300;font-size:34px;letter-spacing:-.04em;line-height:1}

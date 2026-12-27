@@ -2,7 +2,7 @@
 /* Case studies: listing page, story pages and the shared glass cards.
    Card colours follow the regulator clock cards on the homepage. */
 .cs{background:#F4F5F7;color:#0A0C10;font-family:var(--body);padding-bottom:24px}
-.cs .w{max-width:1312px;margin:0 auto;padding:0 32px}
+.cs .w{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 .cs h1,.cs h2,.cs h3{font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:650;letter-spacing:-.035em;margin:0;line-height:1.04}
 .cs p{margin:0}
 .cs .mono{font-family:'Geist Mono Variable',ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.06em}
@@ -49,7 +49,7 @@
 .cc.next .hd{font-size:28px}
 
 /* shared closing banner */
-.cs-cta{position:relative;margin:28px auto 0;max-width:1248px;height:300px;border-radius:22px;overflow:hidden;background:#07110D;color:#fff}
+.cs-cta{position:relative;margin:28px auto 0;max-width:calc(var(--wrap) - 2 * var(--pad));height:300px;border-radius:22px;overflow:hidden;background:#07110D;color:#fff}
 .cs-cta .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;pointer-events:none}
 .cs-cta .mono{color:#9FE1CB}
 .cs-cta h2{font-size:56px;margin-top:12px;color:#fff}

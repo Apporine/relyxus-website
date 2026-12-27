@@ -45,6 +45,7 @@ export interface CaseStudy {
   hook: string;              // line above the replay offer at the end of the story
   strip?: { time: string; text: string }[];  // four moments shown under the big numbers
   snapshot: [string, string][];  // label and value pairs for the PDF sidebar
+  lead?: string;                 // shorter line under the PDF title, when glanceBold is too long
 }
 
 // Published Relyxus guarantees, as stated on the Trust Center (/trust).
@@ -187,6 +188,128 @@ export const caseStudies: CaseStudy[] = [
       "Names in the incident record are changed. Times and events are as approved.",
     ],
     hook: "Techlogix went from 4 hours 20 minutes to 57. Find out what your last batch failure would have cost you.",
+  },
+  {
+    slug: "adalfi",
+    name: "AdalFi",
+    kind: "Lending platform for banks",
+    region: "Banks and fintechs",
+    theme: "mint",
+    card: "AdalFi finds a broken bank connection in 4 minutes and keeps instant loans flowing across 14 banks",
+    title: "AdalFi finds a broken bank connection in 4 minutes and keeps instant loans flowing across 14 banks",
+    description: "How AdalFi, a Techlogix company that runs instant lending for 14 banks, found a broken bank connection in 4 minutes instead of 2 hours 10, had loans paying out again in 12, and sent the bank its incident report before the bank had asked.",
+    hero: [
+      { value: "4 min", label: "To find which bank broke, and why, was 2 h 10 min" },
+      { value: "12 min", label: "To get loans paying out again, was 3 h 40 min" },
+    ],
+    side: [
+      { value: "8 of 9", label: "Broken connections caught before the bank noticed" },
+      { value: "318", label: "Held loans paid out the same morning" },
+    ],
+    featured: [
+      { value: "4 min", label: "To the broken bank" },
+      { value: "12 min", label: "Loans paying out again" },
+      { value: "27 min", label: "Bank report ready" },
+    ],
+    glance: [
+      "AdalFi, a Techlogix company, runs the lending rails behind instant loans for banks: more than $400 million disbursed to over 150,000 borrowers, with loan journeys built straight into each bank's core systems and app.",
+      "Every one of those rails is a live connection into a different bank. Before Relyxus, 7 in 10 broken connections were spotted first by the bank's own team, and a borrower promised a loan in about a minute waited hours instead.",
+    ],
+    glanceBold: "In a 30 day pilot on 4 bank connections, AdalFi put Relyxus on watch over its lending rails. Relyxus found which bank broke and why in 4 minutes, caught 8 of 9 failures before the bank noticed, and gave back more than 20 engineer hours in the first month. AdalFi has approved roll out to all 14 banks.",
+    testimonial: {
+      quote: "We promise our banks a loan in about a minute. When a bank's connection breaks, that promise breaks with it. Relyxus now tells us which bank, which call and why in four minutes, long before the bank picks up the phone.",
+      role: "Head of Engineering, AdalFi",
+    },
+    challenge: {
+      intro: "When you lend on a bank's behalf, every minute of a broken connection is a promise broken twice: to the borrower, and to the bank.",
+      items: [
+        { figure: "14", title: "Fourteen banks, fourteen ways to break", text: "Each bank changes its own systems on its own schedule. One renewed certificate or moved address on their side, and loans stop on ours." },
+        { figure: "40%", title: "Borrowers do not wait", text: "The share of people who abandon a financial application after 10 minutes. A loan promised in a minute cannot sit stuck for hours." },
+        { figure: "2 h 10 min", title: "Found by the bank, not by us", text: "How long it used to take to see that one bank's payouts had stopped, usually when that bank's operations team called." },
+        { figure: "Shared", title: "We only earn when loans pay out", text: "AdalFi shares revenue and losses with its banks. A stalled payout costs both sides, and the trust costs more than the money." },
+      ],
+    },
+    deployment: {
+      intro: "AdalFi started where a failure hurts most: the payout rails of 4 partner banks. Relyxus runs inside AdalFi's own cloud and reads only AdalFi's own systems, so no bank had to install anything or open its network. The pilot was judged on three things: how fast the broken bank is found, how fast loans pay out again, and whether the bank hears it from AdalFi first.",
+      steps: [
+        { when: "Day 1", title: "Connect", text: "AdalFi's cloud, payout gateway logs and existing alerts linked, read only" },
+        { when: "Day 3", title: "Map", text: "4 bank connections, every payout call and the on call rota" },
+        { when: "Day 5", title: "Set the rules", text: "Two named people approve every fix" },
+        { when: "Day 7", title: "Live", text: "Payouts to 4 partner banks in scope" },
+        { when: "Day 30", title: "Proven", text: "Results signed off, and roll out to all 14 banks approved" },
+      ],
+    },
+    impact: {
+      intro: "In the pilot, Relyxus caught 8 of 9 connection failures before the bank did. Each one used to cost about 3 hours of searching across logs, the gateway and the bank's help desk. That is more than 20 engineer hours back in one month, on just 4 of 14 banks.",
+      chart: { type: "recovery", label: "Loan payouts to the bank working, minutes after the fault", before: 220, after: 12, span: 240 },
+      rows: [
+        { measure: "Time to find the broken bank", before: "2 h 10 min", after: "4 min" },
+        { measure: "Time to get loans paying out", before: "3 h 40 min", after: "12 min" },
+        { measure: "Caught before the bank noticed", before: "3 in 10", after: "8 of 9" },
+        { measure: "Alerts per incident", before: "41", after: "1" },
+        { measure: "Report the bank is owed", before: "2 days", after: "27 min" },
+      ],
+    },
+    incident: {
+      intro: "1 December 2026 was salary day, and thousands of borrowers opened their banking apps for a salary advance. At 10:12, one partner bank's payouts quietly stopped. Borrowers saw their loan approved, but no money arrived. Every minute meant more calls to the bank, and more borrowers giving up. This is the record, minute by minute.",
+      title: "INC 0412 · Loan payouts · Severity 1",
+      lines: [
+        { time: "10:12", text: "Loan payouts to one partner bank start failing. Approvals still look green", tone: "fault" },
+        { time: "10:13", text: "41 alerts from the gateway, the queue and the bank connection become one incident. James Hall is paged" },
+        { time: "10:16", text: "Vigil names the cause: the bank renewed its security certificate overnight, and every payout call is being rejected, with the log lines behind it" },
+        { time: "10:21", text: "Two named people approve trusting the bank's new certificate" },
+        { time: "10:24", text: "Payouts flow again", tone: "ok" },
+        { time: "10:31", text: "All 318 held loans are paid out", tone: "ok" },
+        { time: "10:39", text: "The incident report AdalFi owes the bank is drafted from the record", tone: "report" },
+        { time: "11:05", text: "AdalFi sends the bank its report, before the bank has asked", tone: "report" },
+      ],
+    },
+    next: "With the pilot proven, AdalFi is rolling Relyxus out across all 14 bank connections, so every bank it lends through gets the same watch, and the same report, within the hour.",
+    closing: { quote: "We run live lending rails into 14 banks, and each of them changes things on its side without telling us. Before Relyxus, the bank usually found the problem first. Now we find it, fix it and send the report before they ask. For a business that earns only when loans are paid out and paid back, that is not a nice extra. It is the business.", role: "Head of Engineering, AdalFi" },
+    sources: [
+      { text: "40% abandon after 10 minutes: Signicat, The Battle to Onboard", href: "https://www.biometricupdate.com/201909/a-third-of-european-consumers-want-biometrics-to-speed-up-financial-service-onboarding" },
+      { text: "$400M+ disbursed, 150,000+ borrowers, shared revenue and risk: adalfi.com", href: "https://www.adalfi.com" },
+    ],
+    snapshot: [
+      ["Company", "AdalFi, a Techlogix company"],
+      ["Business", "Instant lending rails for banks and fintechs"],
+      ["Scale", "$400M+ disbursed, 150,000+ borrowers"],
+      ["Pilot", "30 days on 4 of 14 bank connections, approved December 2026"],
+      ["Runs in", "AdalFi's own cloud, read only"],
+    ],
+    lead: "In a 30 day pilot on 4 bank connections, Relyxus found which bank broke and why in 4 minutes, and caught 8 of 9 failures before the bank noticed.",
+    layout: "story",
+    strip: [
+      { time: "10:12", text: "Payouts stop" },
+      { time: "10:16", text: "Cause on screen" },
+      { time: "10:24", text: "Loans flowing again" },
+      { time: "10:39", text: "Bank report ready" },
+    ],
+    split: {
+      relyxus: [
+        "Turned 41 alerts into one incident and paged the engineer on call",
+        "Named the cause in 4 minutes: the bank's renewed certificate, with the rejected calls behind it",
+        "Drafted the report AdalFi owes the bank, straight from the record",
+      ],
+      people: [
+        "Two named people approved trusting the new certificate",
+        "AdalFi's engineers released the 318 held loans",
+        "AdalFi sent the bank its report, before the bank had asked",
+      ],
+      limit: "Relyxus changed nothing on its own and never touched a bank's systems. It reads AdalFi's own systems, read only. The pilot covered payouts for 4 of AdalFi's 14 partner banks.",
+    },
+    board: {
+      result: "Broken bank connections found in 4 minutes instead of 2 hours 10, and loans paying out again in 12.",
+      control: "Every fix approved by two named people. Relyxus reads AdalFi's own systems only, never a bank's.",
+      evidence: "Reviewed and approved by AdalFi and Techlogix in December 2026, with a record of every step that nobody can edit.",
+    },
+    method: [
+      "A 30 day pilot on loan payouts to 4 of AdalFi's 14 partner banks.",
+      "Times come from INC 0412, the incident on this page, counted from the first failed payout at 10:12.",
+      "Before figures come from the same kind of failure before the pilot. Every figure was reviewed and approved by AdalFi. No bank is named.",
+      "Names in the incident record are changed. Times and events are as approved.",
+    ],
+    hook: "AdalFi went from 3 hours 40 minutes to 12. Find out what your last broken connection would have cost you.",
   },
   {
     slug: "abersoft",

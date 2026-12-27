@@ -1,95 +1,120 @@
 ---
-// Section 9, One night (locked): one sample incident told by a big clock, every
-// frame recorded in the real Relyxus console (demo workspace, sample data).
-const N = [
-  { k: "command", time: "23:48", day: "Thursday night, card payments failing across the UK", t: "23:48", l: "Spotted", d: "The command centre lights up: card authorisation failing in the UK, GBP 184,000 at risk, the DORA clock already running." },
-  { k: "incident", time: "23:49", day: "One minute in", t: "23:49", l: "The right people, paged", d: "The war room opens itself. The on call engineers are paged by Slack and text, and a lead is in the room." },
-  { k: "vigil", time: "23:52", day: "Four minutes in", t: "23:52", l: "The cause, with its evidence", d: "Vigil ranks the likely causes. A config change to payments-api, 82% likely, with six pieces of evidence behind it." },
-  { k: "evidence", time: "23:53", day: "Five minutes in", t: "23:53", l: "Evidence, sealed", d: "Every signal is captured as it happens and verified in the ledger. Nobody can edit it later." },
-  { k: "approval", time: "23:55", day: "Seven minutes in", t: "23:55", l: "A fix two people approve", d: "Restart payments-api. Exact command, blast radius, automatic rollback. Two approvers, each confirming it is really them." },
-  { k: "status", time: "00:02", day: "Fourteen minutes in", t: "00:02", l: "Customers told first", d: "The status page update waits for a second person, then goes to 12,480 subscribers." },
-  { k: "report", time: "00:10", day: "Twenty two minutes in", t: "00:10", l: "Regulator notice drafted", d: "The DORA initial notice writes itself from the incident. Every answer shows where it came from." },
-  { k: "board", time: "09:00", day: "Monday morning", t: "Monday", l: "The board report", d: "Thirty days of resilience in plain English, numbers checked, ready to send as a PDF." },
-  { k: "replay", time: "Fri", day: "Friday review", t: "Friday", l: "The team replays it", d: "Every event, in order, for the review and for training the next person on call." },
-  { k: "drills", time: "1 Dec", day: "Next month", t: "1 Dec", l: "Drilled, so it never repeats", d: "Fail over card payments on purpose, safely, and check you stay inside your impact tolerance." },
-];
-const NM = [
-  { k: "preflight", t: "Change preflight", d: "Check a change before it ships. Relyxus says wait when the service is already hurting." },
-  { k: "noise", t: "Alert noise", d: "412 alerts reached people last week. 31 needed someone. Fix the rest in one click." },
-  { k: "oncall", t: "On call rotas", d: "Rotas with no gaps, and a clear chain of who gets called if nobody answers." },
-  { k: "auditor", t: "Auditor room", d: "Time limited, read only access for auditors. Everything they open is logged." },
-];
+// Section 9, One real night: a 90 second film of a real card payments outage.
+// A short silent preview plays on its own; "Watch with sound" plays the full film from the start.
+const FILM = "/media/one-night/one-real-night.mp4";
+const PREVIEW = "/media/one-night/one-real-night-preview.mp4";
+const POSTER = "/media/one-night/one-real-night.jpg";
+const CAPTIONS = "/media/one-night/one-real-night.en.vtt";
 ---
 <section class="r-night" id="one-night" aria-labelledby="night-title">
   <div class="wrap in">
     <div class="night">
-      <div class="clock" aria-live="polite"><span class="ck fl">23:48</span><small class="ckd">Thursday night, card payments failing across the UK</small></div>
+      <div class="clock"><span class="ck fl">11:48 PM</span><small class="ckd">Thursday night, card payments failing across the UK</small></div>
       <div>
-        <h2 id="night-title">One real night in Relyxus, from the first alert to the board report.</h2>
-        <p class="lede">Every frame is the Relyxus console, recorded in our demo workspace. The incident is a sample. The product is not.</p>
+        <h2 id="night-title">One real night, from the first alert to the board report.</h2>
+        <p class="lede">A real outage at a firm that runs card payments for banks, told in 90 seconds. Every product screen in it is the real Relyxus console.</p>
       </div>
     </div>
-    <div class="stagec">
-      <div class="scr"><video muted playsinline preload="metadata" poster="/media/one-night/command.jpg" aria-label="Recording of the Relyxus console"></video><div class="bar"></div></div>
-      <div class="say"><b class="cst">{N[0].t} {N[0].l}</b><span class="csd">{N[0].d}</span></div>
+    <div class="stagec" data-state="preview">
+      <div class="scr">
+        <video class="nv" muted playsinline loop preload="metadata" poster={POSTER} aria-label="One real night, a 90 second film about Relyxus" data-film={FILM} data-preview={PREVIEW}>
+          <track kind="captions" srclang="en" label="English" src={CAPTIONS} />
+        </video>
+        <button class="watch" type="button"><span class="pl" aria-hidden="true"></span><span><b>Watch with sound</b><small>90 seconds</small></span></button>
+        <div class="ctl" aria-hidden="true">
+          <button class="cb pp" type="button" aria-label="Pause"><i class="ti ti-player-pause"></i></button>
+          <div class="prog"><div class="pf"></div></div>
+          <span class="tm">0:00</span>
+          <button class="cb cc" type="button" aria-label="Show captions" aria-pressed="false">CC</button>
+          <button class="cb snd" type="button" aria-label="Mute"><i class="ti ti-volume"></i></button>
+        </div>
+        <div class="endc">
+          <p>Every bank goes down. The best come back first.</p>
+          <div class="eb"><a class="btn-w" href="/replay#send">Replay my outage</a><button class="again" type="button">Watch again</button></div>
+        </div>
+      </div>
     </div>
-    <div class="line"><div class="ticks"><div class="fillc"></div>{N.map((n) => <button class="tick" type="button"><i></i><time>{n.t}</time><b>{n.l}</b></button>)}</div></div>
-    <div class="more"><p>Before the next one</p>{NM.map((m) => <button type="button" data-k={m.k}>{m.t}</button>)}</div>
   </div>
-  <script type="application/json" class="night-data" set:html={JSON.stringify({ N, NM })}></script>
 </section>
 <style is:global>
 .r-night{position:relative;overflow:hidden;padding:110px 0 96px;background:#000;color:#F4F6FA}
 .r-night::before{content:"";position:absolute;left:50%;top:-340px;width:1400px;height:700px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(255,107,74,.28),rgba(127,160,214,.16) 55%,transparent 80%);filter:blur(10px)}
 .r-night .in{position:relative}
 .r-night .night{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:36px}
-.r-night .clock{font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:500;font-size:clamp(84px,13vw,176px);line-height:.82;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-night .clock{font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:500;font-size:clamp(72px,11vw,152px);line-height:.82;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .r-night .clock small{display:block;font-family:var(--body);font-size:15px;letter-spacing:0;font-weight:500;color:#C3CBD8;margin-top:16px;line-height:1.4;white-space:normal}
 .r-night h2{font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:500;letter-spacing:-.035em;line-height:1.04;margin:0 0 14px;font-size:clamp(32px,3.6vw,48px);color:#F4F6FA;text-wrap:balance}
 .r-night .lede{font-size:17px;line-height:1.55;color:#C3CBD8;margin:0;max-width:52ch}
 .r-night .fl{--k:#F4F6FA;--acc:#FF6B4A;--acc2:#FF9A7A;background-image:linear-gradient(100deg,var(--k) 0%,var(--k) 4%,var(--acc) 16%,var(--acc2) 24%,var(--k) 36%,var(--k) 50%,var(--k) 54%,var(--acc) 66%,var(--acc2) 74%,var(--k) 86%,var(--k) 100%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:r-flow 6s linear infinite}
-.r-night .stagec{position:relative;border:1px solid #1E2430;border-radius:18px;overflow:hidden;background:#0B0E14;box-shadow:0 60px 120px rgba(0,0,0,.65)}
+.r-night .stagec{position:relative;border:1px solid #1E2430;border-radius:18px;overflow:hidden;background:#05070A;box-shadow:0 60px 120px rgba(0,0,0,.65)}
 .r-night .scr{position:relative;aspect-ratio:16/9}
 .r-night video{display:block;width:100%;height:100%;object-fit:cover;background:#05070A}
-.r-night .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#FF6B4A,#7FA0D6)}
-.r-night .say{position:absolute;left:20px;bottom:20px;max-width:min(540px,calc(100% - 40px));background:rgba(5,7,10,.92);border:1px solid #2A3242;border-radius:12px;padding:14px 16px;backdrop-filter:blur(8px)}
-.r-night .say b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
-.r-night .say span{font-size:14.5px;line-height:1.5;color:#C3CBD8}
-.r-night .line{position:relative;margin-top:26px;overflow-x:auto;padding-bottom:6px}
-.r-night .ticks{position:relative;display:grid;grid-template-columns:repeat(10,minmax(104px,1fr));min-width:1040px}
-.r-night .ticks::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:#1B2130}
-.r-night .fillc{position:absolute;left:0;top:15px;height:2px;width:0;background:linear-gradient(90deg,#FF6B4A,#7FA0D6,#3DAE80);transition:width .5s cubic-bezier(.2,.7,.1,1)}
-.r-night .tick{all:unset;cursor:pointer;position:relative;display:block;padding:0 10px 4px 0}
-.r-night .tick i{display:block;width:12px;height:12px;border-radius:50%;background:#000;border:2px solid #3A4558;margin:10px 0 14px;position:relative;z-index:1;transition:all .3s}
-.r-night .tick time{display:block;font-size:13.5px;font-weight:600;color:#7FA0D6;font-variant-numeric:tabular-nums}
-.r-night .tick b{display:block;font-size:14px;font-weight:550;line-height:1.35;color:#C3CBD8;margin-top:3px}
-.r-night .tick.done i{border-color:#7FA0D6;background:#7FA0D6}
-.r-night .tick.on i{border-color:#fff;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.14)}
-.r-night .tick.on b{color:#F4F6FA}
-.r-night .tick:focus-visible,.r-night .more button:focus-visible{outline:2px solid #7FA0D6;outline-offset:2px}
-.r-night .more{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;padding-top:22px;border-top:1px solid #1E2430}
-.r-night .more p{margin:0 6px 0 0;font-size:14px;color:#C3CBD8}
-.r-night .more button{font:500 14px var(--body);color:#F4F6FA;background:#0E121A;border:1px solid #1E2430;border-radius:999px;padding:8px 14px;cursor:pointer}
-.r-night .more button.on{background:#fff;color:#000;border-color:#fff}
+.r-night video::cue{font-family:var(--body);font-size:20px;line-height:1.4;color:#fff;background:rgba(0,0,0,.72)}
+.r-night .watch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;padding:14px 26px 14px 14px;border:0;border-radius:999px;background:#fff;color:#05070A;cursor:pointer;box-shadow:0 20px 60px rgba(0,0,0,.55);transition:transform .25s cubic-bezier(.2,.7,.1,1),opacity .3s}
+.r-night .watch:hover{transform:translate(-50%,-50%) scale(1.04)}
+.r-night .watch .pl{width:52px;height:52px;border-radius:50%;background:#05070A;position:relative;flex:none}
+.r-night .watch .pl::after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+.r-night .watch b{display:block;font:650 18px/1.2 var(--body);text-align:left;white-space:nowrap}
+.r-night .watch small{display:block;font:500 14px/1.3 var(--body);color:#3A4558;text-align:left}
+.r-night .ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0));opacity:0;pointer-events:none;transition:opacity .3s}
+.r-night .cb{all:unset;cursor:pointer;display:grid;place-items:center;min-width:40px;height:40px;border-radius:10px;color:#fff;font:650 14px var(--body);background:rgba(255,255,255,.12)}
+.r-night .cb[aria-pressed="true"]{background:#fff;color:#05070A}
+.r-night .cb i{font-size:20px}
+.r-night .prog{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.22);cursor:pointer;position:relative}
+.r-night .pf{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:linear-gradient(90deg,#FF6B4A,#7FA0D6,#3DAE80)}
+.r-night .tm{font:600 14px var(--body);color:#fff;font-variant-numeric:tabular-nums;min-width:40px}
+.r-night .endc{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;background:#05070A;opacity:0;pointer-events:none;transition:opacity .4s}
+.r-night .endc p{margin:0;font-family:var(--display);font-weight:500;letter-spacing:-.03em;font-size:clamp(24px,3vw,40px);color:#F4F6FA;padding:0 20px}
+.r-night .eb{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.r-night .btn-w,.r-night .again{font:600 16px var(--body);border-radius:999px;padding:12px 22px;cursor:pointer;text-decoration:none}
+.r-night .btn-w{background:#fff;color:#05070A}
+.r-night .again{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.r-night .stagec[data-state="film"] .watch,.r-night .stagec[data-state="ended"] .watch{opacity:0;pointer-events:none}
+.r-night .stagec[data-state="film"] .ctl{opacity:1;pointer-events:auto}
+.r-night .stagec[data-state="ended"] .endc{opacity:1;pointer-events:auto}
+.r-night button:focus-visible,.r-night a:focus-visible{outline:2px solid #7FA0D6;outline-offset:3px}
 @media (max-width:980px){.r-night .night{grid-template-columns:1fr;gap:20px}}
-@media (max-width:560px){.r-night .say{position:static;max-width:none;border-radius:0;border-width:1px 0 0}}
+@media (max-width:560px){.r-night .watch{padding:8px 18px 8px 8px;gap:10px}.r-night .watch b{font-size:16px}.r-night .watch small{font-size:13px}.r-night .watch .pl{width:42px;height:42px}.r-night .watch .pl::after{left:17px;top:12px}.r-night .tm{display:none}}
 </style>
 <script>
-type Item = { k: string; time?: string; day?: string; t: string; l?: string; d: string };
-const root = document.querySelector<HTMLElement>(".r-night")!;
-const { N, NM } = JSON.parse(root.querySelector(".night-data")!.textContent!) as { N: Item[]; NM: Item[] };
-const cv = root.querySelector("video")!, ticks = [...root.querySelectorAll<HTMLElement>(".tick")], fillc = root.querySelector<HTMLElement>(".fillc")!, cbar = root.querySelector<HTMLElement>(".bar")!;
-const more = [...root.querySelectorAll<HTMLButtonElement>(".more button")];
-const ck = root.querySelector<HTMLElement>(".ck")!, ckd = root.querySelector<HTMLElement>(".ckd")!, cst = root.querySelector<HTMLElement>(".cst")!, csd = root.querySelector<HTMLElement>(".csd")!;
-let ci = 0, extra = -1, started = false;
-function playIn(k: string) { if (cv.dataset.cur !== k) { cv.dataset.cur = k; cv.poster = `/media/one-night/${k}.jpg`; cv.src = `/media/one-night/${k}.mp4`; } cv.currentTime = 0; if (started) cv.play().catch(() => {}); }
-function goC(i: number) { ci = i; extra = -1; const n = N[i]; more.forEach((m) => m.classList.remove("on"));
-  ticks.forEach((t, j) => { t.classList.toggle("on", j === i); t.classList.toggle("done", j < i); }); fillc.style.width = ticks[i].offsetLeft + 6 + "px";
-  ck.textContent = n.time!; ckd.textContent = n.day!; cst.textContent = `${n.t} ${n.l}`; csd.textContent = n.d; playIn(n.k); }
-function goX(j: number) { extra = j; const m = NM[j]; more.forEach((b, i) => b.classList.toggle("on", i === j)); ck.textContent = "Next"; ckd.textContent = "Before the next incident"; cst.textContent = m.t; csd.textContent = m.d; playIn(m.k); }
-ticks.forEach((t, i) => (t.onclick = () => goC(i))); more.forEach((b, j) => (b.onclick = () => goX(j)));
-cv.addEventListener("timeupdate", () => { if (cv.duration) cbar.style.width = (cv.currentTime / cv.duration) * 100 + "%"; });
-cv.addEventListener("ended", () => { if (extra >= 0) goX((extra + 1) % NM.length); else goC((ci + 1) % N.length); });
-new IntersectionObserver((e) => { if (e[0].isIntersecting) { if (!started) { started = true; goC(0); } else cv.play().catch(() => {}); } else cv.pause(); }, { threshold: 0.25 }).observe(root.querySelector(".stagec")!);
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) { started = false; cv.removeAttribute("autoplay"); }
+const box = document.querySelector<HTMLElement>(".r-night .stagec")!;
+const v = box.querySelector<HTMLVideoElement>("video")!;
+const watch = box.querySelector<HTMLButtonElement>(".watch")!, again = box.querySelector<HTMLButtonElement>(".again")!;
+const pp = box.querySelector<HTMLButtonElement>(".pp")!, snd = box.querySelector<HTMLButtonElement>(".snd")!, cc = box.querySelector<HTMLButtonElement>(".cc")!;
+const prog = box.querySelector<HTMLElement>(".prog")!, pf = box.querySelector<HTMLElement>(".pf")!, tm = box.querySelector<HTMLElement>(".tm")!;
+const ctl = box.querySelector<HTMLElement>(".ctl")!;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const film = v.dataset.film!, preview = v.dataset.preview!;
+let state = "preview", seen = false;
+const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, val: string) => { try { localStorage.setItem(k, val); } catch {} } };
+const track = () => v.textTracks[0];
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+function setState(s: string) { state = s; box.dataset.state = s; ctl.setAttribute("aria-hidden", s === "film" ? "false" : "true"); }
+function startPreview() { if (reduce) return; if (!v.src.endsWith(preview)) { v.src = preview; v.loop = true; v.muted = true; } v.play().catch(() => {}); }
+function playFilm() {
+  setState("film"); v.loop = false; if (!v.src.endsWith(film)) v.src = film;
+  v.currentTime = 0; v.muted = store.get("rx-night-sound") === "off"; syncSound();
+  v.play().catch(() => { v.muted = true; syncSound(); v.play().catch(() => {}); });
+  store.set("rx-night-watched", "1");
+}
+function syncSound() { snd.setAttribute("aria-label", v.muted ? "Turn sound on" : "Mute"); snd.innerHTML = `<i class="ti ${v.muted ? "ti-volume-off" : "ti-volume"}"></i>`; }
+function syncPlay() { pp.setAttribute("aria-label", v.paused ? "Play" : "Pause"); pp.innerHTML = `<i class="ti ${v.paused ? "ti-player-play" : "ti-player-pause"}"></i>`; }
+
+watch.onclick = playFilm;
+again.onclick = playFilm;
+pp.onclick = () => { v.paused ? v.play().catch(() => {}) : v.pause(); };
+snd.onclick = () => { v.muted = !v.muted; store.set("rx-night-sound", v.muted ? "off" : "on"); syncSound(); };
+cc.onclick = () => { const on = cc.getAttribute("aria-pressed") !== "true"; cc.setAttribute("aria-pressed", String(on)); const t = track(); if (t) t.mode = on ? "showing" : "hidden"; };
+prog.onclick = (e) => { if (state !== "film" || !v.duration) return; const r = prog.getBoundingClientRect(); v.currentTime = ((e.clientX - r.left) / r.width) * v.duration; };
+v.addEventListener("play", syncPlay); v.addEventListener("pause", syncPlay);
+v.addEventListener("timeupdate", () => { if (state !== "film" || !v.duration) return; pf.style.width = (v.currentTime / v.duration) * 100 + "%"; tm.textContent = mmss(v.currentTime); });
+v.addEventListener("ended", () => { if (state === "film") setState("ended"); });
+if (track()) track().mode = "hidden";
+
+new IntersectionObserver((e) => {
+  const inView = e[0].isIntersecting;
+  if (state === "preview") { if (inView) { startPreview(); seen = true; } else if (seen) v.pause(); }
+  else if (state === "film" && !inView && !v.paused) v.pause();
+}, { threshold: 0.35 }).observe(box);
 </script>

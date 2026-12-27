@@ -38,11 +38,12 @@ import Nav from "../Nav.astro";
 .r-hero .b1{background:#0A0C10;color:#fff!important}.r-hero .b2{border:1px solid #C9D1DC;color:#0A0C10;background:rgba(255,255,255,.75)}
 .r-hero .copy{position:absolute;left:0;right:0;top:140px;text-align:center;z-index:5;padding:0 20px}
 .r-hero h1{font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:680;font-size:clamp(40px,5vw,68px);line-height:1.03;letter-spacing:-.04em;margin:0;color:#000}
-.r-hero .slot{display:inline-block;position:relative;vertical-align:top;height:1.1em;transition:width .55s cubic-bezier(.7,0,.2,1);text-align:left}
+.r-hero .slot{display:inline-block;position:relative;vertical-align:top;height:1.1em;overflow:clip;overflow-clip-margin:.08em;transition:width .55s cubic-bezier(.7,0,.2,1);text-align:left}
 .r-hero .wd{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.1em}
 .r-hero .sub{margin:20px auto 0;max-width:600px;font-size:17px;line-height:1.55;color:#3E4652}
 .r-hero .cta{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
-.r-hero .con{position:absolute;left:50%;width:860px;margin-left:-430px;top:470px;height:500px;border-radius:16px;overflow:hidden;z-index:3;display:grid;grid-template-columns:170px 1fr;transform:perspective(1600px) rotateX(10deg);transform-origin:50% 0;background:#0C0E12;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(10,14,22,.45);color:#fff;font-size:13px}
+.r-hero .con{position:absolute;left:50%;width:860px;margin-left:-430px;top:470px;height:500px;border-radius:16px;overflow:hidden;z-index:3;display:grid;grid-template-columns:170px 1fr;--s:1.3;--rx:0deg;--ry:0deg;--tx:0px;--ty:0px;transform:perspective(1600px) translate3d(var(--tx),var(--ty),0) rotateX(calc(10deg + var(--rx))) rotateY(var(--ry)) scale(var(--s));transform-origin:50% 0;will-change:transform;background:#0C0E12;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(10,14,22,.45);color:#fff;font-size:13px}
+.r-hero .con::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:var(--sh,0);transition:opacity .5s;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.09),transparent 60%)}
 .r-hero .con .sd{padding:16px 13px;background:#08090C;border-right:1px solid rgba(255,255,255,.07);color:#C9CED6;font-size:12.5px}
 .r-hero .con .sd .lg{font-weight:700;letter-spacing:.06em;font-size:12px;margin-bottom:18px;display:flex;align-items:center;gap:7px;color:#fff}
 .r-hero .con .sd .lg i{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:10.5px;background:#fff;color:#000}
@@ -74,7 +75,8 @@ import Nav from "../Nav.astro";
 .r-hero .con .oc span.a{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:600;background:#2A2F37;color:#fff}
 .r-hero .fcd{position:absolute;z-index:6;width:250px;border-radius:12px;padding:13px 15px;background:#fff;color:#0A0C10;border:1px solid #E3E8EF;box-shadow:0 30px 60px rgba(10,14,22,.28);opacity:0;transform:translateY(14px);transition:all .6s cubic-bezier(.2,.7,.1,1);font-size:12.5px}
 .r-hero .fcd.on{opacity:1;transform:none}
-.r-hero .f1{left:calc(50% - 520px);top:640px}.r-hero .f2{left:calc(50% + 280px);top:690px;width:236px}
+.r-hero .f1{left:calc(50% - 660px);top:630px}.r-hero .f2{left:calc(50% + 420px);top:680px;width:236px}
+@media (max-width:1320px){.r-hero .con{--s:1.12}.r-hero .f1{left:calc(50% - 590px)}.r-hero .f2{left:calc(50% + 350px)}}
 .r-hero .fcd .l{font-size:11.5px;font-weight:600;color:#35507A;display:flex;align-items:center;gap:6px}
 .r-hero .fcd .l i{width:6px;height:6px;border-radius:50%;background:#9FB4D6}
 .r-hero .fcd .l.g{color:#17694A}.r-hero .fcd .l.g i{background:#3DAE80}
@@ -92,13 +94,13 @@ import Nav from "../Nav.astro";
 .r-hero .proof b{display:block;font-weight:300;font-size:34px;letter-spacing:-.04em;line-height:1}
 .r-hero .proof span{display:block;font-size:13px;margin-top:6px;line-height:1.35;color:#C9CED6}
 @media (max-width:980px){
-  .r-hero .con{width:94%;margin-left:-47%;grid-template-columns:1fr}.r-hero .con .sd{display:none}
+  .r-hero .con{width:94%;margin-left:-47%;grid-template-columns:1fr;--s:1}.r-hero .con .sd{display:none}
   .r-hero .f1,.r-hero .f2{display:none}
 }
 @media (max-width:640px){
   .r-hero{height:auto;padding-bottom:0}
   .r-hero .copy{position:relative;top:auto;padding:150px 20px 0}
-  .r-hero .con{position:relative;left:auto;top:auto;margin:40px auto 0;width:calc(100% - 32px);height:420px;transform:none}
+  .r-hero .con{position:relative;left:auto;top:auto;margin:40px auto 0;width:calc(100% - 32px);height:420px;transform:none;will-change:auto}
   .r-hero .con .g2{grid-template-columns:1fr}
   .r-hero .lower{top:520px}
   .r-hero .fade{display:none}
@@ -139,8 +141,9 @@ function setWord(w: string, first: boolean) {
   cur = el;
   if (first) { mask(el, 0); return; }
   mask(el, 1); el.style.opacity = "0";
-  anim(380, (k) => { const e = 1 - Math.pow(1 - k, 3); el.style.opacity = String(e); el.style.transform = `translateY(${((1 - e) * 22).toFixed(1)}%)`; },
-    () => anim(800, (k) => { const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; mask(el, 1 - e); }));
+  // The new word waits for the old one to fade, so the two never sit on top of each other.
+  setTimeout(() => anim(380, (k) => { const e = 1 - Math.pow(1 - k, 3); el.style.opacity = String(e); el.style.transform = `translateY(${((1 - e) * 22).toFixed(1)}%)`; },
+    () => anim(800, (k) => { const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; mask(el, 1 - e); })), 260);
 }
 document.fonts?.ready.then(() => setWord(words[0], true)) ?? setWord(words[0], true);
 const q = <T extends Element>(s: string) => root.querySelector(s) as T;
@@ -168,6 +171,28 @@ function frame(t: number) {
   const wv = Math.floor(t / 3.4);
   if (wv !== lastW) { if (lastW >= 0) { wi = (wi + 1) % words.length; setWord(words[wi], false); } lastW = wv; }
   draw(t); const p = t % 14; phase(p < 2.2 ? 0 : p < 4.5 ? 1 : p < 6.5 ? 2 : p < 8.5 ? 3 : 4, t);
+}
+// The console leans gently towards the cursor (at most 2 degrees) with a soft light on the glass.
+// Mouse and trackpad only; it eases back to flat when the pointer leaves, and stops when settled.
+const con = root.querySelector<HTMLElement>(".con")!;
+if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const cur2 = { rx: 0, ry: 0, tx: 0, ty: 0 }, tgt = { rx: 0, ry: 0, tx: 0, ty: 0 };
+  let running = false;
+  const step = () => {
+    let moving = false;
+    (Object.keys(cur2) as (keyof typeof cur2)[]).forEach((k) => { cur2[k] += (tgt[k] - cur2[k]) * 0.08; if (Math.abs(tgt[k] - cur2[k]) > 0.002) moving = true; });
+    con.style.setProperty("--rx", cur2.rx.toFixed(3) + "deg"); con.style.setProperty("--ry", cur2.ry.toFixed(3) + "deg");
+    con.style.setProperty("--tx", cur2.tx.toFixed(2) + "px"); con.style.setProperty("--ty", cur2.ty.toFixed(2) + "px");
+    if (moving) requestAnimationFrame(step); else running = false;
+  };
+  const go = () => { if (!running) { running = true; requestAnimationFrame(step); } };
+  root.addEventListener("pointermove", (e) => {
+    const r = con.getBoundingClientRect(), nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2))), ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 3)) / (r.height / 1.5)));
+    tgt.ry = nx * 2; tgt.rx = -ny * 1.5; tgt.tx = nx * 6; tgt.ty = ny * 4;
+    con.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%"); con.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    con.style.setProperty("--sh", "1"); go();
+  }, { passive: true });
+  root.addEventListener("pointerleave", () => { tgt.rx = tgt.ry = tgt.tx = tgt.ty = 0; con.style.setProperty("--sh", "0"); go(); });
 }
 if (reduce) frame(10); else { const loop = (ts: number) => { if (visible) frame(ts / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 </script>

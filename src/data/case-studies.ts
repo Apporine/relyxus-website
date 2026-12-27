@@ -45,6 +45,7 @@ export interface CaseStudy {
   hook: string;              // line above the replay offer at the end of the story
   strip?: { time: string; text: string }[];  // four moments shown under the big numbers
   snapshot: [string, string][];  // label and value pairs for the PDF sidebar
+  lead?: string;                 // shorter line under the PDF title, when glanceBold is too long
 }
 
 // Published Relyxus guarantees, as stated on the Trust Center (/trust).
@@ -91,7 +92,7 @@ export const caseStudies: CaseStudy[] = [
       "Techlogix implements and supports Oracle banking platforms for more than 30 banks: core banking, digital banking, compliance and risk, with round the clock support after go live.",
       "For a bank, the most dangerous hour of the night is the end of day batch. If it stops, the bank cannot close the day, branches cannot open the next one, and salaries wait.",
     ],
-    glanceBold: "In a 30 day pilot at a UAE retail bank, Techlogix added Relyxus to its round the clock support for core and digital banking, so a stopped batch becomes one incident with its cause, the right approvers and a central bank record, within minutes.",
+    glanceBold: "In a 30 day pilot at a UAE retail bank, Techlogix added Relyxus to its round the clock support for core and digital banking. When the month end batch stopped, it was back on track in 57 minutes instead of 4 hours 20, the cause was on screen in 6, and every branch opened on time.",
     testimonial: {
       quote: "Month end is the night nobody sleeps. When the batch stopped at 01:37, Relyxus had the cause on screen in six minutes, with the exact records and the people who had to approve them. At 8am the branches opened like any other day, and the salaries were already there.",
       role: "Head of Delivery, Techlogix",
@@ -106,7 +107,7 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     deployment: {
-      intro: "Relyxus was installed on the bank's own Kubernetes in the UAE, so the system of record and every log stayed in the country. Nothing in the core banking platform was changed.",
+      intro: "Relyxus was installed inside the bank, on its own Kubernetes in the UAE, so the system of record and every log stayed in the country. Techlogix's engineers use it through the bank's own secure sign in, and nothing in the core banking platform was changed. The pilot was judged on three things: how fast the batch is back, whether every branch opens on time, and whether the central bank record is ready inside the four hour window.",
       steps: [
         { when: "Day 1", title: "Connect", text: "Batch monitor, core banking logs and database alerts linked, read only" },
         { when: "Day 3", title: "Map", text: "46 branches, every batch stage, owners and the on call rota" },
@@ -127,12 +128,12 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     incident: {
-      intro: "On a month end night, the end of day batch stopped for all 46 branches of a UAE retail bank. This is the record, minute by minute.",
+      intro: "On a month end night, the end of day batch stopped for all 46 branches of a UAE retail bank. Until it finishes, the bank cannot close the day: every transaction made after midnight waits in a queue, salaries cannot post, and branches cannot open in the morning. This is the record, minute by minute.",
       title: "INC 3112 · Core banking end of day · Severity 1",
       lines: [
         { time: "01:37", text: "The end of day batch stops at the loans stage for all 46 branches", tone: "fault" },
         { time: "01:38", text: "63 alerts become one incident. Sam Taylor at Techlogix is paged" },
-        { time: "01:43", text: "Vigil names the cause: 14 interest rate records changed that afternoon were never authorised, with the records and who changed them" },
+        { time: "01:43", text: "Vigil names the cause from the batch log: 14 interest rate records changed that afternoon were still waiting for approval, so the batch refused to run" },
         { time: "01:47", text: "The bank's duty manager authorises the 14 records. Techlogix's lead approves the restart" },
         { time: "01:48", text: "The batch restarts from the loans stage", tone: "quiet" },
         { time: "01:52", text: "Central bank four hour notice drafted from the record, ready if needed", tone: "report" },
@@ -153,8 +154,9 @@ export const caseStudies: CaseStudy[] = [
       ["Client", "UAE retail bank, 46 branches, not named"],
       ["Scope", "Core banking end of day and digital banking"],
       ["Pilot", "30 days, approved December 2026"],
-      ["Runs on", "The bank's own Kubernetes in the UAE"],
+      ["Runs on", "Inside the bank, in the UAE, used by Techlogix"],
     ],
+    lead: "In a 30 day pilot at a UAE retail bank, the month end batch was back on track in 57 minutes instead of 4 hours 20, and every branch opened on time.",
     layout: "story",
     strip: [
       { time: "01:37", text: "Batch stops" },
@@ -165,7 +167,7 @@ export const caseStudies: CaseStudy[] = [
     split: {
       relyxus: [
         "Grouped 63 alerts into one incident and paged the Techlogix engineer on call",
-        "Named the cause six minutes in, with the 14 records and who had changed them",
+        "Named the cause six minutes in, from the batch log: 14 rate records still waiting for approval",
         "Drafted the central bank four hour notice from the incident record",
       ],
       people: [

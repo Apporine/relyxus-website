@@ -1,0 +1,16 @@
+---
+// Partner logos, used with each partner's written approval (December 2026).
+// Techlogix: traced from the logo on techlogix.com. Abersoft: their site's own mark and wordmark.
+import "@fontsource/space-grotesk/700.css";
+import techlogix from "../../assets/partners/techlogix.svg?raw";
+import abersoft from "../../assets/partners/abersoft.svg?raw";
+interface Props { slug: string; height?: number }
+const { slug, height = 34 } = Astro.props;
+const logos: Record<string, string> = { techlogix, abersoft };
+const svg = logos[slug];
+---
+{svg && <span class="plogo" style={`--h:${height}px`} set:html={svg} />}
+<style>
+.plogo{display:inline-block;line-height:0}
+.plogo :global(svg){height:var(--h);width:auto;display:block}
+</style>

@@ -6,6 +6,7 @@ import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "@fontsource/ibm-plex-sans/600.css";
 import Wordmark from "../../../components/Wordmark.astro";
+import PartnerLogo from "../../../components/cases/PartnerLogo.astro";
 import { caseStudies, safety, type CaseStudy } from "../../../data/case-studies";
 
 export function getStaticPaths() {
@@ -118,7 +119,7 @@ td.a{color:#17694A;font-weight:700}
     </header>
     <div class="body">
       <aside class="snap">
-        <h2 class="d">{c.name}</h2>
+        <PartnerLogo slug={c.slug} height={c.slug === "techlogix" ? 36 : 30} />
         <dl>{c.snapshot.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
         <div class="res">
           <span class="m" style="font-weight:600;color:#3A4250">Results</span>

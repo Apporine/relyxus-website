@@ -22,15 +22,15 @@ const bar = ch.type === "bars" ? ch.bars[0] : null;
   <p class="sm">{c.summary}</p>
   <div class="ft"><a class="btn-r" href={`/case-studies/${c.slug}`}>Read case study <i aria-hidden="true">→</i></a><span class="mono" style="color:var(--sub)">{String(n).padStart(2, "0")}</span></div>
   <div class="qo" aria-hidden="true">
-    <span class="mono" style="color:#B5C0D0">{`${c.name.toUpperCase()}, THE RESULT`}</span>
+    <span class="mono">{`${c.name.toUpperCase()}, THE RESULT`}</span>
     <div class="kv"><b data-count={num} data-unit={unit}>{res.value}</b><span>{res.label}</span></div>
     {r && was ? (
       <svg class="rc" viewBox="0 0 320 76" aria-hidden="true">
-        <line x1="0" y1={r.top} x2="320" y2={r.top} stroke="#24413A" />
-        <line x1="0" y1={r.low} x2="320" y2={r.low} stroke="#24413A" />
-        <path d={was.d} fill="none" stroke="#6B7F76" stroke-width="1.4" stroke-dasharray="4 4" />
-        <path class="draw" d={r.d} fill="none" stroke="#3DAE80" stroke-width="2.6" pathLength="1" />
-        <circle class="dot" cx={r.backX} cy={r.top} r="4.5" fill="#3DAE80" />
+        <line class="gl" x1="0" y1={r.top} x2="320" y2={r.top} />
+        <line class="gl" x1="0" y1={r.low} x2="320" y2={r.low} />
+        <path class="was" d={was.d} fill="none" stroke-width="1.4" stroke-dasharray="4 4" />
+        <path class="draw" d={r.d} fill="none" stroke-width="2.8" pathLength="1" />
+        <circle class="dot" cx={r.backX} cy={r.top} r="4.5" />
       </svg>
     ) : bar ? (
       <div class="rb" aria-hidden="true">
@@ -39,6 +39,6 @@ const bar = ch.type === "bars" ? ch.bars[0] : null;
       </div>
     ) : null}
     <div class="more">{c.featured.slice(1).map((s) => <div><b>{s.value}</b><span>{s.label}</span></div>)}</div>
-    <div class="ft"><a class="btn-r" href={`/case-studies/${c.slug}`} style="--acc:#3DAE80;--accfg:#fff" tabindex="-1">Read case study <i aria-hidden="true">→</i></a><button type="button" class="x" data-close tabindex="-1">Close</button></div>
+    <div class="ft"><a class="btn-r" href={`/case-studies/${c.slug}`} tabindex="-1">Read case study <i aria-hidden="true">→</i></a><button type="button" class="x" data-close tabindex="-1">Close</button></div>
   </div>
 </article>

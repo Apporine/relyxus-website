@@ -1,9 +1,9 @@
 ---
 // Section 9, One real night: a 90 second film of a real card payments outage.
 // Cinematic layout: the film fills the width the screen allows and the title sits on the film.
-// Click anywhere on the film to play or pause. Sound is on whenever the browser allows it.
+// Click anywhere on the film to play or pause. The film starts with sound whenever the browser allows it;
+// where it is blocked, it starts muted and the first click, tap or key press on the page turns the sound on.
 const FILM = "/media/one-night/one-real-night.mp4";
-const PREVIEW = "/media/one-night/one-real-night-preview.mp4";
 const POSTER = "/media/one-night/one-real-night.jpg";
 const CAPTIONS = "/media/one-night/one-real-night.en.vtt";
 ---
@@ -14,7 +14,7 @@ const CAPTIONS = "/media/one-night/one-real-night.en.vtt";
       <p>A real card payments outage, from the first alert to the board report, in 90 seconds. Every screen in it is the real Relyxus console.</p>
     </div>
     <div class="scr">
-    <video class="nv" muted playsinline loop preload="metadata" poster={POSTER} data-film={FILM} data-preview={PREVIEW}>
+    <video class="nv" muted playsinline preload="metadata" poster={POSTER} data-film={FILM}>
       <track kind="captions" srclang="en" label="English" src={CAPTIONS} />
     </video>
     <button class="hit" type="button" aria-label="Play the film with sound"></button>
@@ -105,16 +105,16 @@ const sndc = box.querySelector<HTMLButtonElement>(".sndc")!, sndcTxt = sndc.quer
 const pp = box.querySelector<HTMLButtonElement>(".pp")!, snd = box.querySelector<HTMLButtonElement>(".snd")!, cc = box.querySelector<HTMLButtonElement>(".cc")!;
 const prog = box.querySelector<HTMLElement>(".prog")!, pf = box.querySelector<HTMLElement>(".pf")!, tm = box.querySelector<HTMLElement>(".tm")!;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const film = v.dataset.film!, preview = v.dataset.preview!;
-let state = "preview", autoTried = false, scrollPaused = false, idleT = 0, introT = 0;
+const film = v.dataset.film!;
+let state = "preview", autoTried = false, autoMuted = false, scrollPaused = false, idleT = 0, introT = 0;
 const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, val: string) => { try { localStorage.setItem(k, val); } catch {} } };
 const track = () => v.textTracks[0];
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const activated = () => { const ua = (navigator as any).userActivation; return ua ? !!ua.hasBeenActive : false; };
 const wantsSound = () => store.get("rx-night-sound") !== "off";
 
 function setState(s: string) { state = s; box.dataset.state = s; syncAll(); }
 function syncAll() {
+  if (!v.muted) autoMuted = false;
   box.dataset.paused = String(v.paused);
   box.dataset.muted = String(v.muted);
   pp.setAttribute("aria-label", v.paused ? "Play" : "Pause");
@@ -124,11 +124,11 @@ function syncAll() {
   sndcTxt.textContent = state === "preview" ? "Play with sound" : "Turn sound on";
   hit.setAttribute("aria-label", state === "preview" ? "Play the film with sound" : v.paused ? "Play the film" : "Pause the film");
 }
-function startPreview() { if (reduce) return; if (!v.src.endsWith(preview)) { v.src = preview; v.loop = true; v.muted = true; } v.play().catch(() => {}); }
 function startFilm(sound: boolean) {
-  setState("film"); v.loop = false; if (!v.src.endsWith(film)) v.src = film;
+  setState("film"); if (!v.src.endsWith(film)) v.src = film;
   v.currentTime = 0; v.muted = !sound;
-  v.play().catch(() => { v.muted = true; syncAll(); v.play().catch(() => syncAll()); });
+  // Try with sound first. If the browser blocks it, play muted and turn the sound on at the first gesture.
+  v.play().catch(() => { v.muted = true; autoMuted = sound; syncAll(); v.play().catch(() => syncAll()); });
   store.set("rx-night-watched", "1"); wake();
   // The title stays on screen for the opening seconds, then steps back for the film.
   box.dataset.intro = "true"; clearTimeout(introT); introT = window.setTimeout(() => { box.dataset.intro = "false"; }, 4200);
@@ -136,11 +136,20 @@ function startFilm(sound: boolean) {
 function toggle() { if (v.paused) v.play().catch(() => {}); else v.pause(); scrollPaused = false; wake(); }
 function wake() { box.dataset.idle = "false"; clearTimeout(idleT); idleT = window.setTimeout(() => { if (!v.paused) box.dataset.idle = "true"; }, 2600); }
 
-hit.onclick = () => { if (state === "preview") startFilm(true); else if (state === "film") toggle(); };
-sndc.onclick = () => { if (state === "preview") { startFilm(true); return; } v.muted = false; store.set("rx-night-sound", "on"); syncAll(); };
+function unmute() { v.muted = false; autoMuted = false; store.set("rx-night-sound", "on"); v.play().catch(() => {}); syncAll(); }
+// The first click, tap or key press anywhere on the page counts as permission for sound.
+const onGesture = (e: Event) => {
+  if (!autoMuted || state !== "film") return;
+  if (box.contains(e.target as Node)) return; // the film's own buttons handle themselves
+  unmute();
+};
+["pointerdown", "keydown", "touchend"].forEach((ev) => document.addEventListener(ev, onGesture, { capture: true, passive: true }));
+
+hit.onclick = () => { if (state === "preview") startFilm(true); else if (state === "film") { if (autoMuted) unmute(); else toggle(); } };
+sndc.onclick = () => { if (state === "preview") { startFilm(true); return; } unmute(); };
 again.onclick = () => startFilm(true);
 pp.onclick = toggle;
-snd.onclick = () => { v.muted = !v.muted; store.set("rx-night-sound", v.muted ? "off" : "on"); syncAll(); };
+snd.onclick = () => { v.muted = !v.muted; autoMuted = false; store.set("rx-night-sound", v.muted ? "off" : "on"); syncAll(); };
 cc.onclick = () => { const on = cc.getAttribute("aria-pressed") !== "true"; cc.setAttribute("aria-pressed", String(on)); const t = track(); if (t) t.mode = on ? "showing" : "hidden"; };
 const seek = (x: number) => { if (state !== "film" || !v.duration) return; const r = prog.getBoundingClientRect(); v.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * v.duration; };
 prog.onclick = (e) => seek(e.clientX);
@@ -161,11 +170,9 @@ syncAll();
 new IntersectionObserver((e) => {
   const inView = e[0].isIntersecting;
   if (inView) {
-    if (state === "preview") {
-      // Sound plays straight away when the visitor has already interacted with the page and has not muted it before.
-      if (!autoTried && !reduce && activated() && wantsSound()) { autoTried = true; startFilm(true); }
-      else startPreview();
-    } else if (state === "film" && scrollPaused) { scrollPaused = false; v.play().catch(() => {}); }
+    // Starts by itself with sound, unless the visitor asked for less motion or muted the film before.
+    if (state === "preview") { if (!autoTried && !reduce) { autoTried = true; startFilm(wantsSound()); } }
+    else if (state === "film" && scrollPaused) { scrollPaused = false; v.play().catch(() => {}); }
   } else if (!v.paused) { v.pause(); if (state === "film") scrollPaused = true; }
 }, { threshold: 0.5 }).observe(box);
 </script>

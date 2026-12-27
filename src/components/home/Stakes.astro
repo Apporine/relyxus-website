@@ -42,6 +42,7 @@
 @media (max-width:860px){.r-stk .st{grid-template-columns:1fr 1fr}.r-stk .ans{grid-template-columns:1fr}.r-stk .inner{padding:0 24px}.r-stk .stage{margin:14px -24px 0;height:300px}.r-stk .lab.l{left:24px}.r-stk .lab.r{right:24px}}
 </style>
 <script>
+import { isScrolling, pacer } from "../../scripts/motion";
 const root = document.querySelector<HTMLElement>(".r-stk")!;
 const cv = root.querySelector("canvas")!, stage = root.querySelector<HTMLElement>(".stage")!, mk = root.querySelector<HTMLElement>(".mark")!, h1 = root.querySelector<HTMLElement>(".h1n")!;
 const DPR = Math.min(2, devicePixelRatio || 1);
@@ -67,10 +68,14 @@ function draw(t: number) {
       last = [px, y]; } }
   x.globalCompositeOperation = "source-over";
 }
-let count = 0, last = 0, vis = false, started = false;
+let count = 0, last = 0, vis = false, started = false, shown = -1;
+const pace = pacer(30);
 new IntersectionObserver((e) => { vis = e[0].isIntersecting; if (vis) started = true; }).observe(root);
 function loop(ts: number) { const t = ts / 1000, dt = Math.min(0.05, t - last || 0.016); last = t;
-  if (vis) { draw(t); if (started && count < 800) { count = Math.min(800, count + dt * 420); h1.textContent = Math.floor(count) + (count >= 800 ? "+" : ""); } }
+  if (vis) {
+    if (!isScrolling() && pace(ts)) draw(t);
+    if (started && count < 800) { count = Math.min(800, count + dt * 420); const n = Math.floor(count); if (n !== shown) { shown = n; h1.textContent = n + (count >= 800 ? "+" : ""); } }
+  }
   requestAnimationFrame(loop); }
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) draw(3); else { h1.textContent = "0"; requestAnimationFrame(loop); }
 </script>

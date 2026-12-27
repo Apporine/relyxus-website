@@ -143,8 +143,10 @@ import { Engine, type Reply } from "../../scripts/assistant/engine";
 import { opener } from "../../scripts/assistant/knowledge";
 import { Voice } from "../../scripts/assistant/voice";
 import { Halo } from "../../scripts/assistant/halo";
+import { isScrolling, pacer } from "../../scripts/motion";
 import { sendLead, sendTranscript, leadsOn, mailto, type Line } from "../../scripts/assistant/leads";
-import { LiveCall, type CallState } from "../../scripts/assistant/live";
+// The live voice SDK is large, so it is only downloaded when a visitor starts talking to Vigil.
+import type { LiveCall, CallState } from "../../scripts/assistant/live";
 import { fixNames } from "../../scripts/assistant/names";
 import { SCREENS } from "../../scripts/assistant/prompt";
 
@@ -190,7 +192,8 @@ function save(open = !shell.hidden) {
 const mini = new Halo(root.querySelector<HTMLCanvasElement>(".va-mini")!, 700, 0.34, "6,8,12");
 const big = new Halo($<HTMLCanvasElement>("[data-va-halo]"), 2600, 0.31, "6,8,12");
 big.dy = -10;
-let last = performance.now();
+let last = performance.now(), lastMini = last;
+const miniPace = pacer(24);
 const STATE_TEXT: Record<string, string> = { idle: "Relyxus assistant", listening: "Listening", thinking: "Thinking", speaking: "Speaking" };
 function loop(now: number) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -199,7 +202,8 @@ function loop(now: number) {
     const st = call.tick(); lv = call.level;
     if (st !== "ended" && st !== "connecting") { big.state = st === "idle" ? "idle" : st; stateEl.textContent = st === "idle" ? "Speaker on. Switch on your mic to talk" : STATE_TEXT[st]; }
   }
-  if (!document.hidden) { if (shell.hidden) mini.frame(dt, 0); else big.frame(dt, lv); }
+  // The small launcher ring turns at 24 frames a second and holds still while the page scrolls.
+  if (!document.hidden) { if (shell.hidden) { if (!isScrolling() && miniPace(now)) { mini.frame(Math.min(0.1, (now - lastMini) / 1000), 0); lastMini = now; } } else big.frame(dt, lv); }
   if (!reduce) requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
@@ -402,6 +406,7 @@ async function tool(name: string, a: Record<string, unknown>) {
   return { ok: false };
 }
 async function startLive(withMic: boolean) {
+  const { LiveCall } = await import("../../scripts/assistant/live");
   const c = new LiveCall({
     state: (s: CallState, why?: string) => {
       if (s === "connecting") { stateEl.textContent = "Connecting"; big.state = "thinking"; }

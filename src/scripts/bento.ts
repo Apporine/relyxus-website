@@ -1,3 +1,4 @@
+import { isScrolling, pacer } from "./motion";
 // Controllers for the platform bento (section 5).
 const root = document.querySelector<HTMLElement>(".r-bento")!;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -74,5 +75,9 @@ $$(".c").forEach((card) => { const id = ["c1", "c2", "c3", "c4", "c5", "c6"].fin
 const CT: Tick[] = [paging(), causeC(), apC(), ringC(), dmC(), connC()];
 let vis = false; new IntersectionObserver((e) => (vis = e[0].isIntersecting), { threshold: 0.05 }).observe(root);
 let last = 0;
-function loop(ts: number) { const t = ts / 1000, dt = Math.min(0.05, t - last || 0.016); last = t; if (vis) CT.forEach((f) => f(dt, t)); requestAnimationFrame(loop); }
+const pace = pacer(30);
+function loop(ts: number) {
+  if (vis && !isScrolling() && pace(ts)) { const t = ts / 1000, dt = Math.min(0.1, t - last || 0.033); last = t; CT.forEach((f) => f(dt, t)); } else if (!vis) last = ts / 1000;
+  requestAnimationFrame(loop);
+}
 if (reduce) CT.forEach((f) => f(8, 8)); else requestAnimationFrame(loop);

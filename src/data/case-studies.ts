@@ -216,7 +216,7 @@ export const caseStudies: CaseStudy[] = [
       "Abersoft connects the CRM, ERP and payment systems of growing B2B companies into one quote to cash workflow, usually Dynamics 365 Sales, Business Central and Stripe, built inside each client's own Azure. After launch, its Watchtower service keeps those workflows running.",
       "Its hardest failures were silent. Nothing went down and every dashboard stayed green, but payments quietly stopped matching invoices, finance teams went back to spreadsheets and reminders went out to customers who had already paid. Abersoft calls it revenue leakage.",
     ],
-    glanceBold: "In a 30 day pilot across three clients, Abersoft added Relyxus to Watchtower, so a silent payment failure becomes one incident with an owner, a cause and an approved fix within minutes, without any client data leaving the client's own cloud.",
+    glanceBold: "In a 30 day pilot across three clients, Abersoft added Relyxus to Watchtower. Silent payment failures were spotted in 6 minutes instead of 9 hours, 214 stranded payments were matched to their invoices in a single incident, and time spent reconciling fell by 87%, without any client data leaving the client's own cloud.",
     testimonial: {
       quote: "Relyxus finds the payment failures our clients' dashboards never show. We catch them in six minutes and fix them before a single customer has to ask where their money is.",
       role: "Head of Managed Services, Abersoft",
@@ -231,17 +231,17 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     deployment: {
-      intro: "Abersoft rolled Relyxus out inside three clients' own Azure, alongside the payment and finance systems it already runs for them.",
+      intro: "Relyxus was installed inside each of three clients' own Azure, next to the integrations Abersoft runs for them, so no client data leaves the client. Watchtower engineers sign in through each client's own Microsoft sign in. The pilot was judged on three things: how fast a silent failure is spotted, whether a customer ever notices first, and how many hours finance spends reconciling.",
       steps: [
         { when: "Day 1", title: "Install", text: "Inside each client's own Azure, nothing leaves it" },
-        { when: "Day 2", title: "Connect", text: "Dynamics 365, Business Central, Stripe and Azure logs linked" },
-        { when: "Day 4", title: "Learn normal", text: "What a healthy day from quote to cash looks like" },
+        { when: "Day 2", title: "Connect", text: "Azure Monitor alerts from the integrations linked, read only" },
+        { when: "Day 4", title: "Learn normal", text: "Payments taken and invoices closed, hour by hour" },
         { when: "Day 6", title: "Live", text: "Three clients watched day and night" },
         { when: "Day 30", title: "Proven", text: "Every silent failure of the month replayed" },
       ],
     },
     impact: {
-      intro: "The failures did not stop happening. They stopped reaching customers. These are the figures across the three clients during the 30 day pilot.",
+      intro: "The failures did not stop happening. They stopped reaching customers. Across the three clients, reconciling fell from 90 hours a month to 12: 78 hours handed back to finance teams every month.",
       chart: {
         type: "bars",
         label: "Before and with Relyxus",
@@ -256,20 +256,21 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     incident: {
-      intro: "On a Tuesday morning, a routine settings change stopped payment confirmations reaching a client's finance system. No alarm fired. This is how it went.",
+      intro: "On a Tuesday morning, a routine settings change stopped payment confirmations reaching a client's finance system. No alarm fired. Payments sat unmatched, invoices stayed open, and by lunchtime reminders would have gone out to customers who had already paid. This is how it went.",
       title: "INC 0318 · Payment confirmations · Severity 2",
       lines: [
         { time: "09:05", text: "A routine settings change goes out to the payments integration", tone: "quiet" },
         { time: "09:14", text: "Payments keep succeeding, but confirmations stop reaching the finance system", tone: "fault" },
-        { time: "09:20", text: "Relyxus sees payments taken with no invoices closing, and opens one incident" },
+        { time: "09:20", text: "Relyxus sees payments still being taken but invoices no longer closing, against the normal for a Tuesday morning, and opens one incident" },
         { time: "09:21", text: "Oliver Grant on Watchtower is paged. Every dashboard is still green" },
-        { time: "09:23", text: "Vigil names the cause, the 09:05 change, with the rejected confirmations behind it" },
+        { time: "09:23", text: "Vigil names the cause, the 09:05 change, with the rejected confirmations from Azure's error log behind it" },
         { time: "09:26", text: "Two named people approve restoring the previous setting" },
         { time: "09:29", text: "Confirmations flow again. 214 waiting payments are matched to their invoices", tone: "ok" },
         { time: "09:41", text: "The client gets a plain English summary. No customer ever noticed", tone: "report" },
       ],
     },
-    next: "The next step is to extend Relyxus to refunds and payouts across more Watchtower clients.",
+    next: "The next step is to extend Relyxus to refunds and payouts, and to every Watchtower client, so no payment goes missing between the customer and the invoice without someone knowing within minutes.",
+    lead: "In a 30 day pilot across three clients, silent payment failures were spotted in 6 minutes instead of 9 hours, and time spent reconciling fell by 87%.",
     snapshot: [
       ["Partner", "Abersoft, Microsoft partner in Canada"],
       ["Clients", "Three B2B companies on Azure"],

@@ -58,14 +58,18 @@ const mark = document.querySelector<HTMLElement>(".r-foot .mark")!;
 const bands = [...mark.querySelectorAll<SVGTextElement>(".band")];
 const cols = ["#FF6B4A", "#FF8A66", "#9FB4D6", "#9FB4D6", "#3DAE80", "#3DAE80"];
 let px = -1, energy = 0; const off = bands.map(() => 0);
-mark.addEventListener("pointermove", (e) => { const r = mark.getBoundingClientRect(); px = (e.clientX - r.left) / r.width; energy = 1; });
-mark.addEventListener("pointerleave", () => { px = -1; });
+let running = false;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// The wordmark only animates while the pointer is on it, then settles and stops, so it costs nothing while scrolling.
+const wake = () => { if (!running && !reduce) { running = true; requestAnimationFrame(loop); } };
+mark.addEventListener("pointermove", (e) => { const r = mark.getBoundingClientRect(); px = (e.clientX - r.left) / r.width; energy = 1; wake(); });
+mark.addEventListener("pointerleave", () => { px = -1; });
 function loop(ts: number) { const t = ts / 1000; energy *= px < 0 ? 0.92 : 0.985;
   bands.forEach((b, i) => { const target = energy * Math.sin(t * 7 + i * 1.7) * (6 - i) * 0.55 * (px < 0 ? 1 : 0.4 + px);
     off[i] += (target - off[i]) * 0.18; b.setAttribute("transform", `translate(${off[i].toFixed(2)} 0)`); b.style.fill = energy > 0.15 ? cols[i] : "#fff"; });
+  if (px < 0 && energy < 0.002 && off.every((o) => Math.abs(o) < 0.01)) {
+    bands.forEach((b) => { b.setAttribute("transform", "translate(0 0)"); b.style.fill = "#fff"; }); running = false; return; }
   requestAnimationFrame(loop); }
-if (!reduce) requestAnimationFrame(loop);
 </script>
 <script>
 import { rotateWords } from "../scripts/rotate";

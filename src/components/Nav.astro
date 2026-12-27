@@ -6,7 +6,7 @@
 // the left (picture window on top, heading below on solid dark) and link columns.
 import Wordmark from "./Wordmark.astro";
 
-type Link = { t: string; h?: string; soon?: boolean };
+type Link = { t: string; h?: string; soon?: boolean; d?: string; all?: boolean };
 type Group = { g: string; l: Link[] };
 type Menu = { k: string; label: string; cols: Group[][]; strip?: Link[] };
 
@@ -21,10 +21,15 @@ const menus: Menu[] = [
     ] },
   { k: "solutions", label: "Solutions",
     cols: [
-      [{ g: "By industry", l: [{ t: "Banks and building societies", h: "/banks" }, { t: "Payments and fintechs", h: "/payments-and-fintechs" }, { t: "SaaS that serves banks", h: "/saas" }] },
-       { g: "Customers", l: [{ t: "Case studies", h: "/case-studies" }] }],
+      [{ g: "By industry", l: [{ t: "Banks and building societies", h: "/banks" }, { t: "Payments and fintechs", h: "/payments-and-fintechs" }, { t: "SaaS that serves banks", h: "/saas" }] }],
       [{ g: "By regulation", l: [{ t: "DORA guide", h: "/incident-reporting-rules#dora" }, { t: "UK incident reporting, FCA and PRA", h: "/incident-reporting-rules#uk" }, { t: "Deadline calculator", h: "/deadline-calculator" }] }],
       [{ g: "By role", l: [{ t: "Operations and SRE", h: "/respond" }, { t: "Risk and compliance", h: "/reporting" }, { t: "Engineering leaders", h: "/vigil" }, { t: "Security teams", h: "/trust" }] }],
+    ] },
+  { k: "customers", label: "Customers",
+    cols: [
+      [{ g: "Case studies", l: [{ t: "Techlogix", d: "11 min to recover", h: "/case-studies/techlogix" }, { t: "Abersoft", d: "6 min to catch a silent failure", h: "/case-studies/abersoft" }, { t: "All case studies", h: "/case-studies", all: true }] }],
+      [{ g: "By industry", l: [{ t: "Banks and building societies", h: "/banks" }, { t: "Payments and fintechs", h: "/payments-and-fintechs" }, { t: "SaaS that serves banks", h: "/saas" }] }],
+      [{ g: "Your story next", l: [{ t: "Replay my outage free", h: "/replay" }, { t: "Become a founding partner", h: "/pricing#founding" }] }],
     ] },
   { k: "trust", label: "Trust Center",
     cols: [
@@ -95,6 +100,15 @@ const checks = [["Alert received", "sha256 7c1e 09ab"], ["Fix approved by two pe
               </div>
               <div class="tx"><p class="t1">Built for the night your bank goes down</p><p class="t2">One owner, the cause, an approved fix and the regulator report.</p><a class="go" href="/banks">Banks and building societies</a></div>
             </>)}
+            {m.k === "customers" && (<>
+              <div class="win cs-win" aria-hidden="true">
+                <span class="cs-k">CASE STUDY</span>
+                <span class="cs-n">Techlogix</span>
+                <span class="cs-v">11 min</span>
+                <span class="cs-l">to bring a bank back</span>
+              </div>
+              <div class="tx"><p class="t1">Techlogix brings its banks back in 11 minutes</p><p class="t2">With a signed regulator notice in 22 minutes.</p><a class="go" href="/case-studies/techlogix">Read the story</a></div>
+            </>)}
             {m.k === "trust" && (<>
               <div class="win" aria-hidden="true">
                 <span class="smp">Sample record</span>
@@ -129,7 +143,7 @@ const checks = [["Alert received", "sha256 7c1e 09ab"], ["Fix approved by two pe
             {m.cols.map((c) => (
               <div>{c.map((g) => (
                 <div class="grp"><p class="gh">{g.g}</p>
-                  {g.l.map((l) => l.soon ? <span class="lk soon">{l.t}<em>Publishing soon</em></span> : <a class="lk" href={l.h}>{l.t}</a>)}
+                  {g.l.map((l) => l.soon ? <span class="lk soon">{l.t}<em>Publishing soon</em></span> : l.d ? <a class="lk dt" href={l.h}><b>{l.t}</b><em>{l.d}</em></a> : <a class={`lk${l.all ? " all" : ""}`} href={l.h}>{l.t}{l.all && " →"}</a>)}
                 </div>))}
               </div>
             ))}
@@ -182,6 +196,15 @@ const checks = [["Alert received", "sha256 7c1e 09ab"], ["Fix approved by two pe
 .r-nav .lk{display:block;margin:0 -9px;padding:7px 9px;border-radius:8px;font-size:14px;line-height:1.3;color:#0A0C10;transition:background .15s}
 .r-nav a.lk:hover,.r-nav a.lk:focus-visible{background:#F3F5F9}
 .r-nav .lk.soon{color:#3E4652;cursor:default}
+.r-nav .lk.dt b{display:block;font-weight:600}
+.r-nav .lk.dt em{display:block;font-style:normal;font-size:12.5px;color:#3E4652;margin-top:2px}
+.r-nav .lk.all{font-weight:600;color:#3F66B0}
+.r-nav .cs-win{display:flex;flex-direction:column;padding:16px;border:0;color:#2A0E06;background:linear-gradient(160deg,#FF9A7E 0%,#FF6B4A 55%,#F7A58D 100%);background-size:200% 200%;animation:cs-nav-sheen 9s ease-in-out infinite alternate}
+@keyframes cs-nav-sheen{from{background-position:0% 30%}to{background-position:100% 70%}}
+.r-nav .cs-k{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.06em;color:#5A2412}
+.r-nav .cs-n{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.03em;margin-top:8px}
+.r-nav .cs-v{font-family:var(--display);font-weight:600;font-size:56px;letter-spacing:-.045em;line-height:1;margin-top:auto}
+.r-nav .cs-l{font-size:13.5px;margin-top:6px;color:#4A1B0C}
 .r-nav .lk.soon em{display:block;font-style:normal;font-size:11.5px;color:#5B6472;margin-top:2px}
 .r-nav .strip{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #EEF1F5}
 .r-nav .strip a{font-size:13px;font-weight:600;border:1px solid #E3E8EF;border-radius:999px;padding:6px 13px;transition:background .15s}

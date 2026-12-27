@@ -17,6 +17,7 @@ export interface CaseStudy {
   region: string;
   theme: Theme;            // card colour, carried into the story header
   card: string;            // short headline for the card
+  summary: string;         // two line summary under the card headline
   title: string;           // story headline
   description: string;     // meta description
   hero: [Stat, Stat];      // the two big numbers under the header
@@ -73,6 +74,7 @@ export const caseStudies: CaseStudy[] = [
     region: "Banks in the UAE",
     theme: "coral",
     card: "Techlogix gets a UAE bank's month end back on track in 57 minutes, and every branch opens on time",
+    summary: "When the month end batch stopped for all 46 branches, the cause was on screen in 6 minutes and every branch opened on time.",
     title: "Techlogix gets a UAE bank's month end back on track in 57 minutes, and every branch opens on time",
     description: "How Techlogix, which supports Oracle core and digital banking for more than 30 banks, brought a stopped month end batch back in 57 minutes instead of 4 hours 20 with Relyxus, so a UAE retail bank opened on time.",
     hero: [
@@ -197,6 +199,7 @@ export const caseStudies: CaseStudy[] = [
     region: "B2B finance and revenue teams",
     theme: "silver",
     card: "Abersoft spots silent payment failures in 6 minutes, before customers notice",
+    summary: "A routine settings change quietly stopped payment confirmations. Relyxus spotted it in 6 minutes instead of 9 hours.",
     title: "Abersoft spots silent payment failures in 6 minutes, before customers notice",
     description: "How Abersoft, which connects Dynamics 365, Business Central and Stripe inside its clients' own Azure, cut the time to notice a silent payment failure from 9 hours to 6 minutes with Relyxus.",
     hero: [

@@ -26,23 +26,23 @@ import Nav from "../Nav.astro";
 </section>
 
 <style is:global>
-.r-hero{position:relative;height:920px;overflow:hidden;background:#F6F8FA;color:#0A0C10;font-family:var(--body)}
+.r-hero{position:relative;height:940px;overflow:hidden;background:#F6F8FA;color:#0A0C10;font-family:var(--body)}
 .r-hero canvas.fl{position:absolute;left:0;top:0;width:100%;height:620px}
 .r-hero canvas.fl.nogl{background:url(/media/hero-flare.webp) center top/cover no-repeat}
-.r-hero .lower{position:absolute;left:0;right:0;top:560px;bottom:0;background:#0B0D11;z-index:1}
+.r-hero .lower{position:absolute;left:0;right:0;top:580px;bottom:0;background:#0B0D11;z-index:1}
 .r-hero .lower:before{content:'';position:absolute;left:0;right:0;top:-140px;height:140px;background:linear-gradient(rgba(11,13,17,0),#0B0D11)}
 .r-hero .bar{position:absolute;left:0;right:0;top:0;height:36px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;z-index:6;color:#3E4652;border-bottom:1px solid #E3E8EF;background:rgba(255,255,255,.6)}
 .r-hero .bar u{color:#0A0C10;text-underline-offset:3px}
-.r-hero .btn{border-radius:999px;padding:11px 20px;font-size:14.5px;font-weight:500;display:inline-block;white-space:nowrap;transition:transform .2s}
+.r-hero .btn{border-radius:999px;padding:15px 30px;font-size:16.5px;font-weight:600;letter-spacing:-.005em;display:inline-block;white-space:nowrap;transition:transform .2s}
 .r-hero .btn:hover{transform:translateY(-1px)}
-.r-hero .b1{background:#0A0C10;color:#fff!important}.r-hero .b2{border:1px solid #C9D1DC;color:#0A0C10;background:rgba(255,255,255,.75)}
+.r-hero .b1{background:#0A0C10;color:#fff!important}.r-hero .b2{border:1px solid #AEB8C6;color:#0A0C10;background:rgba(255,255,255,.88)}
 .r-hero .copy{position:absolute;left:0;right:0;top:140px;text-align:center;z-index:5;padding:0 20px}
 .r-hero h1{font-family:var(--display);font-variation-settings:'opsz' 96;font-weight:680;font-size:clamp(40px,5vw,68px);line-height:1.03;letter-spacing:-.04em;margin:0;color:#000}
 .r-hero .slot{display:inline-block;position:relative;vertical-align:top;height:1.1em;overflow:clip;overflow-clip-margin:.08em;transition:width .55s cubic-bezier(.7,0,.2,1);text-align:left}
 .r-hero .wd{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.1em}
-.r-hero .sub{margin:20px auto 0;max-width:600px;font-size:17px;line-height:1.55;color:#3E4652}
-.r-hero .cta{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
-.r-hero .con{position:absolute;left:50%;width:860px;margin-left:-430px;top:470px;height:500px;border-radius:16px;overflow:hidden;z-index:3;display:grid;grid-template-columns:170px 1fr;--s:1.3;--rx:0deg;--ry:0deg;--tx:0px;--ty:0px;transform:perspective(1600px) translate3d(var(--tx),var(--ty),0) rotateX(calc(10deg + var(--rx))) rotateY(var(--ry)) scale(var(--s));transform-origin:50% 0;will-change:transform;background:#0C0E12;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(10,14,22,.45);color:#fff;font-size:13px}
+.r-hero .sub{margin:20px auto 0;max-width:640px;font-size:18.5px;line-height:1.5;font-weight:450;color:#151A22}
+.r-hero .cta{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.r-hero .con{position:absolute;left:50%;width:860px;margin-left:-430px;top:492px;height:500px;border-radius:16px;overflow:hidden;z-index:3;display:grid;grid-template-columns:170px 1fr;--s:1.3;--rx:0deg;--ry:0deg;--tx:0px;--ty:0px;transform:perspective(1600px) translate3d(var(--tx),var(--ty),0) rotateX(calc(10deg + var(--rx))) rotateY(var(--ry)) scale(var(--s));transform-origin:50% 0;will-change:transform;background:#0C0E12;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(10,14,22,.45);color:#fff;font-size:13px}
 .r-hero .con::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:var(--sh,0);transition:opacity .5s;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.09),transparent 60%)}
 .r-hero .con .sd{padding:16px 13px;background:#08090C;border-right:1px solid rgba(255,255,255,.07);color:#C9CED6;font-size:12.5px}
 .r-hero .con .sd .lg{font-weight:700;letter-spacing:.06em;font-size:12px;margin-bottom:18px;display:flex;align-items:center;gap:7px;color:#fff}
@@ -75,7 +75,7 @@ import Nav from "../Nav.astro";
 .r-hero .con .oc span.a{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:600;background:#2A2F37;color:#fff}
 .r-hero .fcd{position:absolute;z-index:6;width:250px;border-radius:12px;padding:13px 15px;background:#fff;color:#0A0C10;border:1px solid #E3E8EF;box-shadow:0 30px 60px rgba(10,14,22,.28);opacity:0;transform:translateY(14px);transition:all .6s cubic-bezier(.2,.7,.1,1);font-size:12.5px}
 .r-hero .fcd.on{opacity:1;transform:none}
-.r-hero .f1{left:calc(50% - 660px);top:630px}.r-hero .f2{left:calc(50% + 420px);top:680px;width:236px}
+.r-hero .f1{left:calc(50% - 660px);top:650px}.r-hero .f2{left:calc(50% + 420px);top:700px;width:236px}
 @media (max-width:1320px){.r-hero .con{--s:1.12}.r-hero .f1{left:calc(50% - 590px)}.r-hero .f2{left:calc(50% + 350px)}}
 .r-hero .fcd .l{font-size:11.5px;font-weight:600;color:#35507A;display:flex;align-items:center;gap:6px}
 .r-hero .fcd .l i{width:6px;height:6px;border-radius:50%;background:#9FB4D6}
@@ -103,6 +103,9 @@ import Nav from "../Nav.astro";
   .r-hero .con{position:relative;left:auto;top:auto;margin:40px auto 0;width:calc(100% - 32px);height:420px;transform:none;will-change:auto}
   .r-hero .con .g2{grid-template-columns:1fr}
   .r-hero .lower{top:520px}
+  .r-hero .lower:before{top:-60px;height:60px}
+  .r-hero .sub{font-size:16.5px}
+  .r-hero .btn{padding:13px 22px;font-size:15.5px}
   .r-hero .fade{display:none}
   .r-hero .proof{position:relative;height:auto;grid-template-columns:1fr 1fr;padding:20px 20px 24px;row-gap:18px}
   .r-hero .proof div:nth-child(3){border-left:0;padding-left:0}
@@ -175,6 +178,10 @@ function frame(t: number) {
 // The console leans gently towards the cursor (at most 2 degrees) with a soft light on the glass.
 // Mouse and trackpad only; it eases back to flat when the pointer leaves, and stops when settled.
 const con = root.querySelector<HTMLElement>(".con")!;
+// On phones the copy is in the page flow, so the dark band is placed just under the buttons, whatever the screen width.
+const lower = root.querySelector<HTMLElement>(".lower")!;
+const fitLower = () => { lower.style.top = innerWidth <= 640 ? con.offsetTop + 30 + "px" : ""; };
+fitLower(); addEventListener("resize", fitLower, { passive: true }); document.fonts?.ready.then(fitLower);
 if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const cur2 = { rx: 0, ry: 0, tx: 0, ty: 0 }, tgt = { rx: 0, ry: 0, tx: 0, ty: 0 };
   let running = false;

@@ -15,7 +15,8 @@ const pages = [];
 for (const file of readdirSync("dist", { recursive: true })) {
   if (!file.endsWith(".html")) continue;
   const name = relative("dist", join("dist", file)).replace(/\\/g, "/").replace(/\.html$/, "");
-  if (name === "404") continue;
+  // 404 and the noindex print layouts behind the case study PDFs are not pages to index.
+  if (name === "404" || name.startsWith("case-studies/print/")) continue;
   const html = readFileSync(join("dist", file), "utf8");
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "Relyxus");
   const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");

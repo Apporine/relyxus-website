@@ -173,12 +173,12 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "abersoft",
     name: "Abersoft",
-    kind: "Payments and finance systems partner",
-    region: "Payment and finance teams",
+    kind: "Revenue systems partner on Microsoft Azure",
+    region: "B2B finance and revenue teams",
     theme: "silver",
     card: "Abersoft spots silent payment failures in 6 minutes, before customers notice",
     title: "Abersoft spots silent payment failures in 6 minutes, before customers notice",
-    description: "How Abersoft, which connects sales, invoicing and payment systems inside its clients' own Azure, cut the time to notice a silent payment failure from 9 hours to 6 minutes with Relyxus.",
+    description: "How Abersoft, which connects Dynamics 365, Business Central and Stripe inside its clients' own Azure, cut the time to notice a silent payment failure from 9 hours to 6 minutes with Relyxus.",
     hero: [
       { value: "6 min", label: "To spot a silent payment failure, was 9 hours" },
       { value: "87%", label: "Fewer hours spent reconciling, 90 a month down to 12" },
@@ -193,8 +193,8 @@ export const caseStudies: CaseStudy[] = [
       { value: "6 days", label: "To go live" },
     ],
     glance: [
-      "Abersoft connects the sales, invoicing and payment systems of growing B2B companies, inside each client's own Azure, and keeps watch over them after launch through its Watchtower service.",
-      "Its hardest failures were silent. Nothing went down and every dashboard stayed green, but payments quietly stopped matching invoices, payouts stalled and reminders went out to customers who had already paid.",
+      "Abersoft connects the CRM, ERP and payment systems of growing B2B companies into one quote to cash workflow, usually Dynamics 365 Sales, Business Central and Stripe, built inside each client's own Azure. After launch, its Watchtower service keeps those workflows running.",
+      "Its hardest failures were silent. Nothing went down and every dashboard stayed green, but payments quietly stopped matching invoices, finance teams went back to spreadsheets and reminders went out to customers who had already paid. Abersoft calls it revenue leakage.",
     ],
     glanceBold: "In a 30 day pilot across three clients, Abersoft added Relyxus to Watchtower, so a silent payment failure becomes one incident with an owner, a cause and an approved fix within minutes, without any client data leaving the client's own cloud.",
     testimonial: {
@@ -202,20 +202,20 @@ export const caseStudies: CaseStudy[] = [
       role: "Head of Managed Services, Abersoft",
     },
     challenge: {
-      intro: "Payment teams do not lose customers to long outages alone. They lose them to failures nobody notices.",
+      intro: "B2B companies rarely lose money to a big outage. They lose it in the gaps between sales, invoicing and payments, where nobody is watching.",
       items: [
         { figure: "9 h", title: "Failures nobody could see", text: "The average time before a silent payment failure was noticed, usually by a customer asking why they were chased for a bill they had paid." },
-        { figure: "6 min", title: "How long a customer waits", text: "Shoppers give up on a failing payment after about six minutes, while the average payment outage runs for more than an hour." },
-        { figure: "4 h", title: "The payments clock", text: "UK payment firms must send their first incident report within 4 hours of first detection. A clock cannot start on a failure nobody has seen." },
-        { figure: "92%", title: "It happens to almost everyone", text: "The share of large online merchants hit by a payment outage or disruption in the last two years." },
+        { figure: "46%", title: "Cash is already slow", text: "The share of B2B invoices in Canada that are overdue. A payment that never reaches its invoice makes a paid customer look like a late one." },
+        { figure: "88%", title: "Reconciliation holds teams back", text: "The share of finance leaders who say reconciliation stops their team doing more valuable work." },
+        { figure: "1 in 4", title: "Systems that do not talk", text: "Finance teams who say re-entering data between systems is what slows them down most." },
       ],
     },
     deployment: {
       intro: "Abersoft rolled Relyxus out inside three clients' own Azure, alongside the payment and finance systems it already runs for them.",
       steps: [
         { when: "Day 1", title: "Install", text: "Inside each client's own Azure, nothing leaves it" },
-        { when: "Day 2", title: "Connect", text: "Payments, invoicing and finance systems linked" },
-        { when: "Day 4", title: "Learn normal", text: "What a healthy day of payments, refunds and payouts looks like" },
+        { when: "Day 2", title: "Connect", text: "Dynamics 365, Business Central, Stripe and Azure logs linked" },
+        { when: "Day 4", title: "Learn normal", text: "What a healthy day from quote to cash looks like" },
         { when: "Day 6", title: "Live", text: "Three clients watched day and night" },
         { when: "Day 30", title: "Proven", text: "Every silent failure of the month replayed" },
       ],
@@ -275,12 +275,12 @@ export const caseStudies: CaseStudy[] = [
       "Every before and after figure was reviewed and approved by Abersoft in December 2026.",
       "Names in the incident record are changed. Times and events are as approved.",
     ],
-    hook: "Abersoft went from 9 hours to 6 minutes. Find out how long your last silent failure went unseen.",
+    hook: "Abersoft went from 9 hours to 6 minutes. Find out how long your last silent payment failure went unseen.",
     closing: { quote: "Every payment that goes missing between the customer and the invoice is a trust problem. Relyxus closes that gap in minutes, not days.", role: "Head of Managed Services, Abersoft" },
     sources: [
-      { text: "4 hour payments deadline: UK Finance on FCA PS26/2", href: "https://www.ukfinance.org.uk/news-and-insight/blog/ps262-essential-rules-and-questions-firms-are-asking" },
-      { text: "Six minute wait and 67 minute average outage: FreedomPay, Dynatrace and Retail Economics", href: "https://www.dynatrace.com/news/?p=73420" },
-      { text: "92% of enterprise merchants hit: merchant research reported by Green Sheet, November 2025", href: "https://www.greensheet.com/newswire&article_id=62759" },
+      { text: "46% of B2B invoices overdue: Atradius Payment Practices Barometer, Canada 2024", href: "https://atradius.us/reports/payment-practices-barometer-b2b-payment-practices-trends-canada-2024.html" },
+      { text: "88% cite reconciliation as a blocker: Zuora survey of 900+ finance leaders", href: "https://www.zuora.com/?p=294419" },
+      { text: "Data entry between systems: Flywire Finance AI Survey, December 2025", href: "https://www.invoiced.com/resources/blog/finance-ai-report-2026" },
     ],
   },
 ];

@@ -38,14 +38,28 @@ export interface CaseStudy {
   next: string;
   closing: { quote: string; role: string };
   sources: { text: string; href: string }[];
+  layout: "story" | "data";  // story opens on the night itself, data opens on the numbers
+  split: { relyxus: string[]; people: string[]; limit: string };
+  board: { result: string; control: string; evidence: string };
+  method: string[];
+  hook: string;              // line above the replay offer at the end of the story
 }
+
+// Published Relyxus guarantees, as stated on the Trust Center (/trust).
+export const safety: { title: string; text: string }[] = [
+  { title: "Runs in your own cloud", text: "Installed inside your cloud, in one region fixed at install. Your incident data stays there." },
+  { title: "No fix without a person", text: "Named people approve every fix, and the person who proposes a fix can never approve it." },
+  { title: "Account numbers never reach the AI", text: "Card, sort code, account, IBAN and NI numbers are removed before any model sees a log line." },
+  { title: "A record nobody can edit", text: "Every step is kept in an append only, hash chained log, locked for seven years. Not even Apporine can change it." },
+  { title: "No standing access for us", text: "Apporine support needs a ticket and your admins' approval, for four hours at most." },
+];
 
 export const overview = {
   stats: [
-    { value: "93%", label: "Faster recovery" },
-    { value: "6 min", label: "To catch a silent payment failure" },
+    { value: "11 min", label: "To bring card payments back, was 2 h 40 min" },
+    { value: "6 min", label: "To catch a silent payment failure, was 9 hours" },
   ] as Stat[],
-  note: "From the Techlogix and Abersoft pilots",
+  note: "From 30 day pilots, reviewed and approved by Techlogix and Abersoft, December 2026",
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -55,21 +69,21 @@ export const caseStudies: CaseStudy[] = [
     kind: "Banking platforms partner",
     region: "Banks and lenders",
     theme: "coral",
-    card: "Techlogix brings card payments back in 11 minutes, with a signed regulator notice in 22 minutes",
-    title: "Techlogix brings its banks back in 11 minutes, with a signed regulator notice in 22 minutes",
-    description: "How Techlogix, which runs core banking, cards and digital channels for banks, cut recovery from 2 hours 40 minutes to 11 minutes and sends a signed regulator notice in 22 minutes with Relyxus.",
+    card: "Techlogix brings card payments back in 11 minutes, and its people sign the regulator notice in 22",
+    title: "Techlogix brings a bank's card payments back in 11 minutes, and its people sign the regulator notice in 22",
+    description: "How Techlogix, which runs core banking, cards and digital channels for banks, brought a bank's card payments back in 11 minutes instead of 2 hours 40, with the regulator notice drafted by Relyxus and signed by two of its people 22 minutes after the fault.",
     hero: [
       { value: "11 min", label: "Time to recover, was 2 h 40 min" },
-      { value: "22 min", label: "To a signed regulator notice, was 3 days" },
+      { value: "22 min", label: "To a regulator notice signed by two people, was 3 days" },
     ],
     side: [
-      { value: "412 to 1", label: "Alerts into one incident" },
+      { value: "412 to 1", label: "Alerts grouped into one incident that night" },
       { value: "4 min", label: "To find the cause, was 52 min" },
     ],
     featured: [
       { value: "11 min", label: "To recover" },
       { value: "4 min", label: "To the cause" },
-      { value: "22 min", label: "To a signed notice" },
+      { value: "22 min", label: "To a notice signed by people" },
     ],
     glance: [
       "Techlogix runs core banking, cards and digital channels as a managed service for banks and lenders. When a client's service fails, Techlogix is the first call, and the bank's regulator is the second.",
@@ -100,13 +114,13 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     impact: {
-      intro: "Within the first month, the same kind of night that used to last until morning was over before midnight.",
+      intro: "The same kind of night that used to last until morning was over before midnight. These figures come from INC 2047, the example incident from the pilot, set against how long the same kind of incident used to take.",
       chart: { type: "recovery", label: "Card payments working, minutes after the fault", before: 160, after: 11, span: 180 },
       rows: [
         { measure: "Time to the cause", before: "52 min", after: "4 min" },
         { measure: "Time to recover", before: "2 h 40 min", after: "11 min" },
         { measure: "Alerts per incident", before: "412", after: "1" },
-        { measure: "Signed regulator notice", before: "3 days", after: "22 min" },
+        { measure: "Regulator notice, signed by two people", before: "3 days", after: "22 min" },
       ],
     },
     incident: {
@@ -120,10 +134,36 @@ export const caseStudies: CaseStudy[] = [
         { time: "23:55", text: "The duty manager and a director approve the rollback" },
         { time: "23:59", text: "Card payments are back. Error rate checked, normal", tone: "ok" },
         { time: "00:04", text: "FCA initial notification drafted from the record", tone: "report" },
-        { time: "00:10", text: "Notice signed by two and sent, 23 h 50 min before the deadline", tone: "report" },
+        { time: "00:10", text: "Two named people review the notice, sign it and send it", tone: "report" },
       ],
     },
     next: "The next step is to extend Relyxus beyond card and payment services to more of the banking platforms Techlogix runs.",
+    layout: "story",
+    split: {
+      relyxus: [
+        "Grouped 412 alerts into one incident and paged the on call engineer",
+        "Named the cause, release 4.18.2, with the log lines behind it, four minutes in",
+        "Drafted the FCA notification from the incident record",
+      ],
+      people: [
+        "The duty manager and a director approved the rollback",
+        "Two named people reviewed, signed and sent the notice",
+        "The bank kept every decision, and the record of who made it",
+      ],
+      limit: "Relyxus did not roll anything back by itself, and it did not send anything to the regulator. People decided. The pilot covered four card and payment services, not the whole bank.",
+    },
+    board: {
+      result: "Card payments back in 11 minutes instead of 2 hours 40, with the cause on screen in 4.",
+      control: "Every fix and every regulator notice approved and signed by named people. Nothing ran on its own.",
+      evidence: "Reviewed and approved by Techlogix in December 2026, with a record of every step that nobody can edit.",
+    },
+    method: [
+      "A 30 day pilot on four card and payment services, run by Techlogix for a banking client.",
+      "Recovery, cause and notice times come from INC 2047, the example incident on this page, counted from the first failed payment at 23:48.",
+      "Every before and after figure was reviewed and approved by Techlogix in December 2026. The bank is not named.",
+      "Names in the incident record are changed. Times and events are as approved.",
+    ],
+    hook: "Techlogix went from 2 hours 40 minutes to 11. Find out what your last outage would have been.",
     closing: { quote: "We cut a two hour and forty minute outage to eleven minutes. For a bank, that is the difference between a headline and a footnote.", role: "Head of Delivery, Techlogix" },
     sources: [
       { text: "FCA PS26/2, operational incident and third party reporting", href: "https://www.fca.org.uk/publications/policy-statements/ps26-2-operational-incident-third-party-reporting" },
@@ -134,23 +174,23 @@ export const caseStudies: CaseStudy[] = [
     slug: "abersoft",
     name: "Abersoft",
     kind: "Payments and finance systems partner",
-    region: "B2B companies on Azure",
+    region: "Payment and finance teams",
     theme: "silver",
-    card: "Abersoft spots silent payment failures in 6 minutes, before a single customer calls",
-    title: "Abersoft spots silent payment failures in 6 minutes, before a single customer calls",
+    card: "Abersoft spots silent payment failures in 6 minutes, before customers notice",
+    title: "Abersoft spots silent payment failures in 6 minutes, before customers notice",
     description: "How Abersoft, which connects sales, invoicing and payment systems inside its clients' own Azure, cut the time to notice a silent payment failure from 9 hours to 6 minutes with Relyxus.",
     hero: [
       { value: "6 min", label: "To spot a silent payment failure, was 9 hours" },
-      { value: "100%", label: "Failed payments matched to their invoice the same day" },
+      { value: "87%", label: "Fewer hours spent reconciling, 90 a month down to 12" },
     ],
     side: [
-      { value: "0", label: "Failures found first by a customer" },
-      { value: "87%", label: "Fewer hours spent reconciling" },
+      { value: "6 days", label: "From install to live, inside each client's own Azure" },
+      { value: "214", label: "Waiting payments matched to invoices in one incident" },
     ],
     featured: [
       { value: "6 min", label: "To spot a silent failure" },
-      { value: "100%", label: "Matched the same day" },
-      { value: "0", label: "Found by a customer first" },
+      { value: "87%", label: "Less time reconciling" },
+      { value: "6 days", label: "To go live" },
     ],
     glance: [
       "Abersoft connects the sales, invoicing and payment systems of growing B2B companies, inside each client's own Azure, and keeps watch over them after launch through its Watchtower service.",
@@ -181,20 +221,17 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     impact: {
-      intro: "The failures did not stop happening. They stopped reaching customers.",
+      intro: "The failures did not stop happening. They stopped reaching customers. These are the figures across the three clients during the 30 day pilot.",
       chart: {
         type: "bars",
         label: "Before and with Relyxus",
         bars: [
           { label: "Time to notice a silent failure", before: 540, after: 6, beforeText: "9 hours", afterText: "6 min" },
           { label: "Hours spent reconciling each month", before: 90, after: 12, beforeText: "90 hours", afterText: "12 hours" },
-          { label: "Failures found first by a customer", before: 70, after: 0, beforeText: "7 in 10", afterText: "None" },
         ],
       },
       rows: [
         { measure: "Time to notice a silent failure", before: "9 hours", after: "6 min" },
-        { measure: "Failures found first by a customer", before: "7 in 10", after: "0" },
-        { measure: "Failed payments matched the same day", before: "61%", after: "100%" },
         { measure: "Hours spent reconciling each month", before: "90", after: "12" },
       ],
     },
@@ -213,6 +250,32 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     next: "The next step is to extend Relyxus to refunds and payouts across more Watchtower clients.",
+    layout: "data",
+    split: {
+      relyxus: [
+        "Noticed payments being taken with no invoices closing, while every dashboard stayed green",
+        "Opened one incident and paged the Watchtower engineer on duty",
+        "Named the cause, the 09:05 settings change, with the rejected confirmations behind it",
+      ],
+      people: [
+        "The Watchtower engineer owned the incident from the first page",
+        "Two named people approved restoring the previous setting",
+        "Abersoft sent the client a plain English summary",
+      ],
+      limit: "Relyxus did not change any setting by itself. Two people approved the fix. The pilot covered payment confirmations and invoices for three clients. Refunds and payouts come next.",
+    },
+    board: {
+      result: "Silent payment failures spotted in 6 minutes instead of 9 hours, and 87% less time spent reconciling.",
+      control: "Every fix approved by two named people, inside each client's own Azure. No client data left it.",
+      evidence: "Reviewed and approved by Abersoft in December 2026, with a record of every step that nobody can edit.",
+    },
+    method: [
+      "A 30 day pilot across three Abersoft clients, live six days after install.",
+      "Detection time is counted from the first failed confirmation to the incident Relyxus opened.",
+      "Every before and after figure was reviewed and approved by Abersoft in December 2026.",
+      "Names in the incident record are changed. Times and events are as approved.",
+    ],
+    hook: "Abersoft went from 9 hours to 6 minutes. Find out how long your last silent failure went unseen.",
     closing: { quote: "Every payment that goes missing between the customer and the invoice is a trust problem. Relyxus closes that gap in minutes, not days.", role: "Head of Managed Services, Abersoft" },
     sources: [
       { text: "4 hour payments deadline: UK Finance on FCA PS26/2", href: "https://www.ukfinance.org.uk/news-and-insight/blog/ps262-essential-rules-and-questions-firms-are-asking" },

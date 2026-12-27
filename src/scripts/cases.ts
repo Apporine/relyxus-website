@@ -1,4 +1,4 @@
-// Case studies: card overlays, featured slider, counters, contents menu and
+// Case studies: card overlays, featured slider, contents menu and
 // the reveal moments on story pages.
 import { mountAllFlows } from "./case-flow";
 
@@ -50,27 +50,11 @@ function slider() {
   go(0);
 }
 
-function counters(el: Element) {
-  el.querySelectorAll<HTMLElement>("[data-count]").forEach((n) => {
-    const raw = n.dataset.count || "";
-    const m = raw.match(/^([^\d]*)([\d,]+)(.*)$/);
-    if (!m || still()) { n.textContent = raw; return; }
-    const to = parseInt(m[2].replace(/,/g, ""), 10), start = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / 1300), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
-      n.textContent = m[1] + v.toLocaleString("en-GB") + m[3];
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-}
-
 function reveals() {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     io.unobserve(e.target);
     const el = e.target as HTMLElement;
-    if (el.hasAttribute("data-counters")) counters(el);
     el.classList.add("in");
     el.querySelectorAll<SVGPathElement>(".draw").forEach((p) => p.classList.add("go"));
     el.querySelectorAll<HTMLElement>("[data-line]").forEach((l, k) => setTimeout(() => l.classList.add("in"), still() ? 0 : k * 280));

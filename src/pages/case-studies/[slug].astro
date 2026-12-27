@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
 import CaseCard from "../../components/cases/CaseCard.astro";
-import { caseStudies, type CaseStudy } from "../../data/case-studies";
+import { caseStudies, safety, type CaseStudy } from "../../data/case-studies";
 import { recovery } from "../../lib/case-charts";
 import "../../styles/cases.css";
 
@@ -17,14 +17,27 @@ const W = 760, H = 260;
 const rAfter = ch.type === "recovery" ? recovery(ch.after, ch.span, W, H, { l: 48, r: 16, t: 24, b: 40 }) : null;
 const rBefore = ch.type === "recovery" ? recovery(ch.before, ch.span, W, H, { l: 48, r: 16, t: 24, b: 40 }) : null;
 const ticks = ch.type === "recovery" ? [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(ch.span * f)) : [];
-const toc = [
-  ["at-a-glance", "At a glance"],
-  ["the-challenge", "The challenge"],
-  ["our-deployment", "Our deployment"],
-  ["the-impact", `The impact at ${c.name}`],
-  ["inside-a-real-incident", "Inside a real incident"],
-  ["what-comes-next", "What comes next"],
-];
+const names: Record<string, string> = {
+  "at-a-glance": "At a glance",
+  "the-challenge": "The challenge",
+  "our-deployment": "Our deployment",
+  "the-impact": `The impact at ${c.name}`,
+  "inside-a-real-incident": "Inside a real incident",
+  "who-did-what": "Who did what",
+  "for-your-board": "For your board",
+  "safe-to-run": "Safety",
+  "what-comes-next": "What comes next",
+};
+// A story opens on the night itself; a data story opens on the numbers.
+const order = c.layout === "story"
+  ? ["at-a-glance", "inside-a-real-incident", "who-did-what", "the-challenge", "our-deployment", "the-impact", "for-your-board", "safe-to-run", "what-comes-next"]
+  : ["at-a-glance", "the-impact", "the-challenge", "inside-a-real-incident", "who-did-what", "our-deployment", "for-your-board", "safe-to-run", "what-comes-next"];
+const toc = order.map((id) => [id, names[id]]);
+const lines = c.incident.lines;
+const strip = c.layout === "story"
+  ? [lines.find((l) => l.tone === "fault"), lines.find((l) => /cause/i.test(l.text)), lines.find((l) => l.tone === "ok"), lines[lines.length - 1]].filter(Boolean)
+  : [];
+const stripText = ["Card payments fail", "Cause on screen", "Payments back", "Notice signed by people"];
 const flow = c.theme === "night" ? "night" : c.theme;
 ---
 <Base title={`${c.name} case study | Relyxus`} description={c.description} path={`/case-studies/${c.slug}`}>
@@ -40,9 +53,14 @@ const flow = c.theme === "night" ? "night" : c.theme;
       </div>
     </section>
 
-    <section class="w st-nums" data-reveal data-counters data-hero-nums aria-label="Results">
-      {c.hero.map((s) => <div><b data-count={s.value}>{s.value}</b><span>{s.label}</span></div>)}
+    <section class={`w st-nums ${c.layout}`} aria-label="Results">
+      {c.hero.map((s) => <div><b>{s.value}</b><span>{s.label}</span></div>)}
     </section>
+    {strip.length > 0 && (
+      <section class="w st-strip" aria-label="The night in four moments">
+        <ol>{strip.map((l, i) => <li><span class="mono">{l!.time}</span><b>{stripText[i]}</b></li>)}</ol>
+      </section>
+    )}
 
     <div class="w st-body">
       <aside class="st-side">
@@ -55,88 +73,137 @@ const flow = c.theme === "night" ? "night" : c.theme;
       </aside>
 
       <article class="st-main">
-        <section id="at-a-glance" class="sec">
-          <h2>At a glance</h2>
-          {c.glance.map((p) => <p class="tx">{p}</p>)}
-          <p class="tx"><strong>{c.glanceBold}</strong></p>
-          <figure class="tm">
-            <div class="h"><span class="mono">TESTIMONIAL</span><span class="ticks" aria-hidden="true"></span></div>
-            <blockquote>“{c.testimonial.quote}”</blockquote>
-            <figcaption><span class="av">{c.name.charAt(0)}</span><span><b>{c.testimonial.role.split(",")[0]}</b><em>{c.name}</em></span></figcaption>
-          </figure>
-        </section>
-
-        <section id="the-challenge" class="sec">
-          <h2>The challenge</h2>
-          <p class="tx">{c.challenge.intro}</p>
-          <div class="pains">
-            {c.challenge.items.map((p) => <div class="pain"><b>{p.figure}</b><h3>{p.title}</h3><p>{p.text}</p></div>)}
-          </div>
-        </section>
-
-        <section id="our-deployment" class="sec">
-          <h2>Our deployment</h2>
-          <p class="tx">{c.deployment.intro}</p>
-          <div class="rail" data-reveal style={`--n:${c.deployment.steps.length}`}>
-            <div class="ln" aria-hidden="true"><i></i></div>
-            <ol>
-              {c.deployment.steps.map((s, i) => <li style={`--d:${i * 0.4}s`}><span class="nd" aria-hidden="true"></span><span class="mono wh">{s.when.toUpperCase()}</span><b>{s.title}</b><span class="t">{s.text}</span></li>)}
-            </ol>
-          </div>
-        </section>
-
-        <section id="the-impact" class="sec">
-          <h2>The impact at {c.name}</h2>
-          <p class="tx">{c.impact.intro}</p>
-          <div class="chart" data-reveal>
-            <div class="ch-h"><span>{ch.label}</span>{ch.type === "recovery" && <span class="key"><i class="g"></i>With Relyxus<i class="d"></i>Before</span>}</div>
-            {rAfter && rBefore && ch.type === "recovery" ? (
-              <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`With Relyxus, service was back in ${ch.after} minutes. Before, it took ${ch.before} minutes.`}>
-                <line x1="48" y1={rAfter.top} x2={W - 16} y2={rAfter.top} stroke="#24413A" />
-                <line x1="48" y1={(rAfter.top + rAfter.low) / 2} x2={W - 16} y2={(rAfter.top + rAfter.low) / 2} stroke="#1A2F28" />
-                <line x1="48" y1={rAfter.low} x2={W - 16} y2={rAfter.low} stroke="#24413A" />
-                <text x="0" y={rAfter.top + 5} fill="#8FA49B" font-size="13">100%</text>
-                <text x="0" y={rAfter.low + 5} fill="#8FA49B" font-size="13">Down</text>
-                {ticks.map((t) => <text x={rAfter.x(t) - 8} y={H - 12} fill="#8FA49B" font-size="13">{t === ch.span ? `${t} min` : t}</text>)}
-                <path class="draw slow" d={rBefore.d} fill="none" stroke="#6B7F76" stroke-width="1.8" stroke-dasharray="5 5" />
-                <path class="draw" d={rAfter.d} fill="none" stroke="#3DAE80" stroke-width="3.2" />
-                <circle cx={rAfter.backX} cy={rAfter.top} r="6" fill="#3DAE80" />
-                <text x={rAfter.backX + 12} y={rAfter.top + 24} fill="#9FE1CB" font-size="14">Back in {ch.after} min</text>
-                <text x={rBefore.backX - 120} y={rAfter.top + 24} fill="#A9C2B7" font-size="14">Before: {Math.floor(ch.before / 60)} h {ch.before % 60} min</text>
-              </svg>
-            ) : ch.type === "bars" ? (
-              <div class="bars">
-                {ch.bars.map((b) => (
-                  <div class="bar">
-                    <span class="bl">{b.label}</span>
-                    <div class="tr"><span class="k">Before</span><div class="tk"><i class="bf"></i></div><em>{b.beforeText}</em></div>
-                    <div class="tr"><span class="k g">Relyxus</span><div class="tk"><i class="af" style={`--w:${Math.max(2.5, (b.after / b.before) * 100)}%`}></i></div><em class="g">{b.afterText}</em></div>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-          </div>
-          <table class="ledger">
-            <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">With Relyxus</th></tr></thead>
-            <tbody>{c.impact.rows.map((r) => <tr><th scope="row">{r.measure}</th><td>{r.before}</td><td class="a">{r.after}</td></tr>)}</tbody>
-          </table>
-        </section>
-
-        <section id="inside-a-real-incident" class="sec">
-          <h2>Inside a real incident</h2>
-          <p class="tx">{c.incident.intro}</p>
-          <div class="log dots" data-reveal>
-            <span class="mono lt">{c.incident.title.toUpperCase()}</span>
-            {c.incident.lines.map((l) => <div class={`ll ${l.tone ?? ""}`} data-line><span class="mono tm2">{l.time}</span><span>{l.text}</span></div>)}
-          </div>
-        </section>
-
-        <section id="what-comes-next" class="sec">
-          <h2>What comes next</h2>
-          <p class="tx">{c.next}</p>
-          <blockquote class="close">“{c.closing.quote}”<cite><b>{c.closing.role.split(",")[0]}</b>, {c.name}</cite></blockquote>
-          <div class="src"><span class="mono">SOURCES FOR INDUSTRY FIGURES</span><ul>{c.sources.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.text}</a></li>)}</ul></div>
-        </section>
+        {order.map((id) => (
+          <>
+            {id === "at-a-glance" && (
+              <section id="at-a-glance" class="sec">
+                <h2>At a glance</h2>
+                {c.glance.map((p) => <p class="tx">{p}</p>)}
+                <p class="tx"><strong>{c.glanceBold}</strong></p>
+                <figure class="tm">
+                  <div class="h"><span class="mono">TESTIMONIAL</span><span class="ticks" aria-hidden="true"></span></div>
+                  <blockquote>“{c.testimonial.quote}”</blockquote>
+                  <figcaption><span class="av">{c.name.charAt(0)}</span><span><b>{c.testimonial.role.split(",")[0]}</b><em>{c.name}</em></span></figcaption>
+                </figure>
+              </section>
+            )}
+            {id === "the-challenge" && (
+              <section id="the-challenge" class="sec">
+                <h2>The challenge</h2>
+                <p class="tx">{c.challenge.intro}</p>
+                <div class="pains">
+                  {c.challenge.items.map((p) => <div class="pain"><b>{p.figure}</b><h3>{p.title}</h3><p>{p.text}</p></div>)}
+                </div>
+              </section>
+            )}
+            {id === "our-deployment" && (
+              <section id="our-deployment" class="sec">
+                <h2>Our deployment</h2>
+                <p class="tx">{c.deployment.intro}</p>
+                <div class="rail" data-reveal style={`--n:${c.deployment.steps.length}`}>
+                  <div class="ln" aria-hidden="true"><i></i></div>
+                  <ol>
+                    {c.deployment.steps.map((s, i) => <li style={`--d:${i * 0.4}s`}><span class="nd" aria-hidden="true"></span><span class="mono wh">{s.when.toUpperCase()}</span><b>{s.title}</b><span class="t">{s.text}</span></li>)}
+                  </ol>
+                </div>
+              </section>
+            )}
+            {id === "the-impact" && (
+              <section id="the-impact" class="sec">
+                <h2>The impact at {c.name}</h2>
+                <p class="tx">{c.impact.intro}</p>
+                <div class="chart" data-reveal>
+                  <div class="ch-h"><span>{ch.label}</span>{ch.type === "recovery" && <span class="key"><i class="g"></i>With Relyxus<i class="d"></i>Before</span>}</div>
+                  {rAfter && rBefore && ch.type === "recovery" ? (
+                    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`With Relyxus, service was back in ${ch.after} minutes. Before, it took ${ch.before} minutes.`}>
+                      <line x1="48" y1={rAfter.top} x2={W - 16} y2={rAfter.top} stroke="#24413A" />
+                      <line x1="48" y1={(rAfter.top + rAfter.low) / 2} x2={W - 16} y2={(rAfter.top + rAfter.low) / 2} stroke="#1A2F28" />
+                      <line x1="48" y1={rAfter.low} x2={W - 16} y2={rAfter.low} stroke="#24413A" />
+                      <text x="0" y={rAfter.top + 5} fill="#8FA49B" font-size="14">100%</text>
+                      <text x="0" y={rAfter.low + 5} fill="#8FA49B" font-size="14">Down</text>
+                      {ticks.map((t) => <text x={rAfter.x(t) - 8} y={H - 12} fill="#8FA49B" font-size="14">{t === ch.span ? `${t} min` : t}</text>)}
+                      <path class="draw slow" d={rBefore.d} fill="none" stroke="#6B7F76" stroke-width="1.8" stroke-dasharray="5 5" />
+                      <path class="draw" d={rAfter.d} fill="none" stroke="#3DAE80" stroke-width="3.2" />
+                      <circle cx={rAfter.backX} cy={rAfter.top} r="6" fill="#3DAE80" />
+                      <text x={rAfter.backX + 12} y={rAfter.top + 24} fill="#9FE1CB" font-size="14">Back in {ch.after} min</text>
+                      <text x={rBefore.backX - 120} y={rAfter.top + 24} fill="#A9C2B7" font-size="14">Before: {Math.floor(ch.before / 60)} h {ch.before % 60} min</text>
+                    </svg>
+                  ) : ch.type === "bars" ? (
+                    <div class="bars">
+                      {ch.bars.map((b) => (
+                        <div class="bar">
+                          <span class="bl">{b.label}</span>
+                          <div class="tr"><span class="k">Before</span><div class="tk"><i class="bf"></i></div><em>{b.beforeText}</em></div>
+                          <div class="tr"><span class="k g">Relyxus</span><div class="tk"><i class="af" style={`--w:${Math.max(2.5, (b.after / b.before) * 100)}%`}></i></div><em class="g">{b.afterText}</em></div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+                <table class="ledger">
+                  <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">With Relyxus</th></tr></thead>
+                  <tbody>{c.impact.rows.map((r) => <tr><th scope="row">{r.measure}</th><td>{r.before}</td><td class="a">{r.after}</td></tr>)}</tbody>
+                </table>
+              </section>
+            )}
+            {id === "inside-a-real-incident" && (
+              <section id="inside-a-real-incident" class="sec">
+                <h2>Inside a real incident</h2>
+                <p class="tx">{c.incident.intro}</p>
+                <div class="log dots" data-reveal>
+                  <span class="mono lt">{c.incident.title.toUpperCase()}</span>
+                  {c.incident.lines.map((l) => <div class={`ll ${l.tone ?? ""}`} data-line><span class="mono tm2">{l.time}</span><span>{l.text}</span></div>)}
+                  <p class="ln-note">Names are changed. Times and events are as approved by {c.name}.</p>
+                </div>
+              </section>
+            )}
+            {id === "who-did-what" && (
+              <section id="who-did-what" class="sec">
+                <h2>Who did what</h2>
+                <p class="tx">Relyxus did the searching and the paperwork. People made every decision.</p>
+                <div class="split">
+                  <div class="col ai"><span class="mono">RELYXUS</span><ul>{c.split.relyxus.map((t) => <li>{t}</li>)}</ul></div>
+                  <div class="col hu"><span class="mono">PEOPLE</span><ul>{c.split.people.map((t) => <li>{t}</li>)}</ul></div>
+                </div>
+                <p class="limit"><b>What Relyxus did not do.</b> {c.split.limit}</p>
+              </section>
+            )}
+            {id === "for-your-board" && (
+              <section id="for-your-board" class="sec">
+                <h2>What to take to your board</h2>
+                <p class="tx">The three facts a risk committee asks for, ready to forward.</p>
+                <div class="board">
+                  <div><span class="mono">RESULT</span><p>{c.board.result}</p></div>
+                  <div><span class="mono">CONTROL</span><p>{c.board.control}</p></div>
+                  <div><span class="mono">EVIDENCE</span><p>{c.board.evidence}</p></div>
+                </div>
+                <div class="method">
+                  <h3>How these numbers were measured</h3>
+                  <ul>{c.method.map((m) => <li>{m}</li>)}</ul>
+                  <button type="button" class="pdf" data-print><i class="ti ti-download" aria-hidden="true"></i>Save this story as PDF</button>
+                </div>
+              </section>
+            )}
+            {id === "safe-to-run" && (
+              <section id="safe-to-run" class="sec">
+                <h2>Safe to run where money moves</h2>
+                <p class="tx">What {c.name} relied on, and what every Relyxus customer gets. Each promise is enforced by the product, not a policy document.</p>
+                <div class="safe">
+                  {safety.map((x) => <div><i class="ti ti-shield-check" aria-hidden="true"></i><b>{x.title}</b><p>{x.text}</p></div>)}
+                </div>
+                <a class="more" href="/trust">See the proof in the Trust Center →</a>
+              </section>
+            )}
+            {id === "what-comes-next" && (
+              <section id="what-comes-next" class="sec">
+                <h2>What comes next</h2>
+                <p class="tx">{c.next}</p>
+                <blockquote class="close">“{c.closing.quote}”<cite><b>{c.closing.role.split(",")[0]}</b>, {c.name}</cite></blockquote>
+                <div class="src"><span class="mono">SOURCES FOR INDUSTRY FIGURES</span><ul>{c.sources.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.text}</a></li>)}</ul></div>
+              </section>
+            )}
+          </>
+        ))}
       </article>
     </div>
 
@@ -160,8 +227,8 @@ const flow = c.theme === "night" ? "night" : c.theme;
       <div class="in">
         <span class="mono">GET STARTED</span>
         <h2>Your worst outage, replayed.</h2>
-        <p>Send us one past incident. See how fast you would have come back.</p>
-        <a href="/replay">Replay my outage free <i aria-hidden="true">→</i></a>
+        <p>{c.hook} Send us one past incident and within 5 working days you see where every minute went, and how many Relyxus would have saved. Free, with nothing installed.</p>
+        <div class="acts"><a href="/replay">Replay my outage free <i aria-hidden="true">→</i></a><a class="ghost" href="/pricing#founding">Founding partner terms</a></div>
       </div>
     </section>
   </main>
@@ -183,16 +250,16 @@ const flow = c.theme === "night" ? "night" : c.theme;
 .st-body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:72px;padding-top:56px!important}
 .st-side{position:sticky;top:110px;align-self:start}
 .st-side .lbl{color:#5B6472}
-.st-side nav{margin-top:14px;display:grid}
-.st-side nav a{display:block;padding:9px 0 9px 16px;font-size:15px;color:#5B6472;border-left:1px solid #E3E8EF;transition:all .3s}
+.st-side nav{margin-top:14.5px;display:grid}
+.st-side nav a{display:block;padding:9px 0 9px 16px;font-size:16px;color:#5B6472;border-left:1px solid #E3E8EF;transition:all .3s}
 .st-side nav a:hover{color:#0A0C10}
 .st-side nav a.on{color:#0A0C10;border-left:2px solid var(--deep);padding-left:20px;font-weight:500}
 .st-side .sv{margin-top:34px;opacity:0;transform:translateY(8px);transition:all .5s}
 .st-side .sv.show{opacity:1;transform:none}
-.st-side .sv div{padding:14px 0;border-bottom:1px solid #E3E8EF}
+.st-side .sv div{padding:14.5px 0;border-bottom:1px solid #E3E8EF}
 .st-side .sv b{display:block;font-family:var(--display);font-weight:500;font-size:40px;letter-spacing:-.035em;line-height:1}
-.st-side .sv span{display:block;font-size:14px;color:#3E4652;margin-top:6px}
-.st-side .pdf{margin-top:24px;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid #C9D1DC;border-radius:10px;padding:10px 14px;font-size:14.5px;cursor:pointer;color:#0A0C10}
+.st-side .sv span{display:block;font-size:14.5px;color:#3E4652;margin-top:6px}
+.st-side .pdf{margin-top:24px;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid #C9D1DC;border-radius:10px;padding:10px 14.5px;font-size:14.5px;cursor:pointer;color:#0A0C10}
 .st-side .pdf:hover{background:#F4F5F7}
 .st-main .sec{padding:0 0 64px;scroll-margin-top:110px}
 .st-main h2{font-size:40px;margin-bottom:18px!important}
@@ -202,16 +269,16 @@ const flow = c.theme === "night" ? "night" : c.theme;
 .tm .h{display:flex;justify-content:space-between;color:#5B6472}
 .tm .ticks{width:140px;height:12px;background:repeating-linear-gradient(90deg,#CFD6E0 0 1px,transparent 1px 4px)}
 .tm blockquote{margin:16px 0 0;font-size:21px;line-height:1.55;color:#0A0C10}
-.tm figcaption{display:flex;align-items:center;gap:14px;margin-top:22px}
+.tm figcaption{display:flex;align-items:center;gap:14.5px;margin-top:22px}
 .tm .av,.st-main .av{width:50px;height:50px;border-radius:12px;background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:24px}
 .tm figcaption b{display:block;font-size:16px}
 .tm figcaption em{display:block;font-style:normal;font-size:14.5px;color:#5B6472}
 .pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#E3E8EF;border:1px solid #E3E8EF;border-radius:16px;overflow:hidden;margin-top:24px}
 .pain{background:#fff;padding:26px 26px 28px;transition:background .3s}
 .pain:hover{background:#FAFBFC}
-.pain b{display:block;font-family:var(--display);font-weight:600;font-size:46px;letter-spacing:-.04em;color:var(--deep);line-height:1}
-.pain h3{font-size:20px;margin-top:14px!important}
-.pain p{font-size:15.5px;line-height:1.6;color:#3E4652;margin-top:8px!important}
+.pain b{display:block;font-family:var(--display);font-weight:600;font-size:40px;letter-spacing:-.04em;color:var(--deep);line-height:1}
+.pain h3{font-size:21px;margin-top:14.5px!important}
+.pain p{font-size:16px;line-height:1.6;color:#3E4652;margin-top:8px!important}
 .rail{position:relative;margin-top:34px}
 .rail .ln{position:absolute;left:0;right:0;top:9px;height:2px;background:#E3E8EF}
 .rail .ln i{display:block;height:2px;width:0;background:linear-gradient(90deg,var(--deep),#3DAE80);transition:width 2.4s cubic-bezier(.3,.7,.3,1)}
@@ -235,37 +302,82 @@ const flow = c.theme === "night" ? "night" : c.theme;
 .bars{display:grid;gap:22px;padding:6px 0 8px}
 .bar .bl{display:block;font-size:16px;color:#F1F6F3;margin-bottom:8px}
 .bar .tr{display:grid;grid-template-columns:76px minmax(0,1fr) 110px;align-items:center;gap:12px;margin-top:6px}
-.bar .k{font-size:13.5px;color:#A9C2B7}.bar .k.g{color:#9FE1CB}
+.bar .k{font-size:14.5px;color:#A9C2B7}.bar .k.g{color:#9FE1CB}
 .bar .tk{height:12px;border-radius:6px;background:#15261F;overflow:hidden}
 .bar .tk i{display:block;height:12px;border-radius:6px;width:0;transition:width 1.8s cubic-bezier(.3,.7,.3,1)}
 .bar .bf{background:repeating-linear-gradient(90deg,#55695F 0 8px,#3C4E45 8px 12px)}
 .bar .af{background:#3DAE80}
 .chart.in .bar .bf{width:100%}.chart.in .bar .af{width:var(--w);transition-delay:.6s}
-.bar em{font-style:normal;font-size:15px;color:#DDE8E2;text-align:right}.bar em.g{color:#9FE1CB;font-weight:600}
+.bar em{font-style:normal;font-size:16px;color:#DDE8E2;text-align:right}.bar em.g{color:#9FE1CB;font-weight:600}
 .ledger{width:100%;border-collapse:collapse;margin-top:26px;font-size:16px}
-.ledger th,.ledger td{text-align:left;padding:14px 0;border-bottom:1px solid #E3E8EF;font-weight:400}
-.ledger thead th{font-size:14px;color:#5B6472;border-bottom:1px solid #0A0C10}
+.ledger th,.ledger td{text-align:left;padding:14.5px 0;border-bottom:1px solid #E3E8EF;font-weight:400}
+.ledger thead th{font-size:14.5px;color:#5B6472;border-bottom:1px solid #0A0C10}
 .ledger tbody th{color:#0A0C10}
 .ledger td{color:#3E4652;width:24%}
 .ledger td.a{color:#17694A;font-weight:600}
 .log{margin-top:26px;border-radius:18px;padding:24px 26px 18px;color:#E9EEF5}
 .log .lt{display:block;color:#B5C0D0;margin-bottom:12px}
-.ll{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid rgba(159,180,214,.16);font-size:16px;opacity:0;transform:translateX(-10px);transition:all .5s ease}
+.ll{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14.5px;padding:12px 0;border-top:1px solid rgba(159,180,214,.16);font-size:16px;opacity:0;transform:translateX(-10px);transition:all .5s ease}
 .ll.in{opacity:1;transform:none}
-.ll .tm2{font-size:15px;color:#C9D1DC}
+.ll .tm2{font-size:16px;color:#C9D1DC}
 .ll.quiet{color:#B5C0D0}.ll.fault,.ll.fault .tm2{color:#FF8A6B}.ll.ok,.ll.ok .tm2{color:#5FD3A2}.ll.report,.ll.report .tm2{color:#B9CBE8}
 .close{margin:30px 0 0;padding:6px 0 6px 26px;border-left:3px solid var(--deep);border-radius:0;font-family:var(--display);font-weight:500;font-size:30px;line-height:1.3;letter-spacing:-.02em;color:#0A0C10}
-.close cite{display:block;font-family:var(--body);font-style:normal;font-size:15.5px;letter-spacing:0;color:#3E4652;margin-top:14px}
+.close cite{display:block;font-family:var(--body);font-style:normal;font-size:16px;letter-spacing:0;color:#3E4652;margin-top:14.5px}
 .close cite b{color:#0A0C10;font-weight:600}
 .src{margin-top:40px;padding-top:18px;border-top:1px solid #E3E8EF}
 .src .mono{color:#5B6472}
 .src ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-.src a{font-size:14px;color:#3E4652;text-decoration:underline;text-underline-offset:3px}
+.src a{font-size:14.5px;color:#3E4652;text-decoration:underline;text-underline-offset:3px}
 .st-more{background:#F4F5F7;padding:72px 0 8px}
 .st-more .h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
-.st-more h2{font-size:44px}
-.st-more .all{font-size:15.5px;font-weight:600}
+.st-more h2{font-size:40px}
+.st-more .all{font-size:16px;font-weight:600}
 .ci-grid2{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:18px;margin-top:28px}
+.st-nums.data{text-align:left;gap:0;border:1px solid #E3E8EF;border-radius:18px;margin-top:28px;padding:0!important;max-width:1248px}
+.st-nums.data div{padding:36px 40px}.st-nums.data div+div{border-left:1px solid #E3E8EF}
+.st-strip{padding-top:0!important;padding-bottom:8px!important}
+.st-strip ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #E3E8EF}
+.st-strip li{padding:22px 0 26px;border-top:3px solid var(--deep)}.st-strip li:last-child{border-top-color:#3DAE80}
+.st-strip li+li{margin-left:16px}
+.st-strip .mono{color:var(--deep)}.st-strip li:last-child .mono{color:#17694A}
+.st-strip b{display:block;font-size:17.5px;font-weight:600;margin-top:6px}
+.ln-note{margin-top:14px!important;padding-top:14px;border-top:1px solid rgba(159,180,214,.16);font-size:14.5px;color:#B5C0D0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.split .col{border-radius:16px;padding:24px 26px}
+.split .ai{background:#F4F5F7}.split .hu{background:#0A0C10;color:#fff}
+.split .ai .mono{color:var(--deep)}.split .hu .mono{color:#5FD3A2}
+.split ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.split li{font-size:16px;line-height:1.5;padding-left:24px;position:relative}
+.split li:before{content:'';position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:3px;background:var(--deep)}
+.split .hu li:before{background:#3DAE80}
+.limit{margin-top:16px!important;font-size:16px;line-height:1.6;color:#2B3340;border-left:3px solid #C9D1DC;padding:4px 0 4px 18px}
+.limit b{color:#0A0C10}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.board div{border:1px solid #E3E8EF;border-radius:16px;padding:22px 24px;background:#fff}
+.board .mono{color:var(--deep)}
+.board p{font-size:17.5px;line-height:1.5;color:#0A0C10;margin-top:10px!important;font-weight:500}
+.method{margin-top:16px;background:#F4F5F7;border-radius:16px;padding:24px 26px}
+.method h3{font-size:21px}
+.method ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px}
+.method li{font-size:16px;line-height:1.55;color:#2B3340}
+.method .pdf{margin-top:18px;display:inline-flex;align-items:center;gap:8px;background:#0A0C10;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:16px;font-weight:600;cursor:pointer}
+.safe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#E3E8EF;border:1px solid #E3E8EF;border-radius:16px;overflow:hidden;margin-top:24px}
+.safe div{background:#fff;padding:22px 24px}
+.safe div:last-child{grid-column:1/-1}
+.safe i{font-size:24px;color:#17694A}
+.safe b{display:block;font-size:17.5px;margin-top:8px}
+.safe p{font-size:16px;line-height:1.55;color:#3E4652;margin-top:4px!important}
+.safe+.more{display:inline-block;margin-top:16px;font-size:16px;font-weight:600;color:#0A0C10;text-decoration:underline;text-underline-offset:4px}
+.cs-story .cs-cta{height:auto;padding:64px 0}
+.cs-story .cs-cta .in{position:relative}
+.cs-story .cs-cta p{max-width:720px;line-height:1.6}
+.cs-cta .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.cs-cta a.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);padding:11px 18px}
+@media (max-width:1023px){
+  .st-nums.data div+div{border-left:0;border-top:1px solid #E3E8EF}
+  .st-strip ol{grid-template-columns:1fr 1fr}.st-strip li+li{margin-left:0}.st-strip li:nth-child(even){margin-left:16px}
+  .split,.board,.safe{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:1023px){
   .st-hero{height:auto;min-height:420px;padding:60px 0 90px}.st-hero h1{font-size:34px;padding:0 22px}
   .st-hero .tag{display:none}
@@ -278,6 +390,7 @@ const flow = c.theme === "night" ? "night" : c.theme;
   .st-more h2{font-size:32px}
 }
 @media print{
+  .method .pdf{display:none!important}
   .r-nav,.st-side,.st-more,.cs-cta,footer,.r-asst,[data-assistant]{display:none!important}
   .st-body{grid-template-columns:minmax(0,1fr)}
   .st-hero{height:auto;padding:40px 0}.st-hero .flow{display:none}

@@ -86,7 +86,8 @@ button.dm-go{width:100%;border:0}
   [class*="-cal"]{overflow-x:auto}
   .dc-line{display:none}
   .dc-act{flex-wrap:wrap}
-  .tc-tlw{overflow-x:auto}.tc-tlw>*{min-width:760px}
+  .tc-tlw{height:auto;margin-top:36px;display:grid;gap:18px}.tc-tlw:before,.tc-today{display:none}
+  .tc-tp{position:relative;top:0;left:0!important;transform:none;width:auto;text-align:left;padding-left:40px}.tc-tp i{position:absolute;left:0;top:2px}.tc-tp b{margin-top:0}
 }
 @media (max-width:700px){
   .pgm .rp-fan{width:700px;zoom:.46}

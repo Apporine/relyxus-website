@@ -59,10 +59,10 @@ const flow = c.theme === "night" ? "night" : c.theme;
       <aside class="st-side">
         <span class="mono lbl">CONTENTS</span>
         <nav data-toc aria-label="Contents">{toc.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
+        <a class="pdf" href={`/case-studies/${c.slug}.pdf`} download={`Relyxus case study ${c.name}.pdf`}><i class="ti ti-download" aria-hidden="true"></i>Download PDF</a>
         <div class="sv" data-side>
           {c.side.map((s) => <div><b>{s.value}</b><span>{s.label}</span></div>)}
         </div>
-        <a class="pdf" href={`/case-studies/${c.slug}.pdf`} download={`Relyxus case study ${c.name}.pdf`}><i class="ti ti-download" aria-hidden="true"></i>Download PDF</a>
       </aside>
 
       <article class="st-main">
@@ -136,7 +136,7 @@ const flow = c.theme === "night" ? "night" : c.theme;
                 <div class="method">
                   <h3>How these numbers were measured</h3>
                   <ul>{c.method.map((m) => <li>{m}</li>)}</ul>
-                  <div class="acts"><a class="pdf" href={`/case-studies/${c.slug}.pdf`} download={`Relyxus case study ${c.name}.pdf`}><i class="ti ti-download" aria-hidden="true"></i>Download the one page summary</a><a class="more" href="/trust">See how Relyxus stays safe in the Trust Center →</a></div>
+                  <div class="acts"><a class="more" href="/trust">See how Relyxus stays safe in the Trust Center →</a></div>
                 </div>
               </section>
             )}

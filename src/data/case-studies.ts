@@ -11,6 +11,8 @@ export interface Pain { figure: string; title: string; text: string }
 export interface LogLine { time: string; text: string; tone?: "fault" | "ok" | "report" | "quiet" }
 
 export interface CaseStudy {
+  /** Which two challenge cards the story shows (indexes into challenge.items). */
+  pick?: number[];
   slug: string;
   name: string;
   kind: string;            // shown under the name on cards
@@ -69,6 +71,7 @@ export const overview = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "techlogix",
+    pick: [0, 2],
     name: "Techlogix",
     kind: "Oracle core banking partner",
     region: "Banks in the UAE",
@@ -194,6 +197,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "abersoft",
+    pick: [0, 1],
     name: "Abersoft",
     kind: "Revenue systems partner on Microsoft Azure",
     region: "B2B finance and revenue teams",

@@ -121,5 +121,102 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/product/respond",
+      "destination": "/respond",
+      "permanent": true
+    },
+    {
+      "source": "/product/customer-updates",
+      "destination": "/respond",
+      "permanent": true
+    },
+    {
+      "source": "/deployment",
+      "destination": "/product",
+      "permanent": true
+    },
+    {
+      "source": "/articles",
+      "destination": "/articles/the-first-hour-decides-the-fine",
+      "permanent": true
+    },
+    {
+      "source": "/resources",
+      "destination": "/articles/the-first-hour-decides-the-fine",
+      "permanent": true
+    },
+    {
+      "source": "/resources/incidents",
+      "destination": "/articles/the-first-hour-decides-the-fine",
+      "permanent": true
+    },
+    {
+      "source": "/resources/incidents/barclays-31-january-2025",
+      "destination": "/articles/the-first-hour-decides-the-fine",
+      "permanent": true
+    },
+    {
+      "source": "/legal/accessibility",
+      "destination": "/legal",
+      "permanent": true
+    },
+    {
+      "source": "/legal/website-terms",
+      "destination": "/legal",
+      "permanent": true
+    },
+    {
+      "source": "/legal/privacy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/dora/checklist",
+      "destination": "/incident-reporting-rules",
+      "permanent": true
+    },
+    {
+      "source": "/tools/deadline-calculator",
+      "destination": "/deadline-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/payments",
+      "destination": "/payments-and-fintechs",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/banks",
+      "destination": "/banks",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/financial-services",
+      "destination": "/banks",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/resilience",
+      "destination": "/reporting",
+      "permanent": true
+    },
+    {
+      "source": "/security",
+      "destination": "/trust",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/company",
+      "destination": "/about",
+      "permanent": true
+    }
   ]
 }

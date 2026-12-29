@@ -76,7 +76,7 @@ function copyLink() {
   $$("span.b1").filter((s) => s.textContent?.trim() === "Copy link").forEach((s) => {
     s.setAttribute("role", "button"); s.tabIndex = 0; s.style.cursor = "pointer";
     s.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText("https://relyxus.com/trust"); s.textContent = "Link copied"; setTimeout(() => (s.textContent = "Copy link"), 2000); } catch {}
+      try { await navigator.clipboard.writeText("https://www.relyxus.com/trust"); s.textContent = "Link copied"; setTimeout(() => (s.textContent = "Copy link"), 2000); } catch {}
     });
   });
 }

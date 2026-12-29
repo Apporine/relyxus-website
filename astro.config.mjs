@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://relyxus.com",
+  site: "https://www.relyxus.com",
   trailingSlash: "never",
   build: { format: "file" },
   devToolbar: { enabled: false },

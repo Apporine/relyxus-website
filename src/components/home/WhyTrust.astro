@@ -24,7 +24,7 @@ const badges: [string, string][] = [
       <h2 class="T" id="why-title">Built to be checked, <span>not believed.</span></h2>
       <p class="lead">Relyxus runs inside your production systems, so it was built for your risk team first. Five promises the product enforces, and every certificate shown with its real status.</p>
       <div class="csa">
-        <ul class="bd" aria-label="Cloud Security Alliance listings">{badges.map(([src, alt]) => <li><img src={src} alt={alt} width="56" height="56" loading="lazy" decoding="async" /></li>)}</ul>
+        <ul class="bd" aria-label="Cloud Security Alliance listings">{badges.map(([src, alt]) => <li><img src={src} alt={alt} width="88" height="88" loading="lazy" decoding="async" /></li>)}</ul>
         <p>Listed in the Cloud Security Alliance STAR registry, for cloud and for AI. <a href={registry} target="_blank" rel="noopener">Check the listing<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
       </div>
       <a class="b1" href="/trust">Open the Trust Center</a>
@@ -44,11 +44,11 @@ const badges: [string, string][] = [
 .r-why .T span{color:#9FB4D6}
 .r-why .lead{font-size:18px;line-height:1.55;color:#D4DBE5;margin:20px 0 0}
 .r-why .csa{margin-top:30px;padding-top:26px;border-top:1px solid #1C2433}
-.r-why .csa .bd{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
-.r-why .csa .bd li{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#1A2232,#0D1119 70%);border:1px solid #2A3446;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px rgba(0,0,0,.45);transition:transform .25s}
+.r-why .csa .bd{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:18px}
+.r-why .csa .bd li{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#1A2232,#0D1119 70%);border:1px solid #2A3446;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px rgba(0,0,0,.45);transition:transform .25s}
 .r-why .csa .bd li:hover{transform:translateY(-3px)}
-.r-why .csa img{width:56px;height:56px;display:block}
-.r-why .csa p{margin:18px 0 0;font-size:15px;line-height:1.55;color:#D4DBE5;max-width:440px}
+.r-why .csa img{width:88px;height:88px;display:block}
+.r-why .csa p{margin:22px 0 0;font-size:17px;line-height:1.55;color:#E9EEF5;max-width:480px}
 .r-why .csa a{color:#fff;font-weight:600;white-space:nowrap;border-bottom:1px solid #FF8A66;padding-bottom:1px;transition:border-color .2s}
 .r-why .csa a:hover{border-bottom-color:#fff}
 .r-why .csa a:focus-visible{outline:2px solid #FF8A66;outline-offset:3px;border-radius:2px}
@@ -66,7 +66,7 @@ const badges: [string, string][] = [
 .r-why .pr .sum{display:flex;justify-content:space-between;align-items:center;border-bottom:0;background:#0E131D;font-size:14px;color:#C9D3E3}
 .r-why .pr .sum b{font-size:15px;color:#8BE6BE}
 @media (max-width:1023px){.r-why{padding:88px 0}.r-why .inner{grid-template-columns:minmax(0,1fr);gap:48px}}
-@media (max-width:620px){.r-why .inner{padding:0 20px}.r-why .pr li{grid-template-columns:34px minmax(0,1fr);padding:18px}.r-why .pr .ck{grid-column:2;justify-self:start}}
+@media (max-width:620px){.r-why .csa .bd{gap:12px}.r-why .csa .bd li{width:92px;height:92px}.r-why .csa img{width:76px;height:76px}.r-why .inner{padding:0 20px}.r-why .pr li{grid-template-columns:34px minmax(0,1fr);padding:18px}.r-why .pr .ck{grid-column:2;justify-self:start}}
 </style>
 <script>
 const list = document.querySelector<HTMLElement>("[data-why]");

@@ -12,19 +12,19 @@ const badges: [string, string][] = [
 <section class="r-tl" aria-label="Security listings">
   <div class="in">
     <p class="tx">Listed in the Cloud Security Alliance STAR registry</p>
-    <ul class="bd">{badges.map(([src, alt]) => <li><img src={src} alt={alt} width="40" height="40" decoding="async" /></li>)}</ul>
+    <ul class="bd">{badges.map(([src, alt]) => <li><img src={src} alt={alt} width="56" height="56" decoding="async" /></li>)}</ul>
     <a href={registry} target="_blank" rel="noopener">Check it<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
   </div>
 </section>
 <style is:global>
 .r-tl{background:#0B0D11;border-top:1px solid #1C2433;border-bottom:1px solid #1C2433;color:#D4DBE5;font-family:var(--body)}
-.r-tl .in{max-width:var(--wrap);margin:0 auto;padding:18px var(--pad);display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
-.r-tl .tx{margin:0;font-size:15px}
-.r-tl .bd{list-style:none;margin:0;padding:0;display:flex;gap:10px}
-.r-tl .bd li{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#1A2232,#0D1119 70%);border:1px solid #2A3446}
-.r-tl img{width:40px;height:40px;display:block}
-.r-tl a{color:#fff;font-size:15px;font-weight:600;white-space:nowrap;border-bottom:1px solid #FF8A66;padding-bottom:1px;transition:border-color .2s}
+.r-tl .in{max-width:var(--wrap);margin:0 auto;padding:22px var(--pad);display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+.r-tl .tx{margin:0;font-size:17px;color:#E9EEF5}
+.r-tl .bd{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+.r-tl .bd li{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#1A2232,#0D1119 70%);border:1px solid #2A3446}
+.r-tl img{width:56px;height:56px;display:block}
+.r-tl a{color:#fff;font-size:17px;font-weight:600;white-space:nowrap;border-bottom:1px solid #FF8A66;padding-bottom:1px;transition:border-color .2s}
 .r-tl a:hover{border-bottom-color:#fff}
 .r-tl a:focus-visible{outline:2px solid #FF8A66;outline-offset:3px;border-radius:2px}
-@media (max-width:640px){.r-tl .in{padding:18px 20px;gap:12px 16px}.r-tl .tx{width:100%;text-align:center;font-size:14.5px}}
+@media (max-width:640px){.r-tl .in{padding:18px 20px;gap:12px 16px}.r-tl .tx{width:100%;text-align:center;font-size:16px}}
 </style>

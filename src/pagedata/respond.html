@@ -40,7 +40,7 @@
 <section class="KF hero rs-hero" aria-label="Respond"><div class="w">
  <div class="cen"><div class="kick" style="justify-content:center"><i style="background:#FF6B4A"></i>Respond</div>
   <h1>Wake one person. <span class="fl">Let everyone else sleep.</span></h1>
-  <p class="lead c">Relyxus turns a storm of alerts into one incident, rings the right person on the channel they will notice, and only moves on when they do not answer.</p></div>
+  <p class="lead c">Relyxus spots the failure in your services itself, turns any storm of alerts into one incident, rings the right person on the channel they will notice, and only moves on when they do not answer.</p></div>
  <div class="rs-stage">
   <div class="rs-zz" style="left:60px"><div class="who"><span class="av s">EC</span><div style="color:#fff">Emma Clarke<small>Duty manager</small></div></div><b class="z">Asleep</b>Called only if Sam does not answer in five minutes.</div>
   <div class="phone"><div class="tm">03:12</div><div class="dt">Friday 15 November</div>
@@ -53,14 +53,14 @@
 </div></section>
 
 <section class="L" id="noise" aria-label="Alert noise"><div class="w">
- <h2>412 alerts. <span>One incident.</span></h2><p class="lead">Every alert from the same failure is grouped, across every tool, so your team works one problem instead of four hundred.</p>
+ <h2>Spotted at the source. <span>One incident.</span></h2><p class="lead">Relyxus sees the failure in your services first. Every alert about it, from every tool, joins the same incident, so your team works one problem instead of four hundred. Tested at 10,000 alerts a minute.</p>
  <div class="rs-noise">
   <div class="rs-al">
-   <div><em>03:12:01</em><span>card_auth error rate above 5%</span><b>Prometheus</b></div><div><em>03:12:01</em><span>auth_timeout spike, eu region</span><b>Loki</b></div><div><em>03:12:02</em><span>Payment gateway 5xx responses</span><b>CloudWatch</b></div><div><em>03:12:02</em><span>Pod restarts, card_auth</span><b>Kubernetes</b></div><div><em>03:12:03</em><span>Synthetic check failed, checkout</span><b>Datadog</b></div><div><em>03:12:03</em><span>Queue depth rising, settlement</span><b>Prometheus</b></div><div><em>03:12:04</em><span>auth_timeout after 3000ms</span><b>Splunk</b></div><div><em>03:12:04</em><span>Error budget burn, payments</span><b>Relyxus</b></div><div><em>03:12:05</em><span>Customer complaints rising</span><b>Zendesk</b></div></div>
+   <div><em>03:11:58</em><span>card_auth failing, spotted at the source</span><b>Relyxus Watch</b></div><div><em>03:12:01</em><span>card_auth error rate above 5%</span><b>Prometheus</b></div><div><em>03:12:01</em><span>auth_timeout spike, eu region</span><b>Loki</b></div><div><em>03:12:02</em><span>Payment gateway 5xx responses</span><b>CloudWatch</b></div><div><em>03:12:02</em><span>Pod restarts, card_auth</span><b>Kubernetes</b></div><div><em>03:12:03</em><span>Synthetic check failed, checkout</span><b>Datadog</b></div><div><em>03:12:03</em><span>Queue depth rising, settlement</span><b>Prometheus</b></div><div><em>03:12:04</em><span>auth_timeout after 3000ms</span><b>Splunk</b></div><div><em>03:12:04</em><span>Error budget burn, payments</span><b>Relyxus</b></div><div><em>03:12:05</em><span>Customer complaints rising</span><b>Zendesk</b></div></div>
   <div class="rs-arrow"><span>→</span></div>
   <div class="win rs-one" style="padding:30px"><div class="big2">1</div><h3 style="margin-top:10px">INC 2047, card authorisation failures</h3><p style="font-size:15px;color:#D4DBE5;margin-top:10px">412 alerts from 7 tools, grouped as they arrived. One owner, one timeline, one room.</p>
    <div class="stg" style="margin-top:20px"><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div><div class="stl"><span>Spotted</span><b>Team on it</b><span>Fixing</span><span>Recovered</span><span>Resolved</span></div></div>
- </div><p class="note">Example incident. Tools shown are among the 36 ready made connectors.</p></div></section>
+ </div><p class="note">Example incident. Tools shown are among the 60+ integrations.</p></div></section>
 
 <section class="M" id="on-call" aria-label="On call"><div class="w">
  <div class="top2"><div><h2>On call that respects <span>people's lives.</span></h2><p class="lead">Rotas, quiet hours and time off live in Relyxus. Gaps are flagged before the weekend, not discovered at 3am.</p></div><span class="chip nx">1 gap flagged this week</span></div>
@@ -112,7 +112,7 @@
 <section class="L" aria-label="Moving over"><div class="w rs-move">
  <div><h2>Move over <span>without a big bang.</span></h2><p class="lead">Keep your current paging tool running until your team trusts Relyxus. Switch when they say so, not before.</p></div>
  <div class="vt">
-  <div style="--c:#FF6B4A"><b>Connect</b><span>Your monitoring, logs and chat, through the ready made connectors.</span></div>
+  <div style="--c:#FF6B4A"><b>Connect</b><span>Install in your cloud and choose the services Relyxus watches. Add your monitoring and chat if you like.</span></div>
   <div style="--c:#C79A8C"><b>Import</b><span>Services, rotas and escalation rules from the tool you use today.</span></div>
   <div style="--c:#9FB4D6"><b>Run side by side</b><span>Both tools run. Your team compares every page and every incident.</span></div>
   <div style="--c:#3DAE80"><b>Switch</b><span>After a practice incident, on the day your team chooses.</span></div>

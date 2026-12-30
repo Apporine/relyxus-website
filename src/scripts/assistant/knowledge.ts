@@ -20,7 +20,7 @@ export const TOPICS: Topic[] = [
   {
     id: "what",
     words: ["what is relyxus", "what do you do", "what does it do", "what it does", "what is this", "what this product", "this product", "the product", "product about", "overview", "explain", "tell me about", "relyxus"],
-    answer: "Relyxus is incident response for banks, payment firms, fintechs and the SaaS companies that serve them. When production breaks, it finds what broke, proposes the fix and runs it once the right people approve. It checks the fix worked, rolls back if it did not, and drafts your regulator report as it goes. It runs inside your own cloud.",
+    answer: "Relyxus is incident response for banks, payment firms, fintechs and the SaaS companies that serve them. It watches every service in your production directly, spots what broke the moment it breaks, proposes the fix and runs it once the right people approve. It checks the fix worked, rolls back if it did not, and drafts your regulator report as it goes. It runs inside your own cloud.",
     show: { src: shot("home"), caption: "The command centre, in the demo workspace", href: "/product" },
     link: { label: "Take the product tour", href: "/product" },
     follow: ["How does it fix an incident?", "Where does it run?", "Can I see a demo?"],
@@ -28,7 +28,7 @@ export const TOPICS: Topic[] = [
   {
     id: "resolve",
     words: ["fix", "resolve", "remediate", "remediation", "rollback", "roll back", "automate", "autonomous", "autonomy", "run the fix", "self heal", "auto"],
-    answer: "Here is how a fix happens. Relyxus proposes the action, checks it against your policy, and asks the right people to approve. Once they do, an agent inside your cloud runs it, then Relyxus checks that it worked and rolls it back if it did not. Automatic actions stop at level 3, with two approvers. Database failover and backup restore always stay with a person.",
+    answer: "Here is how a fix happens. Relyxus proposes the action, checks it against your policy, and asks the right people to approve. Once they do, an agent inside your cloud runs it, then Relyxus checks that it worked and rolls it back if it did not. Low risk fixes such as a restart or a scale up can run on their own only where your policy allows and only once earned on your own record, and they drop back after any failure. Database failover and backup restore always stay with a person.",
     show: { src: shot("approvals_approval-restart-payments-api"), caption: "A proposed fix waiting for two approvals", href: "/approvals" },
     link: { label: "See approvals and safe change", href: "/approvals" },
     follow: ["Who approves a fix?", "What if the fix fails?", "Does it work with our change process?"],
@@ -103,9 +103,16 @@ export const TOPICS: Topic[] = [
     follow: ["How does Relyxus draft the report?", "We are a SaaS serving banks"],
   },
   {
+    id: "detect",
+    words: ["detect", "how does it know", "how do you know", "spot", "monitor", "monitoring", "watch", "do we need datadog", "do we need grafana", "without datadog", "replace monitoring", "logs", "app checker", "synthetic", "observability"],
+    answer: "Relyxus doesn't wait for an alert. It watches production itself from inside your cloud: your services, their logs, servers, databases, queues, batch jobs and traffic, and it spots 36 kinds of failure on its own. App Checker robots also click through your real pages, like login and payments, so a broken button opens an incident before customers complain. If a service goes quiet, that silence is the alert. Your monitoring tools are optional: if you run them, their alerts join the same incident.",
+    link: { label: "See the product tour", href: "/product" },
+    follow: ["Does it work with our tools?", "How does it find the cause?", "Can I see a demo?"],
+  },
+  {
     id: "oncall",
     words: ["on call", "oncall", "paging", "page", "rota", "pager", "wake", "alert", "noise", "alert fatigue", "quiet hours", "escalat"],
-    answer: "Relyxus groups the alerts from all your tools into one incident and pages one person, by Slack, text and a phone call, with escalation if nobody answers. In our sample incident, 412 alerts became one. Rotas and quiet hours live in the same place.",
+    answer: "Relyxus spots the failure in your services itself, groups any alerts from your other tools into the same incident and pages one person, by Slack, text and a phone call, with escalation if nobody answers. In our sample incident, 412 alerts became one. Rotas and quiet hours live in the same place.",
     show: { src: shot("on-call"), caption: "On call rotas in the demo workspace", href: "/respond" },
     link: { label: "See respond", href: "/respond" },
     follow: ["How does it find the cause?", "Does it work with our tools?"],
@@ -120,7 +127,7 @@ export const TOPICS: Topic[] = [
   {
     id: "integrations",
     words: ["integrat", "connector", "connect", "tools", "datadog", "splunk", "prometheus", "dynatrace", "slack", "teams", "servicenow", "jira", "sentinel", "pagerduty", "grafana", "api", "mcp", "webhook"],
-    answer: "Relyxus has 36 ready made connectors for clouds, monitoring, logs, tickets and chat, and a kit to connect any tool with an API, from a definition or an OpenAPI file. It also speaks MCP both ways. Nothing to rip out, nothing to retrain.",
+    answer: "Relyxus needs no monitoring tool to work, because it watches your services directly. If you run tools like Grafana, Datadog, Splunk or ServiceNow, 60+ integrations bring them into the same incident, and a kit connects any tool with an API. It also speaks MCP both ways. Nothing to rip out, nothing to retrain.",
     link: { label: "See integrations", href: "/integrations" },
     follow: ["Do you connect to our ITSM?", "Can I see a demo with my stack?"],
     capture: "demo",

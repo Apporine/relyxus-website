@@ -62,10 +62,10 @@
 </div></section>
 
 <section class="M" aria-label="What Vigil reads"><div class="w">
- <div class="cen"><h2>It reads everything you already run. <span>It answers with sources.</span></h2>
- <p class="lead c">Vigil reads your changes, alerts, metrics, logs and tickets through the connectors you already have, then explains what happened in plain words, with a citation for every claim.</p></div>
+ <div class="cen"><h2>It reads production itself. <span>And everything else you run.</span></h2>
+ <p class="lead c">Vigil reads your services and their logs directly, plus changes, alerts, metrics and tickets from the tools you already have, then explains what happened in plain words, with a citation for every claim.</p></div>
  <div class="vg-src">
-  <div class="vg-ins"><div>Changes<span>Deploys, Terraform, feature flags</span></div><div>Alerts<span>412 grouped into one incident</span></div><div>Metrics<span>Prometheus, CloudWatch, Datadog</span></div><div>Logs<span>Loki, Splunk, Elastic</span></div><div>Tickets and runbooks<span>Your own know how</span></div></div>
+  <div class="vg-ins"><div>Your services<span>Watched directly by Relyxus</span></div><div>Changes<span>Deploys, Terraform, feature flags</span></div><div>Alerts<span>412 grouped into one incident</span></div><div>Metrics<span>Prometheus, CloudWatch, Datadog</span></div><div>Logs<span>Loki, Splunk, Elastic</span></div><div>Tickets and runbooks<span>Your own know how</span></div></div>
   <div style="display:grid;place-items:center"><div class="vg-core">V</div></div>
   <div class="vg-out"><p>Card authorisation started failing at 03:12, two minutes after release 4.18.2 went out<sup>1</sup>. The error rate rose from 0.2% to 38%<sup>2</sup>, and the same change failed a timeout test in staging on Tuesday<sup>3</sup>.</p>
    <div class="cit"><div><i>1</i>terraform apply card_auth v4.18.2, 03:10:08</div><div><i>2</i>card_auth error rate, Prometheus</div><div><i>3</i>test_auth_timeout FAILED, build 8812</div></div></div>
@@ -91,13 +91,13 @@
 </div></section>
 
 <section class="K" aria-label="What Vigil may do"><div class="w">
- <h2>You decide how far <span>Vigil may go.</span></h2><p class="lead">Set a level for each kind of fix and each service. Every level keeps a person in charge, and the highest one is not even on offer.</p>
+ <h2>You decide how far <span>Vigil may go.</span></h2><p class="lead">Set a level for each kind of fix and each service. Every level keeps your people in charge: they set the ceiling, and nothing climbs higher than they allow.</p>
  <div class="vg-lad">
   <div class="vg-l" style="min-height:250px"><em>L0</em><b>Observe</b><span>Diagnoses only. Nothing is proposed.</span></div>
   <div class="vg-l" style="min-height:290px"><em>L1</em><b>Suggest</b><span>The exact command and its expected effect. A person runs it.</span><span class="chip np">Database failover stays here</span></div>
   <div class="vg-l" style="min-height:330px"><em>L2</em><b>One click</b><span>One named person approves. Relyxus runs it and checks it worked.</span></div>
   <div class="vg-l" style="min-height:370px;border-color:#5A3326;background:#1A1410"><em>L3</em><b>Four eyes</b><span>Two people from different roles approve. The proposer never can.</span><span class="chip co">Our advice for production</span></div>
-  <div class="vg-l off" style="min-height:410px"><em>L4</em><b>Fully automatic</b><span>Not offered. Every action is capped at four eyes.</span><span class="chip np">By design</span></div>
+  <div class="vg-l" style="min-height:410px"><em>L4</em><b>Fully automatic</b><span>Only low risk fixes such as a restart or a scale up, only where your policy allows, and only once earned on your own record. It drops back after any failure.</span><span class="chip np">Earned, never assumed</span></div>
  </div></div></section>
 
 <section class="M vg-ho" aria-label="Handover"><div class="w"><div class="feat">
@@ -127,7 +127,7 @@
   <div class="tr" style="grid-template-columns:1fr 1.3fr"><b>What can it see?</b><span>Changes, alerts, metrics and logs, after account numbers are redacted.</span></div>
   <div class="tr" style="grid-template-columns:1fr 1.3fr"><b>Is every answer recorded?</b><span>Yes. The question, the sources and the answer go to your audit log.</span></div>
   <div class="tr" style="grid-template-columns:1fr 1.3fr"><b>How do we know it is right?</b><span>AI quality reports show how often Vigil was right, and where it was not.</span></div>
-  <div class="tr" style="grid-template-columns:1fr 1.3fr"><b>Can it act on its own?</b><span>No. Every action needs approval, capped at four eyes.</span></div>
+  <div class="tr" style="grid-template-columns:1fr 1.3fr"><b>Can it act on its own?</b><span>Vigil itself never does. A fix runs once your people approve it, and only low risk fixes such as a restart can ever run without a person, where your policy allows and once earned on your record.</span></div>
  </div></div></section>
 
 <section class="LF close" aria-label="Ask Vigil"><div class="w">

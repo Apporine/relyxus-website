@@ -33,13 +33,14 @@
 .tc-al{grid-template-columns:110px 170px 190px 1fr 130px}.tc-al .a{color:#FFB199;font-weight:600}.tc-al code{justify-self:end;font-size:12.5px;color:#BFD0EE}
 .tc-alh{font-size:12.5px;color:#C9D3E3!important;padding-top:11px;padding-bottom:11px}
 .tc-tlw{position:relative;margin-top:70px;height:130px}
-.tc-tlw:before{content:'';position:absolute;left:0;right:0;top:46px;height:2px;background:linear-gradient(90deg,#3DAE80 0 42%,#C9D1DC 42%)}
+.tc-tlw:before{content:'';position:absolute;left:0;right:0;top:46px;height:2px;background:linear-gradient(90deg,#3DAE80 0 76%,#C9D1DC 76%)}
 .tc-tp{position:absolute;top:35px;transform:translateX(-50%);text-align:center;width:220px}
 .tc-tp i{display:block;margin:0 auto;width:24px;height:24px;border-radius:50%;border:3px solid #9AA6B8;background:#fff}.tc-tp.d i{background:#3DAE80;border-color:#3DAE80}
 .tc-tp b{display:block;font-size:16px;margin-top:14px}.tc-tp span{display:block;font-size:13.5px;color:#3E4652;margin-top:3px}
-.tc-today{position:absolute;left:42%;top:0;transform:translateX(-50%);background:#FF6B4A;color:#0A0C10;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px}
+.tc-today{position:absolute;left:76%;top:0;transform:translateX(-50%);background:#FF6B4A;color:#0A0C10;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px}
 .tc-today:after{content:'';position:absolute;left:50%;top:100%;width:2px;height:18px;background:#FF6B4A}
-.tc-cr{grid-template-columns:300px 170px 1fr 220px}.tc-cr em{font-style:normal;font-size:14px;font-weight:600;color:#2B4F94;justify-self:end}
+.tc-cr{grid-template-columns:300px 170px 1fr 220px}
+@media (max-width:700px){.tc-tlw{height:auto;margin-top:40px;display:flex;flex-direction:column;gap:16px}.tc-tlw:before,.tc-today{display:none}.tc-tp{position:static;transform:none;width:auto;text-align:left;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:14px;align-items:center}.tc-tp i{margin:0;grid-row:span 2}.tc-tp b{margin-top:0}.tc-tp span{margin-top:0}}.tc-cr em{font-style:normal;font-size:14px;font-weight:600;color:#2B4F94;justify-self:end}
 .tc-hy{margin-top:34px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px;font-weight:600}.tc-hy span{font-size:14px;padding:9px 15px;border-radius:999px;background:#0A0C10;color:#fff}
 .tc-rs{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:220px 220px;gap:16px}
 .tc-rc{border-radius:22px;border:1px solid #232C3C;background:#0E131D;padding:30px;display:flex;flex-direction:column}
@@ -73,10 +74,10 @@
   <h1>Don't take our word for it. <span class="fl">Check.</span></h1>
   <p class="lead">Relyxus runs inside your production systems, so we built it for your risk team first. Every claim on this page links to its proof, and every status carries its date.</p>
   <div class="bts"><span class="b1">Download the security pack</span><span class="b2">Request documents</span></div>
-  <div class="pills"><span><i></i>Runs in your cloud, by design</span><span><i></i>UK GDPR processor terms, in place</span><span><i style="background:#F2C27B"></i>Penetration test, before first go live</span><span><i style="background:#9FB4D6"></i>SOC 2, in progress</span></div>
+  <div class="pills"><span><i></i>Runs in your cloud, by design</span><span><i></i>UK GDPR processor terms, in place</span><span><i></i>Listed in the CSA STAR registry, for cloud and for AI</span><span><i></i>Penetration test, done</span><span><i style="background:#9FB4D6"></i>ISO 27001, in progress</span></div>
  </div>
  <div class="win tc-term"><div class="wh"><b>Evidence ledger, INC 2047</b><span>Sample record</span></div>
-  <div class="wr tc-rec v"><em>03:12:04</em><div><b>412 alerts grouped</b><small>Into one incident</small></div><code class="mono">7c1e 09ab<i></i></code></div>
+  <div class="wr tc-rec v"><em>03:12:04</em><div><b>Spotted at the source</b><small>412 alerts joined one incident</small></div><code class="mono">7c1e 09ab<i></i></code></div>
   <div class="wr tc-rec v"><em>03:16:40</em><div><b>Cause cited by Vigil</b><small>Release 4.18.2, three sources</small></div><code class="mono">a94b 3d12<i></i></code></div>
   <div class="wr tc-rec v"><em>03:19:02</em><div><b>Rollback approved</b><small>Two people, signed with passkeys</small></div><code class="mono">e03f 5c70<i></i></code></div>
   <div class="wr tc-rec v"><em>03:21:15</em><div><b>FCA report drafted</b><small>Initial notification</small></div><code class="mono">5d28 c1f4<i></i></code></div>
@@ -158,12 +159,17 @@
  <div class="tc-tlw"><span class="tc-today">Today</span>
   <div class="tc-tp d" style="left:9%"><i></i><b>Controls built</b><span>Mapped to the code</span></div>
   <div class="tc-tp d" style="left:30%"><i></i><b>UK GDPR terms</b><span>DPA in place</span></div>
-  <div class="tc-tp" style="left:62%"><i></i><b>Penetration test</b><span>Before first go live</span></div>
-  <div class="tc-tp" style="left:89%"><i></i><b>SOC 2, ISO 27001</b><span>In progress</span></div></div>
+  <div class="tc-tp d" style="left:48%"><i></i><b>Penetration test</b><span>Done</span></div>
+  <div class="tc-tp d" style="left:66%"><i></i><b>CSA STAR</b><span>Listed, cloud and AI</span></div>
+  <div class="tc-tp" style="left:89%"><i></i><b>ISO 27001</b><span>In progress</span></div></div>
  <div class="tb">
   <div class="tr tc-cr"><b>UK GDPR processor terms</b><span class="chip ok">In place</span><span>Apporine is your processor under Article 28</span><em>Now</em></div>
-  <div class="tr tc-cr"><b>Independent penetration test</b><span class="chip nx">Not done yet</span><span>CREST tester, report shared under NDA</span><em>Before first go live</em></div>
-  <div class="tr tc-cr"><b>SOC 2 Type II and ISO 27001</b><span class="chip np">In progress</span><span>Controls are built to map onto both</span><em>In progress</em></div>
+  <div class="tr tc-cr"><b>CSA STAR Level 1</b><span class="chip ok">In place</span><span>Relyxus security self assessment, public in the Cloud Security Alliance registry. <a href="https://cloudsecurityalliance.org/star/registry/services/relyxus" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;text-underline-offset:3px">View listing</a></span><em>2026</em></div>
+  <div class="tr tc-cr"><b>CSA STAR for AI Level 1</b><span class="chip ok">In place</span><span>Relyxus AI controls self assessment, public in the same registry. <a href="https://cloudsecurityalliance.org/star/registry/services/relyxus" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;text-underline-offset:3px">View listing</a></span><em>2026</em></div>
+  <div class="tr tc-cr"><b>CSA AI Trustworthy Pledge</b><span class="chip ok">Signed</span><span>Apporine's public commitment to responsible AI</span><em>2026</em></div>
+  <div class="tr tc-cr"><b>Penetration test</b><span class="chip ok">Done</span><span>Summary shared under NDA</span><em>Done</em></div>
+  <div class="tr tc-cr"><b>ISO 27001</b><span class="chip np">In progress</span><span>Controls are built to map onto it</span><em>In progress</em></div>
+  <div class="tr tc-cr"><b>SOC 2 Type I, then Type II</b><span class="chip np">Planned</span><span>Controls are built to map onto it</span><em>Planned</em></div>
   <div class="tr tc-cr"><b>Cyber Essentials Plus</b><span class="chip np">Not held</span><span>Often asked for by UK banks</span><em>In progress</em></div></div>
  <div class="tc-hy">Relyxus helps you meet<span>DORA</span><span>FCA PS21/3</span><span>PRA SS1/21</span><span>FCA PS26/2</span><span>NYDFS 500.16</span></div>
 </div></section>

@@ -60,10 +60,10 @@ function dmC(): Tick {
 }
 function connC(): Tick {
   const sig = $(".sig"), TR = $$(".tr2"), sgv = $(".sgv", sig), sgc = $(".sgc", sig), sgt = $(".sgt", sig);
-  const SIGS: [number, string, string][] = [[0, "Prometheus: card-auth errors above 30%", 'rate(http_5xx{svc="card-auth"}) > 0.3'], [3, 'Loki: "auth timeout" in card-auth logs', '{app="card-auth"} |= "auth timeout"'], [7, "Terraform Cloud: release 4.18.2 applied", "run 4.18.2, card-auth, applied 03:10"]];
+  const SIGS: [number, string, string, string][] = [[0, "Relyxus Watch: card-auth failing, spotted at the source", "card-auth restarting, error spike in its logs", "03:11:58"], [1, "Prometheus: card-auth errors above 30%", 'rate(http_5xx{svc="card-auth"}) > 0.3', "03:12:02"], [4, 'Loki: "auth timeout" in card-auth logs', '{app="card-auth"} |= "auth timeout"', "03:12:05"], [7, "Terraform Cloud: release 4.18.2 applied", "run 4.18.2, card-auth, applied 03:10", "03:10:08"]];
   let t = 0, si = -1;
   return (dt) => { t += dt * (hot.has("c6") ? 3 : 1); const k = Math.floor(t / 3.2) % SIGS.length; if (k !== si) { si = k; const s = SIGS[k]; sig.style.opacity = "0"; sig.style.transform = "translateY(6px)";
-    setTimeout(() => { sgv.textContent = s[1]; sgc.textContent = s[2]; sgt.textContent = ["03:12:02", "03:12:05", "03:10:08"][k]; sig.style.opacity = "1"; sig.style.transform = "none"; }, 300);
+    setTimeout(() => { sgv.textContent = s[1]; sgc.textContent = s[2]; sgt.textContent = s[3]; sig.style.opacity = "1"; sig.style.transform = "none"; }, 300);
     TR.forEach((r, i) => r.classList.toggle("hit", i === s[0])); } };
 }
 $$(".c").forEach((card) => { const h = $(".sw", card); if (!h) return;

@@ -46,11 +46,19 @@
 .pt-shot img{display:block;width:100%}
 .pt-close:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#05070C 38%,rgba(5,7,12,.05) 75%);pointer-events:none}
 .pt-ov{position:relative;z-index:2;padding-top:210px!important;max-width:1312px}
+.pt-watch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
+.pt-watch .cd{min-height:200px;display:flex;flex-direction:column;padding:26px}
+.pt-watch .cd i{display:block;width:30px;height:4px;border-radius:2px;margin-bottom:18px}
+.pt-watch .cd b{display:block;font-size:18px;color:#fff}.pt-watch .cd span{display:block;font-size:14.5px;line-height:1.5;color:#D4DBE5;margin-top:8px}
+.pt-watch .cd.hl{background:#121A28;border-color:#3A4A66}
+.pt-watch .cd em{margin-top:auto;padding-top:16px;font-style:normal;font-size:13px;font-weight:600;color:#8BE6BE}
+@media (max-width:1023px){.pt-watch{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pt-watch{grid-template-columns:minmax(0,1fr)}.pt-watch .cd{min-height:0}}
 </style>
 
 <section class="KF hero pt-hero" aria-label="Product tour"><div class="w">
  <div class="cen"><h1>One platform for <span class="fl">the whole outage.</span></h1>
- <p class="lead c">From the first alert to the signed regulator report, Relyxus runs the night your systems fail. It sits inside your own cloud, and nothing happens without your people.</p>
+ <p class="lead c">From the first sign of trouble to the signed regulator report, Relyxus runs the night your systems fail. It sits inside your own cloud, and nothing happens without your people.</p>
  <div class="bts"><span class="b1">Book a demo</span><span class="b2">See the live demo</span></div></div>
  <div class="win"><div class="cs"><div class="sd"><div class="lg"><i>R</i>RELYXUS</div><div class="it on"><span>Command centre</span></div><div class="it"><span>Incidents</span><b>1</b></div><div class="it"><span>On call</span></div><div class="it"><span>Approvals</span><b>1</b></div><div class="it"><span>Regulators</span></div><div class="it"><span>Status pages</span></div><div class="it"><span>Evidence</span></div><div class="it"><span>Drills</span></div><div class="it"><span>Connectors</span><span>36</span></div></div>
   <div class="mn"><div class="gr"><div><b>Good evening, Emma</b><small>One severity 1 needs you. Vigil has a likely cause.</small></div><span class="bt">Join war room</span></div>
@@ -72,12 +80,17 @@
 <section class="L" aria-label="Five jobs, one timeline"><div class="w">
  <div class="top2"><div><h2>Five jobs. <span>One timeline.</span></h2><p class="lead">Every outage asks the same five things of your team. Relyxus does each one inside the same incident, so nothing is copied, chased or lost.</p></div><span class="chip np">Sample night, times in UTC</span></div>
  <div class="pt-flow">
-  <div class="pt-st"><div class="tm">03:12</div><div class="nm"><i style="background:#FF6B4A"></i>Respond</div><h3>One owner in seconds</h3><p>412 alerts become one incident. The right person is paged by Slack, text and a real phone call.</p><div class="ev"><b>Sam took it at 03:14</b>Two people slept through it</div></div>
+  <div class="pt-st"><div class="tm">03:11</div><div class="nm"><i style="background:#FF6B4A"></i>Spot and respond</div><h3>Spotted at the source</h3><p>Relyxus spots card authorisation failing in your services itself. 412 alerts from your other tools join that one incident, and one person is paged.</p><div class="ev"><b>Spotted 03:11, taken 03:14</b>Two people slept through it</div></div>
   <div class="pt-st"><div class="tm">03:16</div><div class="nm"><i style="background:#5C4EE5"></i>Understand</div><h3>The cause, with proof</h3><p>Vigil reads your changes, alerts, metrics and logs, and ranks the likely causes with evidence.</p><div class="ev"><b>Release 4.18.2, 92%</b>Three sources cited</div></div>
   <div class="pt-st on"><div class="tm">03:19</div><div class="nm"><i style="background:#F2C27B"></i>Fix safely</div><h3>Two keys on every fix</h3><p>Relyxus runs the rollback once two named people approve, then checks it worked.</p><div class="ev"><b>Recovered at 03:23</b>Rollback verified in 4 minutes</div></div>
   <div class="pt-st"><div class="tm">03:21</div><div class="nm"><i style="background:#9FB4D6"></i>Tell people</div><h3>Everyone told, first</h3><p>Status page, customer notice and every regulator report, drafted from the live incident.</p><div class="ev"><b>FCA draft ready</b>Waiting for your signature</div></div>
   <div class="pt-st"><div class="tm">Friday</div><div class="nm"><i style="background:#3DAE80"></i>Prove it</div><h3>So it never repeats</h3><p>Board report, replay, drills against your impact tolerances, and an auditor room.</p><div class="ev"><b>Board pack sent</b>Every decision on the record</div></div>
  </div></div></section>
+
+<section class="K" aria-label="Watch"><div class="w">
+ <div class="top2"><div><div class="kick"><i style="background:#3DAE80"></i>Watch</div><h2>It doesn't wait for an alert. <span>It watches production itself.</span></h2><p class="lead">Relyxus watches every service from inside your cloud and spots the failure itself, 36 kinds of it, before anyone opens a dashboard. It needs no monitoring tool to work. If you run one, its alerts join the same incident.</p></div><span class="chip np">Third party monitoring optional</span></div>
+ <div class="pt-watch"><div class="cd"><i style="background:#FF6B4A"></i><b>Services and servers</b><span>Crash loops, memory running out, pods that never get ready, servers that stop answering.</span></div><div class="cd"><i style="background:#FF8A66"></i><b>Logs</b><span>A sudden spike in errors, measured against what is normal for that service.</span></div><div class="cd"><i style="background:#9FB4D6"></i><b>Databases and queues</b><span>Unreachable, out of connections, replicas falling behind, messages piling up.</span></div><div class="cd"><i style="background:#5C8BD6"></i><b>Batch jobs and traffic</b><span>A job that runs late or never runs. Error rates up, responses slow, traffic suddenly gone.</span></div><div class="cd"><i style="background:#F2C27B"></i><b>Certificates and providers</b><span>Certificates about to expire, and outages on your cloud and payment providers' status pages.</span></div><div class="cd hl"><i style="background:#3DAE80"></i><b>Your app, as customers use it</b><span>App Checker robots click through login, payments and checkout around the clock. Anything you mark never touch is never touched.</span></div><div class="cd"><i style="background:#BDEBD6"></i><b>Silence</b><span>When a service, or the watcher itself, goes quiet, that silence is the alert.</span></div><div class="cd"><i style="background:#C9D3E3"></i><b>Your tools, if you have them</b><span>Grafana, Datadog, Splunk and others join the same incident. Optional, never required.</span></div></div>
+</div></section>
 
 <section class="M" aria-label="Respond"><div class="w">
  <div class="top2"><div><div class="kick"><i style="background:#FF6B4A"></i>Respond</div><h2>Wake one person. <span>Let everyone else sleep.</span></h2><p class="lead">Rotas, quiet hours and time off live in Relyxus. The right person is reached by Slack, text, email or a real phone call, and the next one only if they do not answer.</p></div><span class="tl1">See how Respond works</span></div>
